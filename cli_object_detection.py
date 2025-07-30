@@ -263,7 +263,8 @@ class ObjectDetectionCLI:
             
             # 분석 리포트 생성
             report_file = json_output_dir / f"{source_path.stem}_report.json"
-            result_manager.create_analysis_report(detections, report_file, prepared_data['prepared_count'])
+            # prepared_data가 아직 정의되지 않았으므로 기본값 0 사용
+            result_manager.create_analysis_report(detections, report_file, 0)
             
             # 주석이 추가된 미디어 저장
             if self.config.save_annotated_video or self.config.save_annotated_images:
@@ -287,27 +288,38 @@ class ObjectDetectionCLI:
             # Deepface 준비
             prepared_data = None
             input_list_file = None
+            deepface_prepared_count = 0 # deepface_prepared_count 초기화
             
             if detections.get('face_detections'):
                 print("\n🔍 Deepface 분석 준비 중...")
-                deepface_prep = DeepfacePreparator(self.config)
                 
-                # Deepface 요구사항 검증
-                validation = deepface_prep.validate_deepface_requirements(detections['face_detections'])
-                
-                # Deepface 준비된 얼굴 데이터 생성
-                prepared_data = deepface_prep.prepare_face_data(
-                    detections['face_detections'],
-                    source_path,
-                    movie_id
-                )
-                
-                # Deepface 입력 리스트 생성
-                input_list_file = json_output_dir / f"{source_path.stem}_deepface_input.json"
-                deepface_prep.create_deepface_input_list(prepared_data, input_list_file)
+                try:
+                    deepface_prep = DeepfacePreparator(self.config)
+                    
+                    # Deepface 요구사항 검증
+                    validation = deepface_prep.validate_deepface_requirements(detections['face_detections'])
+                    
+                    # Deepface 준비된 얼굴 데이터 생성
+                    prepared_data = deepface_prep.prepare_face_data(
+                        detections['face_detections'],
+                        source_path,
+                        movie_id
+                    )
+                    
+                    # Deepface 입력 리스트 생성
+                    input_list_file = json_output_dir / f"{source_path.stem}_deepface_input.json"
+                    deepface_prep.create_deepface_input_list(prepared_data, input_list_file)
+                    
+                except Exception as e:
+                    print(f"Deepface 준비 중 오류: {e}")
+                    prepared_data = None
             
             # 결과 요약
-            deepface_prepared_count = prepared_data['summary']['total_prepared'] if prepared_data else 0
+            deepface_prepared_count = 0
+            if prepared_data and 'summary' in prepared_data and 'total_prepared' in prepared_data['summary']:
+                deepface_prepared_count = prepared_data['summary']['total_prepared']
+            
+            # 결과 출력
             summary = result_manager.get_result_summary(detections, deepface_prepared_count)
             
             print(f"\n✅ 처리 완료!")

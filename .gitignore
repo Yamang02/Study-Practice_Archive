@@ -69,6 +69,8 @@ extracted_images/
 *.mov
 *.mkv
 
+*.jpg
+
 # API keys and sensitive data
 api_keys.json
 config.json

@@ -1,0 +1,12 @@
+{
+    "version": "1.0.0",
+    "created_at": "2024-01-01T00:00:00Z",
+    "total_faces": 0,
+    "analysis_types": {
+        "emotion_analysis": [],
+        "age_gender_analysis": [],
+        "race_analysis": [],
+        "face_recognition": []
+    },
+    "faces": []
+}
