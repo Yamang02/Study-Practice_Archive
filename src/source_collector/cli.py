@@ -13,7 +13,7 @@ project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 from src.source_collector import TMDBBaseAPI
-from .downloader import download_youtube_video
+from .downloader import download_youtube_video, get_available_formats
 from .movie_manager import MovieManager
 from .movie import Movie
 
@@ -254,7 +254,71 @@ def download_trailer(trailer: Dict[str, Any], movie: Movie, movie_manager: Movie
             print(f"🎬 영화: {movie.title} (내부 ID: {internal_id:04d})")
             print(f"📝 파일명: {filepath.name}")
             
-            success = download_youtube_video(url, str(filepath))
+            # 사용 가능한 화질 옵션 확인
+            print(f"\n🔍 사용 가능한 화질 옵션 확인 중...")
+            formats = get_available_formats(url)
+            
+            quality = 'best'  # 기본값
+            if formats:
+                print(f"\n📊 사용 가능한 화질 (통합 스트림):")
+                for i, fmt in enumerate(formats[:10], 1):  # 상위 10개만 표시
+                    filesize_mb = fmt['filesize'] / (1024 * 1024) if fmt['filesize'] else 0
+                    print(f"  {i}. {fmt['height']}p ({fmt['ext']}) - {filesize_mb:.1f}MB")
+                
+                if len(formats) > 10:
+                    print(f"  ... 외 {len(formats) - 10}개 더")
+                
+                # 비디오 전용 스트림 옵션 추가
+                print(f"\n🎬 비디오 전용 스트림 (얼굴 분석용):")
+                video_only_formats = get_available_formats(url, progressive_only=False)
+                if video_only_formats:
+                    # 비디오 전용 스트림만 필터링 (오디오 없는 것들)
+                    video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                    # 파일 크기가 있는 것들만 표시 (실제 다운로드 가능한 것들)
+                    valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                    for i, fmt in enumerate(valid_video_only[:5], len(formats) + 1):  # 기존 번호 다음부터
+                        filesize_mb = fmt['filesize'] / (1024 * 1024) if fmt['filesize'] else 0
+                        print(f"  {i}. {fmt['height']}p ({fmt['ext']}) - {filesize_mb:.1f}MB [비디오만]")
+                
+                print(f"\n화질을 선택하세요:")
+                print(f"  - Enter: 최고 화질 (best)")
+                print(f"  - 1-{len(formats)}: 통합 스트림 선택")
+                if video_only_formats:
+                    video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                    valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                    if valid_video_only:
+                        print(f"  - {len(formats)+1}-{len(formats)+len(valid_video_only)}: 비디오 전용 스트림 (얼굴 분석용)")
+                print(f"  - 직접 입력: 'best', 'worst', 'best[height<=720]' 등")
+                
+                choice = input("\n> ").strip()
+                if choice.isdigit():
+                    choice_num = int(choice)
+                    if 1 <= choice_num <= len(formats):
+                        # 통합 스트림 선택
+                        selected_format = formats[choice_num - 1]
+                        quality = selected_format['format_id']
+                        print(f"✅ 선택된 화질: {selected_format['height']}p (통합 스트림)")
+                    elif video_only_formats:
+                        video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                        valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                        if len(formats) < choice_num <= len(formats) + len(valid_video_only):
+                            # 비디오 전용 스트림 선택
+                            selected_format = valid_video_only[choice_num - len(formats) - 1]
+                            quality = selected_format['format_id']
+                            print(f"✅ 선택된 화질: {selected_format['height']}p (비디오 전용)")
+                        else:
+                            print(f"❌ 잘못된 번호입니다. 1-{len(formats) + len(valid_video_only)} 사이의 숫자를 입력하세요.")
+                            quality = 'best'
+                    else:
+                        print(f"❌ 잘못된 번호입니다. 1-{len(formats)} 사이의 숫자를 입력하세요.")
+                        quality = 'best'
+                elif choice:
+                    quality = choice
+                    print(f"✅ 선택된 화질: {quality}")
+                else:
+                    print(f"✅ 기본 최고 화질 사용")
+            
+            success = download_youtube_video(url, str(filepath), quality)
             if success:
                 # 예고편 정보를 Movie 객체에 추가
                 movie.add_trailer(trailer)

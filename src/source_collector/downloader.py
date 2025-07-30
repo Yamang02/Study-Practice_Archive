@@ -9,13 +9,14 @@ from pathlib import Path
 from typing import Optional
 
 
-def download_youtube_video(url: str, filepath: str) -> bool:
+def download_youtube_video(url: str, filepath: str, quality: str = 'best') -> bool:
     """
     YouTube 비디오를 다운로드합니다.
     
     Args:
         url: YouTube URL
         filepath: 저장할 파일 경로
+        quality: 화질 설정 ('best', 'worst', 'best[height<=720]', 'best[height<=1080]' 등)
         
     Returns:
         bool: 다운로드 성공 여부
@@ -35,7 +36,7 @@ def download_youtube_video(url: str, filepath: str) -> bool:
         
         # yt-dlp 설정
         ydl_opts = {
-            'format': 'best[height<=720]',  # 720p 이하 최고 품질
+            'format': quality,  # 사용자가 지정한 화질 또는 기본값 'best'
             'outtmpl': str(filepath),
             'quiet': False,
             'no_warnings': False,
@@ -162,6 +163,76 @@ def get_video_info(url: str) -> Optional[dict]:
             
     except Exception as e:
         print(f"❌ 비디오 정보를 가져오는 중 오류: {e}")
+        return None
+
+
+def get_available_formats(url: str, progressive_only: bool = True) -> Optional[list]:
+    """
+    사용 가능한 화질 옵션을 가져옵니다.
+    
+    Args:
+        url: YouTube URL
+        progressive_only: True면 통합 스트림만, False면 모든 스트림 포함
+        
+    Returns:
+        list: 사용 가능한 포맷 목록 또는 None
+    """
+    try:
+        import yt_dlp
+        
+        ydl_opts = {
+            'quiet': True,
+            'no_warnings': True,
+        }
+        
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+            formats = info.get('formats', [])
+            
+            # 사용 가능한 포맷 정보 정리
+            available_formats = []
+            for fmt in formats:
+                if fmt.get('height') and fmt.get('ext'):
+                    # 비디오와 오디오가 모두 있는 포맷만 선택 (통합 스트림)
+                    has_video = fmt.get('vcodec') and fmt.get('vcodec') != 'none'
+                    has_audio = fmt.get('acodec') and fmt.get('acodec') != 'none'
+                    
+                    # progressive_only 옵션에 따라 필터링
+                    if progressive_only:
+                        # 통합 스트림만 포함 (비디오+오디오)
+                        if has_video and has_audio:
+                            format_info = {
+                                'format_id': fmt.get('format_id', 'N/A'),
+                                'height': fmt.get('height', 0),
+                                'ext': fmt.get('ext', 'N/A'),
+                                'filesize': fmt.get('filesize', 0),
+                                'format_note': fmt.get('format_note', ''),
+                                'vcodec': fmt.get('vcodec', 'N/A'),
+                                'acodec': fmt.get('acodec', 'N/A'),
+                                'is_progressive': True,  # 통합 스트림 표시
+                            }
+                            available_formats.append(format_info)
+                    else:
+                        # 모든 스트림 포함 (비디오가 있는 것만)
+                        if has_video:
+                            format_info = {
+                                'format_id': fmt.get('format_id', 'N/A'),
+                                'height': fmt.get('height', 0),
+                                'ext': fmt.get('ext', 'N/A'),
+                                'filesize': fmt.get('filesize', 0),
+                                'format_note': fmt.get('format_note', ''),
+                                'vcodec': fmt.get('vcodec', 'N/A'),
+                                'acodec': fmt.get('acodec', 'N/A'),
+                                'is_progressive': has_video and has_audio,  # 통합 스트림 여부
+                            }
+                            available_formats.append(format_info)
+            
+            # 해상도별로 정렬
+            available_formats.sort(key=lambda x: x['height'], reverse=True)
+            return available_formats
+            
+    except Exception as e:
+        print(f"❌ 사용 가능한 포맷을 가져오는 중 오류: {e}")
         return None
 
 
