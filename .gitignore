@@ -1,4 +1,90 @@
 # env
-
 .env
 .env.*
+!.env.example
+
+# BMAD 관련
+.bmad-core/
+.bmad/
+bmad-*.json
+bmad-*.yaml
+bmad-*.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+cinefeel_dataset/
+movie_stills/
+movie_videos/
+extracted_faces/
+extracted_images/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# API keys and sensitive data
+api_keys.json
+config.json
+secrets.json
+*.key
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+.claude/*
+.cursor/*
+.gemini/*
+
+
+web-bundles/*
