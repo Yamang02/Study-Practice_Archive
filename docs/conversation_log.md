@@ -191,5 +191,67 @@ blur_threshold = self.deepface_requirements.get("blur_threshold", self.config.po
 - 밝기 0.05-0.99, 블러 5.0-15.0 범위의 완화된 조건 사용 가능
 
 ---
+
+## 2025-07-31 - TensorFlow 버전 호환성 문제 해결
+
+### 문제 상황
+- DeepFace에서 TensorFlow 2.19 버전으로 인한 호환성 오류 발생
+- `LocallyConnected2D`가 TensorFlow 2.12 이후 지원 중단되었으나 DeepFace에서 여전히 사용 중
+- 얼굴 임베딩 추출 과정에서 모든 이미지 처리 실패 (0개 성공, 166개 실패)
+
+### 해결 방안
+**TensorFlow 버전 다운그레이드 결정**
+- `tensorflow>=2.10.0` → `tensorflow==2.12.0`
+- `tf-keras>=2.15.0` → `tf-keras==2.12.0`
+
+### 다중 모델 사용 시 권장 방법들
+
+#### 1. 가상환경 분리 방식 (Virtual Environment Isolation)
+```bash
+# DeepFace용 환경
+conda create -n deepface python=3.9 tensorflow==2.12.0
+conda activate deepface
+
+# 최신 TensorFlow용 환경  
+conda create -n modern_tf python=3.10 tensorflow==2.15.0
+conda activate modern_tf
+```
+
+#### 2. Docker 컨테이너 분리
+```dockerfile
+# deepface.dockerfile
+FROM python:3.9
+RUN pip install tensorflow==2.12.0 deepface
+
+# modern_tf.dockerfile  
+FROM python:3.10
+RUN pip install tensorflow==2.15.0
+```
+
+#### 3. 모델 서빙 분리 (Microservice Architecture)
+- FastAPI/Flask로 각 모델을 독립적인 서비스로 구성
+- Docker Compose로 여러 모델 서비스를 오케스트레이션
+- API 호출을 통해 모델 간 통신
+
+#### 4. 모델 전환 방식 (Model Switching)
+```python
+import subprocess
+import os
+
+def switch_to_deepface_env():
+    os.system("conda activate deepface")
+    
+def switch_to_modern_env():
+    os.system("conda activate modern_tf")
+```
+
+### 현재 프로젝트 적용 결정
+**단일 환경 + 버전 고정 방식 채택**
+- 이유: 파이프라인의 단순성 유지, 배포 복잡도 최소화
+- DeepFace가 핵심 기능이므로 TensorFlow 2.12.0로 고정
+- 향후 DeepFace 대안 모델 검토 필요
+
+---
 *기록일: 2025-01-31*
 *업데이트: 설정값 적용 문제 해결*
+*업데이트: 2025-07-31 - TensorFlow 호환성 문제 및 다중 모델 방안 정리*

@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""
+얼굴 클러스터 관리 및 라벨링 시스템
+"""
+
+import json
+import shutil
+from pathlib import Path
+from typing import Dict, List, Any, Optional, Tuple
+from dataclasses import dataclass
+from datetime import datetime
+
+
+@dataclass
+class PersonInfo:
+    """인물 정보 데이터 클래스"""
+    person_id: str
+    name: str = "Unknown"
+    cluster_id: int = -1
+    image_count: int = 0
+    representative_image: str = ""
+    confidence_score: float = 0.0
+    tags: List[str] = None
+    created_at: str = ""
+    updated_at: str = ""
+    
+    def __post_init__(self):
+        if self.tags is None:
+            self.tags = []
+        if not self.created_at:
+            self.created_at = datetime.now().isoformat()
+        if not self.updated_at:
+            self.updated_at = self.created_at
+
+
+class ClusterManager:
+    """얼굴 클러스터 관리 클래스"""
+    
+    def __init__(self, base_dir: Path):
+        """
+        ClusterManager 초기화
+        
+        Args:
+            base_dir: 클러스터 데이터가 저장될 기본 디렉토리
+        """
+        self.base_dir = Path(base_dir)
+        self.clusters_dir = self.base_dir / "clusters"
+        self.metadata_file = self.base_dir / "cluster_metadata.json"
+        
+        # 디렉토리 생성
+        self.clusters_dir.mkdir(parents=True, exist_ok=True)
+        
+        # 메타데이터 로드
+        self.persons: Dict[str, PersonInfo] = {}
+        self.cluster_mapping: Dict[int, str] = {}  # cluster_id -> person_id
+        self.load_metadata()
+    
+    def load_metadata(self):
+        """메타데이터 파일에서 인물 정보 로드"""
+        if self.metadata_file.exists():
+            try:
+                with open(self.metadata_file, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                
+                # PersonInfo 객체로 변환
+                for person_id, info in data.get("persons", {}).items():
+                    self.persons[person_id] = PersonInfo(**info)
+                
+                self.cluster_mapping = data.get("cluster_mapping", {})
+                # 문자열 키를 정수로 변환
+                self.cluster_mapping = {int(k): v for k, v in self.cluster_mapping.items()}
+                
+                print(f"✅ 메타데이터 로드 완료: {len(self.persons)}명의 인물 정보")
+                
+            except Exception as e:
+                print(f"❌ 메타데이터 로드 실패: {e}")
+                self.persons = {}
+                self.cluster_mapping = {}
+    
+    def save_metadata(self):
+        """메타데이터를 파일에 저장"""
+        try:
+            data = {
+                "persons": {
+                    person_id: {
+                        "person_id": info.person_id,
+                        "name": info.name,
+                        "cluster_id": info.cluster_id,
+                        "image_count": info.image_count,
+                        "representative_image": info.representative_image,
+                        "confidence_score": info.confidence_score,
+                        "tags": info.tags,
+                        "created_at": info.created_at,
+                        "updated_at": info.updated_at
+                    }
+                    for person_id, info in self.persons.items()
+                },
+                "cluster_mapping": {str(k): v for k, v in self.cluster_mapping.items()},
+                "last_updated": datetime.now().isoformat()
+            }
+            
+            with open(self.metadata_file, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            
+            print(f"💾 메타데이터 저장 완료: {self.metadata_file}")
+            
+        except Exception as e:
+            print(f"❌ 메타데이터 저장 실패: {e}")
+    
+    def import_classification_results(self, classification_results: Dict[str, Any], 
+                                    source_dir: Path) -> Dict[str, str]:
+        """
+        FaceClassifier 결과를 ClusterManager로 가져오기
+        
+        Args:
+            classification_results: FaceClassifier.classify_faces_from_directory() 결과
+            source_dir: 분류된 이미지들이 있는 디렉토리
+            
+        Returns:
+            {cluster_id: person_id} 매핑 딕셔너리
+        """
+        print("📥 분류 결과 가져오기 시작...")
+        
+        imported_persons = {}
+        
+        for cluster_key, cluster_info in classification_results["clusters"].items():
+            cluster_id = cluster_info["cluster_id"]
+            
+            if cluster_id == -1:  # 미분류 클러스터는 건너뛰기
+                continue
+            
+            # 새로운 person_id 생성
+            person_id = f"person_{cluster_id:04d}"
+            
+            # PersonInfo 생성
+            person_info = PersonInfo(
+                person_id=person_id,
+                name=f"Person {cluster_id}",
+                cluster_id=cluster_id,
+                image_count=cluster_info["image_count"],
+                representative_image=cluster_info["representative_image"] or "",
+                confidence_score=self._calculate_cluster_confidence(
+                    cluster_info["images"], 
+                    classification_results["image_metadata"]
+                )
+            )
+            
+            # 클러스터 디렉토리 생성 및 이미지 복사
+            person_dir = self.clusters_dir / person_id
+            person_dir.mkdir(parents=True, exist_ok=True)
+            
+            # 소스 디렉토리에서 이미지 복사
+            source_cluster_dir = source_dir / cluster_key
+            if source_cluster_dir.exists():
+                for img_file in source_cluster_dir.glob("*.jpg"):
+                    dst_file = person_dir / img_file.name
+                    shutil.copy2(img_file, dst_file)
+            
+            # 메타데이터 업데이트
+            self.persons[person_id] = person_info
+            self.cluster_mapping[cluster_id] = person_id
+            imported_persons[cluster_key] = person_id
+            
+            print(f"📂 {person_info.name}: {person_info.image_count}개 이미지")
+        
+        # 메타데이터 저장
+        self.save_metadata()
+        
+        print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
+        return imported_persons
+    
+    def _calculate_cluster_confidence(self, image_names: List[str], 
+                                    image_metadata: Dict[str, Any]) -> float:
+        """클러스터의 신뢰도 계산"""
+        if not image_names:
+            return 0.0
+        
+        # 클러스터 내 이미지들 간의 평균 유사도 계산
+        total_similarity = 0.0
+        comparison_count = 0
+        
+        for image_name in image_names:
+            if image_name in image_metadata:
+                similarities = image_metadata[image_name].get("similarity_scores", {})
+                
+                # 같은 클러스터 내 다른 이미지들과의 유사도만 고려
+                for other_image, similarity in similarities.items():
+                    if other_image in image_names:
+                        total_similarity += similarity
+                        comparison_count += 1
+        
+        if comparison_count == 0:
+            return 0.5  # 기본값
+        
+        return total_similarity / comparison_count
+    
+    def get_person_info(self, person_id: str) -> Optional[PersonInfo]:
+        """인물 정보 조회"""
+        return self.persons.get(person_id)
+    
+    def update_person_name(self, person_id: str, name: str) -> bool:
+        """인물 이름 업데이트"""
+        if person_id in self.persons:
+            self.persons[person_id].name = name
+            self.persons[person_id].updated_at = datetime.now().isoformat()
+            self.save_metadata()
+            print(f"✅ 이름 업데이트: {person_id} -> {name}")
+            return True
+        return False
+    
+    def add_person_tag(self, person_id: str, tag: str) -> bool:
+        """인물에 태그 추가"""
+        if person_id in self.persons:
+            if tag not in self.persons[person_id].tags:
+                self.persons[person_id].tags.append(tag)
+                self.persons[person_id].updated_at = datetime.now().isoformat()
+                self.save_metadata()
+                print(f"🏷️  태그 추가: {person_id} -> {tag}")
+                return True
+        return False
+    
+    def remove_person_tag(self, person_id: str, tag: str) -> bool:
+        """인물에서 태그 제거"""
+        if person_id in self.persons:
+            if tag in self.persons[person_id].tags:
+                self.persons[person_id].tags.remove(tag)
+                self.persons[person_id].updated_at = datetime.now().isoformat()
+                self.save_metadata()
+                print(f"🗑️  태그 제거: {person_id} -> {tag}")
+                return True
+        return False
+    
+    def merge_persons(self, source_person_id: str, target_person_id: str) -> bool:
+        """두 인물을 병합 (같은 사람으로 판단된 경우)"""
+        if source_person_id not in self.persons or target_person_id not in self.persons:
+            return False
+        
+        try:
+            source_info = self.persons[source_person_id]
+            target_info = self.persons[target_person_id]
+            
+            # 소스 디렉토리의 이미지들을 타겟 디렉토리로 이동
+            source_dir = self.clusters_dir / source_person_id
+            target_dir = self.clusters_dir / target_person_id
+            
+            if source_dir.exists():
+                for img_file in source_dir.glob("*.jpg"):
+                    dst_file = target_dir / img_file.name
+                    shutil.move(str(img_file), str(dst_file))
+                
+                # 소스 디렉토리 제거
+                source_dir.rmdir()
+            
+            # 타겟 정보 업데이트
+            target_info.image_count += source_info.image_count
+            target_info.tags.extend(tag for tag in source_info.tags if tag not in target_info.tags)
+            target_info.updated_at = datetime.now().isoformat()
+            
+            # 소스 인물 정보 제거
+            del self.persons[source_person_id]
+            
+            # 클러스터 매핑 업데이트
+            for cluster_id, person_id in list(self.cluster_mapping.items()):
+                if person_id == source_person_id:
+                    self.cluster_mapping[cluster_id] = target_person_id
+            
+            self.save_metadata()
+            print(f"🔄 인물 병합 완료: {source_person_id} -> {target_person_id}")
+            return True
+            
+        except Exception as e:
+            print(f"❌ 인물 병합 실패: {e}")
+            return False
+    
+    def list_persons(self) -> List[PersonInfo]:
+        """모든 인물 정보 반환"""
+        return list(self.persons.values())
+    
+    def search_persons(self, query: str) -> List[PersonInfo]:
+        """이름 또는 태그로 인물 검색"""
+        results = []
+        query_lower = query.lower()
+        
+        for person_info in self.persons.values():
+            # 이름 검색
+            if query_lower in person_info.name.lower():
+                results.append(person_info)
+                continue
+            
+            # 태그 검색
+            for tag in person_info.tags:
+                if query_lower in tag.lower():
+                    results.append(person_info)
+                    break
+        
+        return results
+    
+    def get_statistics(self) -> Dict[str, Any]:
+        """클러스터 통계 정보 반환"""
+        if not self.persons:
+            return {
+                "total_persons": 0,
+                "total_images": 0,
+                "average_images_per_person": 0,
+                "largest_cluster_size": 0,
+                "confidence_distribution": {}
+            }
+        
+        total_images = sum(p.image_count for p in self.persons.values())
+        image_counts = [p.image_count for p in self.persons.values()]
+        confidences = [p.confidence_score for p in self.persons.values()]
+        
+        # 신뢰도 분포
+        confidence_ranges = {
+            "high (0.8-1.0)": len([c for c in confidences if c >= 0.8]),
+            "medium (0.6-0.8)": len([c for c in confidences if 0.6 <= c < 0.8]),
+            "low (0.0-0.6)": len([c for c in confidences if c < 0.6])
+        }
+        
+        return {
+            "total_persons": len(self.persons),
+            "total_images": total_images,
+            "average_images_per_person": total_images / len(self.persons),
+            "largest_cluster_size": max(image_counts) if image_counts else 0,
+            "smallest_cluster_size": min(image_counts) if image_counts else 0,
+            "confidence_distribution": confidence_ranges,
+            "average_confidence": sum(confidences) / len(confidences) if confidences else 0
+        }
