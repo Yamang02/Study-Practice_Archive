@@ -1,12 +1,1452 @@
 {
     "version": "1.0.0",
     "created_at": "2024-01-01T00:00:00Z",
-    "total_faces": 0,
+    "total_faces": 83,
     "analysis_types": {
-        "emotion_analysis": [],
-        "age_gender_analysis": [],
-        "race_analysis": [],
-        "face_recognition": []
+        "emotion_analysis": [
+            "face_0153_000",
+            "face_0162_000",
+            "face_1611_000",
+            "face_1620_000",
+            "face_1638_000",
+            "face_1647_000"
+        ],
+        "age_gender_analysis": [
+            "face_0153_000",
+            "face_0162_000",
+            "face_1611_000",
+            "face_1620_000",
+            "face_1638_000",
+            "face_1647_000"
+        ],
+        "race_analysis": [
+            "face_0153_000",
+            "face_0162_000",
+            "face_1611_000",
+            "face_1620_000",
+            "face_1638_000",
+            "face_1647_000"
+        ],
+        "face_recognition": [
+            "face_0153_000",
+            "face_0162_000",
+            "face_1611_000",
+            "face_1620_000",
+            "face_1638_000",
+            "face_1647_000"
+        ]
     },
-    "faces": []
+    "faces": [
+        {
+            "detection_id": "face_0054_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0054_000.jpg",
+            "frame_number": 54,
+            "timestamp": 2.2522499999999996,
+            "confidence": 0.7808272838592529,
+            "image_size": {
+                "width": 294,
+                "height": 294
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0063_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0063_000.jpg",
+            "frame_number": 63,
+            "timestamp": 2.6276249999999997,
+            "confidence": 0.7483090162277222,
+            "image_size": {
+                "width": 292,
+                "height": 292
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0072_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0072_000.jpg",
+            "frame_number": 72,
+            "timestamp": 3.0029999999999997,
+            "confidence": 0.7316149473190308,
+            "image_size": {
+                "width": 300,
+                "height": 300
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0081_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0081_000.jpg",
+            "frame_number": 81,
+            "timestamp": 3.3783749999999997,
+            "confidence": 0.7848120331764221,
+            "image_size": {
+                "width": 293,
+                "height": 293
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0090_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0090_000.jpg",
+            "frame_number": 90,
+            "timestamp": 3.7537499999999997,
+            "confidence": 0.8291735053062439,
+            "image_size": {
+                "width": 298,
+                "height": 298
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0099_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0099_000.jpg",
+            "frame_number": 99,
+            "timestamp": 4.129124999999999,
+            "confidence": 0.7934091687202454,
+            "image_size": {
+                "width": 336,
+                "height": 336
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0108_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0108_000.jpg",
+            "frame_number": 108,
+            "timestamp": 4.504499999999999,
+            "confidence": 0.7827749252319336,
+            "image_size": {
+                "width": 326,
+                "height": 326
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0117_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0117_000.jpg",
+            "frame_number": 117,
+            "timestamp": 4.879874999999999,
+            "confidence": 0.7675295472145081,
+            "image_size": {
+                "width": 313,
+                "height": 313
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0126_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0126_000.jpg",
+            "frame_number": 126,
+            "timestamp": 5.255249999999999,
+            "confidence": 0.7500555515289307,
+            "image_size": {
+                "width": 309,
+                "height": 309
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0135_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0135_000.jpg",
+            "frame_number": 135,
+            "timestamp": 5.630624999999999,
+            "confidence": 0.8367021083831787,
+            "image_size": {
+                "width": 329,
+                "height": 329
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0144_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0144_000.jpg",
+            "frame_number": 144,
+            "timestamp": 6.005999999999999,
+            "confidence": 0.8177533745765686,
+            "image_size": {
+                "width": 319,
+                "height": 319
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0153_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0153_000.jpg",
+            "frame_number": 153,
+            "timestamp": 6.381374999999999,
+            "confidence": 0.807047963142395,
+            "image_size": {
+                "width": 292,
+                "height": 292
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0162_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0162_000.jpg",
+            "frame_number": 162,
+            "timestamp": 6.756749999999999,
+            "confidence": 0.8309991359710693,
+            "image_size": {
+                "width": 288,
+                "height": 288
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0171_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0171_000.jpg",
+            "frame_number": 171,
+            "timestamp": 7.132124999999999,
+            "confidence": 0.8405485153198242,
+            "image_size": {
+                "width": 283,
+                "height": 283
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0180_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0180_000.jpg",
+            "frame_number": 180,
+            "timestamp": 7.507499999999999,
+            "confidence": 0.7632448077201843,
+            "image_size": {
+                "width": 273,
+                "height": 273
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0360_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0360_000.jpg",
+            "frame_number": 360,
+            "timestamp": 15.014999999999999,
+            "confidence": 0.7670159935951233,
+            "image_size": {
+                "width": 352,
+                "height": 352
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0414_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0414_000.jpg",
+            "frame_number": 414,
+            "timestamp": 17.267249999999997,
+            "confidence": 0.6228370070457458,
+            "image_size": {
+                "width": 298,
+                "height": 298
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0423_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0423_000.jpg",
+            "frame_number": 423,
+            "timestamp": 17.642625,
+            "confidence": 0.5073379874229431,
+            "image_size": {
+                "width": 298,
+                "height": 298
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0522_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0522_000.jpg",
+            "frame_number": 522,
+            "timestamp": 21.771749999999997,
+            "confidence": 0.6234515309333801,
+            "image_size": {
+                "width": 326,
+                "height": 326
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0531_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0531_000.jpg",
+            "frame_number": 531,
+            "timestamp": 22.147125,
+            "confidence": 0.5319605469703674,
+            "image_size": {
+                "width": 306,
+                "height": 306
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0540_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0540_000.jpg",
+            "frame_number": 540,
+            "timestamp": 22.522499999999997,
+            "confidence": 0.6914542317390442,
+            "image_size": {
+                "width": 320,
+                "height": 320
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0549_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0549_000.jpg",
+            "frame_number": 549,
+            "timestamp": 22.897875,
+            "confidence": 0.693644642829895,
+            "image_size": {
+                "width": 321,
+                "height": 321
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0558_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0558_000.jpg",
+            "frame_number": 558,
+            "timestamp": 23.273249999999997,
+            "confidence": 0.6816132068634033,
+            "image_size": {
+                "width": 317,
+                "height": 317
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0567_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0567_000.jpg",
+            "frame_number": 567,
+            "timestamp": 23.648625,
+            "confidence": 0.6241676211357117,
+            "image_size": {
+                "width": 320,
+                "height": 320
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0576_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_0576_000.jpg",
+            "frame_number": 576,
+            "timestamp": 24.023999999999997,
+            "confidence": 0.6764992475509644,
+            "image_size": {
+                "width": 328,
+                "height": 328
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1080_001",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1080_001.jpg",
+            "frame_number": 1080,
+            "timestamp": 45.044999999999995,
+            "confidence": 0.5700080990791321,
+            "image_size": {
+                "width": 299,
+                "height": 299
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1089_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1089_000.jpg",
+            "frame_number": 1089,
+            "timestamp": 45.420375,
+            "confidence": 0.7210094928741455,
+            "image_size": {
+                "width": 308,
+                "height": 308
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1089_001",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1089_001.jpg",
+            "frame_number": 1089,
+            "timestamp": 45.420375,
+            "confidence": 0.6473090648651123,
+            "image_size": {
+                "width": 283,
+                "height": 283
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1098_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1098_000.jpg",
+            "frame_number": 1098,
+            "timestamp": 45.79575,
+            "confidence": 0.7623459696769714,
+            "image_size": {
+                "width": 339,
+                "height": 339
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1107_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1107_000.jpg",
+            "frame_number": 1107,
+            "timestamp": 46.171124999999996,
+            "confidence": 0.9581385254859924,
+            "image_size": {
+                "width": 377,
+                "height": 377
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1116_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1116_000.jpg",
+            "frame_number": 1116,
+            "timestamp": 46.546499999999995,
+            "confidence": 0.9639015793800354,
+            "image_size": {
+                "width": 395,
+                "height": 395
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1125_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1125_000.jpg",
+            "frame_number": 1125,
+            "timestamp": 46.921875,
+            "confidence": 0.9556971788406372,
+            "image_size": {
+                "width": 422,
+                "height": 422
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1134_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1134_000.jpg",
+            "frame_number": 1134,
+            "timestamp": 47.29725,
+            "confidence": 0.9468801021575928,
+            "image_size": {
+                "width": 429,
+                "height": 429
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1143_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1143_000.jpg",
+            "frame_number": 1143,
+            "timestamp": 47.672625,
+            "confidence": 0.942091166973114,
+            "image_size": {
+                "width": 432,
+                "height": 432
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1152_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1152_000.jpg",
+            "frame_number": 1152,
+            "timestamp": 48.047999999999995,
+            "confidence": 0.9340673089027405,
+            "image_size": {
+                "width": 450,
+                "height": 450
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1197_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1197_000.jpg",
+            "frame_number": 1197,
+            "timestamp": 49.92487499999999,
+            "confidence": 0.5419840216636658,
+            "image_size": {
+                "width": 362,
+                "height": 362
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1242_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1242_000.jpg",
+            "frame_number": 1242,
+            "timestamp": 51.80175,
+            "confidence": 0.7198256850242615,
+            "image_size": {
+                "width": 284,
+                "height": 284
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1251_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1251_000.jpg",
+            "frame_number": 1251,
+            "timestamp": 52.177125,
+            "confidence": 0.5527247786521912,
+            "image_size": {
+                "width": 327,
+                "height": 327
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1251_001",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1251_001.jpg",
+            "frame_number": 1251,
+            "timestamp": 52.177125,
+            "confidence": 0.5071929097175598,
+            "image_size": {
+                "width": 303,
+                "height": 303
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1260_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1260_000.jpg",
+            "frame_number": 1260,
+            "timestamp": 52.552499999999995,
+            "confidence": 0.5422071218490601,
+            "image_size": {
+                "width": 285,
+                "height": 285
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1269_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1269_000.jpg",
+            "frame_number": 1269,
+            "timestamp": 52.92787499999999,
+            "confidence": 0.6059656739234924,
+            "image_size": {
+                "width": 286,
+                "height": 286
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1278_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1278_000.jpg",
+            "frame_number": 1278,
+            "timestamp": 53.30325,
+            "confidence": 0.6500672101974487,
+            "image_size": {
+                "width": 308,
+                "height": 308
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1287_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1287_000.jpg",
+            "frame_number": 1287,
+            "timestamp": 53.678625,
+            "confidence": 0.6960124373435974,
+            "image_size": {
+                "width": 306,
+                "height": 306
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1296_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1296_000.jpg",
+            "frame_number": 1296,
+            "timestamp": 54.053999999999995,
+            "confidence": 0.632522463798523,
+            "image_size": {
+                "width": 288,
+                "height": 288
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1305_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1305_000.jpg",
+            "frame_number": 1305,
+            "timestamp": 54.42937499999999,
+            "confidence": 0.698991060256958,
+            "image_size": {
+                "width": 304,
+                "height": 304
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1314_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1314_000.jpg",
+            "frame_number": 1314,
+            "timestamp": 54.80475,
+            "confidence": 0.6293092370033264,
+            "image_size": {
+                "width": 316,
+                "height": 316
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1323_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1323_000.jpg",
+            "frame_number": 1323,
+            "timestamp": 55.180125,
+            "confidence": 0.688826858997345,
+            "image_size": {
+                "width": 307,
+                "height": 307
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1332_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1332_000.jpg",
+            "frame_number": 1332,
+            "timestamp": 55.555499999999995,
+            "confidence": 0.8091009855270386,
+            "image_size": {
+                "width": 328,
+                "height": 328
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1341_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1341_000.jpg",
+            "frame_number": 1341,
+            "timestamp": 55.93087499999999,
+            "confidence": 0.820264995098114,
+            "image_size": {
+                "width": 306,
+                "height": 306
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1350_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1350_000.jpg",
+            "frame_number": 1350,
+            "timestamp": 56.30625,
+            "confidence": 0.7733478546142578,
+            "image_size": {
+                "width": 331,
+                "height": 331
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1359_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1359_000.jpg",
+            "frame_number": 1359,
+            "timestamp": 56.681625,
+            "confidence": 0.8480943441390991,
+            "image_size": {
+                "width": 313,
+                "height": 313
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1368_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1368_000.jpg",
+            "frame_number": 1368,
+            "timestamp": 57.056999999999995,
+            "confidence": 0.8730930089950562,
+            "image_size": {
+                "width": 309,
+                "height": 309
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1377_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1377_000.jpg",
+            "frame_number": 1377,
+            "timestamp": 57.43237499999999,
+            "confidence": 0.836488664150238,
+            "image_size": {
+                "width": 314,
+                "height": 314
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1386_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1386_000.jpg",
+            "frame_number": 1386,
+            "timestamp": 57.80775,
+            "confidence": 0.8488556742668152,
+            "image_size": {
+                "width": 310,
+                "height": 310
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1395_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1395_000.jpg",
+            "frame_number": 1395,
+            "timestamp": 58.183125,
+            "confidence": 0.8716170191764832,
+            "image_size": {
+                "width": 305,
+                "height": 305
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1404_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1404_000.jpg",
+            "frame_number": 1404,
+            "timestamp": 58.558499999999995,
+            "confidence": 0.859656572341919,
+            "image_size": {
+                "width": 301,
+                "height": 301
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1413_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1413_000.jpg",
+            "frame_number": 1413,
+            "timestamp": 58.93387499999999,
+            "confidence": 0.890968918800354,
+            "image_size": {
+                "width": 298,
+                "height": 298
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1422_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1422_000.jpg",
+            "frame_number": 1422,
+            "timestamp": 59.30925,
+            "confidence": 0.8932963013648987,
+            "image_size": {
+                "width": 293,
+                "height": 293
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1431_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1431_000.jpg",
+            "frame_number": 1431,
+            "timestamp": 59.684625,
+            "confidence": 0.9157248139381409,
+            "image_size": {
+                "width": 297,
+                "height": 297
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1440_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1440_000.jpg",
+            "frame_number": 1440,
+            "timestamp": 60.059999999999995,
+            "confidence": 0.9181973934173584,
+            "image_size": {
+                "width": 291,
+                "height": 291
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1449_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1449_000.jpg",
+            "frame_number": 1449,
+            "timestamp": 60.43537499999999,
+            "confidence": 0.9339684844017029,
+            "image_size": {
+                "width": 299,
+                "height": 299
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1458_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1458_000.jpg",
+            "frame_number": 1458,
+            "timestamp": 60.81075,
+            "confidence": 0.9039427042007446,
+            "image_size": {
+                "width": 315,
+                "height": 315
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1467_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1467_000.jpg",
+            "frame_number": 1467,
+            "timestamp": 61.186125,
+            "confidence": 0.8913657069206238,
+            "image_size": {
+                "width": 321,
+                "height": 321
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1476_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1476_000.jpg",
+            "frame_number": 1476,
+            "timestamp": 61.561499999999995,
+            "confidence": 0.9172524213790894,
+            "image_size": {
+                "width": 309,
+                "height": 309
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1485_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1485_000.jpg",
+            "frame_number": 1485,
+            "timestamp": 61.93687499999999,
+            "confidence": 0.9183962941169739,
+            "image_size": {
+                "width": 306,
+                "height": 306
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1494_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1494_000.jpg",
+            "frame_number": 1494,
+            "timestamp": 62.31225,
+            "confidence": 0.9328181743621826,
+            "image_size": {
+                "width": 302,
+                "height": 302
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1503_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1503_000.jpg",
+            "frame_number": 1503,
+            "timestamp": 62.687625,
+            "confidence": 0.9318897724151611,
+            "image_size": {
+                "width": 322,
+                "height": 322
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1575_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1575_000.jpg",
+            "frame_number": 1575,
+            "timestamp": 65.690625,
+            "confidence": 0.7434290051460266,
+            "image_size": {
+                "width": 351,
+                "height": 351
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1611_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1611_000.jpg",
+            "frame_number": 1611,
+            "timestamp": 67.19212499999999,
+            "confidence": 0.952072262763977,
+            "image_size": {
+                "width": 407,
+                "height": 407
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1620_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1620_000.jpg",
+            "frame_number": 1620,
+            "timestamp": 67.5675,
+            "confidence": 0.9595096111297607,
+            "image_size": {
+                "width": 415,
+                "height": 415
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1629_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1629_000.jpg",
+            "frame_number": 1629,
+            "timestamp": 67.942875,
+            "confidence": 0.9390183687210083,
+            "image_size": {
+                "width": 428,
+                "height": 428
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1638_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1638_000.jpg",
+            "frame_number": 1638,
+            "timestamp": 68.31824999999999,
+            "confidence": 0.9502969980239868,
+            "image_size": {
+                "width": 428,
+                "height": 428
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1647_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1647_000.jpg",
+            "frame_number": 1647,
+            "timestamp": 68.693625,
+            "confidence": 0.9649178385734558,
+            "image_size": {
+                "width": 424,
+                "height": 424
+            },
+            "analysis_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1764_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1764_000.jpg",
+            "frame_number": 1764,
+            "timestamp": 73.5735,
+            "confidence": 0.691290020942688,
+            "image_size": {
+                "width": 336,
+                "height": 336
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1773_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1773_000.jpg",
+            "frame_number": 1773,
+            "timestamp": 73.948875,
+            "confidence": 0.6470475792884827,
+            "image_size": {
+                "width": 330,
+                "height": 330
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1782_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1782_000.jpg",
+            "frame_number": 1782,
+            "timestamp": 74.32424999999999,
+            "confidence": 0.602404773235321,
+            "image_size": {
+                "width": 319,
+                "height": 319
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1791_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1791_000.jpg",
+            "frame_number": 1791,
+            "timestamp": 74.699625,
+            "confidence": 0.915647029876709,
+            "image_size": {
+                "width": 330,
+                "height": 330
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1800_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1800_000.jpg",
+            "frame_number": 1800,
+            "timestamp": 75.07499999999999,
+            "confidence": 0.9051535129547119,
+            "image_size": {
+                "width": 327,
+                "height": 327
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1809_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1809_000.jpg",
+            "frame_number": 1809,
+            "timestamp": 75.450375,
+            "confidence": 0.8769599795341492,
+            "image_size": {
+                "width": 718,
+                "height": 718
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1818_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1818_000.jpg",
+            "frame_number": 1818,
+            "timestamp": 75.82575,
+            "confidence": 0.8688282370567322,
+            "image_size": {
+                "width": 741,
+                "height": 741
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1845_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1845_000.jpg",
+            "frame_number": 1845,
+            "timestamp": 76.951875,
+            "confidence": 0.7136216759681702,
+            "image_size": {
+                "width": 450,
+                "height": 450
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1854_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1854_000.jpg",
+            "frame_number": 1854,
+            "timestamp": 77.32724999999999,
+            "confidence": 0.6807014346122742,
+            "image_size": {
+                "width": 420,
+                "height": 420
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1863_000",
+            "file_path": "C:\\GIT\\CineFeel_practice\\cinefeel_pipe\\src\\object_detection\\result\\img\\0001\\deepface_ready\\0001_deepface_face_1863_000.jpg",
+            "frame_number": 1863,
+            "timestamp": 77.702625,
+            "confidence": 0.725371241569519,
+            "image_size": {
+                "width": 423,
+                "height": 423
+            },
+            "analysis_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        }
+    ]
 }

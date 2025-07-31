@@ -26,7 +26,8 @@ class DeepfacePreparator:
             config: 설정 객체
         """
         self.config = config
-        self.deepface_requirements = config.get_deepface_requirements()
+        # 초기화 시점에는 기본 설정 사용, 실행 시 동적으로 업데이트됨
+        self.deepface_requirements = config.get_relaxed_deepface_requirements()
     
     def prepare_face_data(self, face_detections: List[FaceDetectionResult], 
                          video_path: Path, movie_id: int) -> Dict[str, Any]:
@@ -41,6 +42,22 @@ class DeepfacePreparator:
         Returns:
             준비된 데이터 정보
         """
+        # 실행 시점에 현재 설정을 다시 로드
+        self.deepface_requirements = self.config.get_relaxed_deepface_requirements()
+        
+        # 안전성 검증
+        if self.deepface_requirements is None:
+            print("[ERROR] deepface_requirements is None, using default config")
+            self.deepface_requirements = {
+                "min_confidence": 0.5,
+                "min_face_size": 50,
+                "quality_threshold": 0.3,
+                "brightness_min": 0.1,
+                "brightness_max": 0.98,
+                "max_yaw": 45.0,
+                "max_roll": 30.0,
+                "blur_threshold": 15.0
+            }
         # Deepface 준비된 얼굴만 필터링
         deepface_ready_faces = self._filter_deepface_ready_faces(face_detections)
         
@@ -134,9 +151,11 @@ class DeepfacePreparator:
         return result
     
     def _filter_deepface_ready_faces(self, face_detections: List[FaceDetectionResult]) -> List[FaceDetectionResult]:
-        """Deepface 분석 준비된 얼굴만 필터링"""
+        """Deepface 분석 준비된 얼굴만 필터링 (완화된 조건 적용)"""
         filtered_faces = []
         print(f"[DEBUG] Starting _filter_deepface_ready_faces with {len(face_detections)} faces.")
+        print(f"[DEBUG] Using strictness level: {self.config.deepface_strictness_level}")
+        print(f"[DEBUG] Current requirements: {self.deepface_requirements}")
         
         for face in face_detections:
             # 최소 신뢰도 확인
@@ -150,15 +169,30 @@ class DeepfacePreparator:
                 print(f"[DEBUG] Face {face.detection_id} failed size check: {face_size} < {self.deepface_requirements['min_face_size']**2}")
                 continue
             
-            # 품질 임계값 확인
+            # 품질 임계값 확인 (완화된 조건)
             if face.face_quality["blur_score"] < self.deepface_requirements["quality_threshold"]:
                 print(f"[DEBUG] Face {face.detection_id} failed blur score check: {face.face_quality['blur_score']} < {self.deepface_requirements['quality_threshold']}")
                 continue
             
-            # 밝기 확인
+            # 밝기 확인 (완화된 조건)
             brightness = face.face_quality["brightness"]
-            if not (0.3 <= brightness <= 0.9):
-                print(f"[DEBUG] Face {face.detection_id} failed brightness check: {brightness} not in [0.3, 0.9]")
+            brightness_min = self.deepface_requirements.get("brightness_min", 0.3)
+            brightness_max = self.deepface_requirements.get("brightness_max", 0.9)
+            
+            if not (brightness_min <= brightness <= brightness_max):
+                print(f"[DEBUG] Face {face.detection_id} failed brightness check: {brightness} not in [{brightness_min}, {brightness_max}]")
+                continue
+            
+            # 얼굴 방향 확인 (완화된 조건)
+            max_yaw = self.deepface_requirements.get("max_yaw", 30.0)
+            max_roll = self.deepface_requirements.get("max_roll", 15.0)
+            
+            if abs(face.face_orientation["yaw"]) > max_yaw:
+                print(f"[DEBUG] Face {face.detection_id} failed yaw check: {abs(face.face_orientation['yaw'])} > {max_yaw}")
+                continue
+                
+            if abs(face.face_orientation["roll"]) > max_roll:
+                print(f"[DEBUG] Face {face.detection_id} failed roll check: {abs(face.face_orientation['roll'])} > {max_roll}")
                 continue
             
             print(f"[DEBUG] Face {face.detection_id} PASSED all initial filters.")
@@ -215,29 +249,35 @@ class DeepfacePreparator:
         return aligned_face
     
     def _validate_face_quality(self, face_crop: np.ndarray, face: FaceDetectionResult) -> bool:
-        """얼굴 품질 검증"""
+        """얼굴 품질 검증 (완화된 조건 적용)"""
         if face_crop.size == 0:
             print(f"[DEBUG] Face {face.detection_id} failed validation: empty crop.")
             return False
         
-        # 최소 크기 확인
+        # 최소 크기 확인 (완화된 조건)
         min_size = self.deepface_requirements["min_face_size"]
         if face_crop.shape[0] < min_size or face_crop.shape[1] < min_size:
             print(f"[DEBUG] Face {face.detection_id} failed validation: size check. Crop size: {face_crop.shape[:2]}, Min size: {min_size}")
             return False
         
-        # 블러 검증
+        # 블러 검증 (완화된 조건)
         gray_face = cv2.cvtColor(face_crop, cv2.COLOR_BGR2GRAY)
         blur_score = cv2.Laplacian(gray_face, cv2.CV_64F).var()
         
-        if blur_score < self.config.post_crop_blur_threshold:
-            print(f"[DEBUG] Face {face.detection_id} failed validation: blur check. Score: {blur_score} < {self.config.post_crop_blur_threshold}")
+        # 완화된 블러 임계값 사용
+        blur_threshold = self.deepface_requirements.get("blur_threshold", self.config.post_crop_blur_threshold)
+        
+        if blur_score < blur_threshold:
+            print(f"[DEBUG] Face {face.detection_id} failed validation: blur check. Score: {blur_score} < {blur_threshold}")
             return False
         
-        # 밝기 검증
+        # 밝기 검증 (완화된 조건)
         brightness = np.mean(gray_face) / 255.0
-        if not (self.config.post_crop_brightness_min <= brightness <= self.config.post_crop_brightness_max):
-            print(f"[DEBUG] Face {face.detection_id} failed validation: brightness check. Value: {brightness} not in [{self.config.post_crop_brightness_min}, {self.config.post_crop_brightness_max}]")
+        brightness_min = self.deepface_requirements.get("brightness_min", self.config.post_crop_brightness_min)
+        brightness_max = self.deepface_requirements.get("brightness_max", self.config.post_crop_brightness_max)
+        
+        if not (brightness_min <= brightness <= brightness_max):
+            print(f"[DEBUG] Face {face.detection_id} failed validation: brightness check. Value: {brightness} not in [{brightness_min}, {brightness_max}]")
             return False
         
         print(f"[DEBUG] Face {face.detection_id} PASSED validation after crop.")
@@ -326,6 +366,85 @@ class DeepfacePreparator:
             f.write(util.dumps(input_list))
         
         print(f"Deepface 입력 리스트 생성 완료: {output_path}")
+    
+    def prepare_face_data_hybrid(self, face_detections: List[FaceDetectionResult], 
+                                video_path: Path, movie_id: int,
+                                include_bbox_info: bool = True) -> Dict[str, Any]:
+        """
+        하이브리드 방식으로 Deepface 분석을 위한 얼굴 데이터 준비
+        - 크롭된 얼굴 이미지 + 바운딩 박스 메타데이터
+        
+        Args:
+            face_detections: 얼굴 탐지 결과 리스트
+            video_path: 원본 비디오 경로
+            movie_id: 영화 ID
+            include_bbox_info: 바운딩 박스 정보 포함 여부
+            
+        Returns:
+            준비된 데이터 정보 (크롭 이미지 + 메타데이터)
+        """
+        # 기존 prepare_face_data 호출
+        prepared_data = self.prepare_face_data(face_detections, video_path, movie_id)
+        
+        if not prepared_data["prepared_faces"]:
+            return prepared_data
+        
+        # 바운딩 박스 정보 추가
+        if include_bbox_info:
+            for face_info in prepared_data["prepared_faces"]:
+                # 원본 탐지 결과에서 바운딩 박스 정보 찾기
+                original_face = next(
+                    (f for f in face_detections if f.detection_id == face_info["detection_id"]), 
+                    None
+                )
+                
+                if original_face:
+                    face_info["bbox_info"] = {
+                        "original_bbox": original_face.bbox,
+                        "landmarks": original_face.landmarks,
+                        "face_orientation": original_face.face_orientation,
+                        "face_quality": original_face.face_quality,
+                        "frame_number": original_face.frame_number,
+                        "timestamp": original_face.timestamp
+                    }
+        
+        return prepared_data
+
+    def create_deepface_input_with_context(self, prepared_data: Dict[str, Any], 
+                                          output_path: Path) -> None:
+        """
+        컨텍스트 정보가 포함된 Deepface 입력 리스트 생성
+        
+        Args:
+            prepared_data: 준비된 얼굴 데이터
+            output_path: 출력 파일 경로
+        """
+        input_data = {
+            "version": "1.1.0",
+            "total_faces": len(prepared_data["prepared_faces"]),
+            "analysis_types": prepared_data["analysis_types"],
+            "faces": []
+        }
+        
+        for face_info in prepared_data["prepared_faces"]:
+            face_entry = {
+                "detection_id": face_info["detection_id"],
+                "file_path": face_info["file_path"],
+                "image_size": face_info["image_size"],
+                "analysis_ready": face_info.get("analysis_ready", {})
+            }
+            
+            # 바운딩 박스 정보가 있으면 추가
+            if "bbox_info" in face_info:
+                face_entry["context"] = face_info["bbox_info"]
+            
+            input_data["faces"].append(face_entry)
+        
+        # JSON 파일로 저장
+        with open(output_path, 'w', encoding='utf-8') as f:
+            f.write(util.dumps(input_data))
+        
+        print(f"컨텍스트 정보가 포함된 Deepface 입력 리스트 저장: {output_path}")
     
     def create_analysis_batches(self, prepared_data: Dict[str, Any], 
                                batch_size: int = 10) -> Dict[str, List[List[str]]]:

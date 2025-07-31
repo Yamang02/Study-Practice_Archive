@@ -28,7 +28,7 @@ class DetectionConfig:
     max_face_size: int = 500
     min_face_confidence: float = 0.7
     face_quality_threshold: float = 0.6
-    post_crop_blur_threshold: float = 60.0  # 크롭 후 블러 임계값
+    post_crop_blur_threshold: float = 25.0  # 크롭 후 블러 임계값
     post_crop_brightness_min: float = 0.2  # 크롭 후 최소 밝기
     post_crop_brightness_max: float = 0.95  # 크롭 후 최대 밝기
     
@@ -36,6 +36,12 @@ class DetectionConfig:
     deepface_ready_confidence: float = 0.8
     deepface_ready_min_size: int = 100
     face_alignment_enabled: bool = True
+    
+    # Deepface 조건 완화 설정
+    deepface_strictness_level: str = "normal"  # "strict", "normal", "relaxed", "max_relaxed"
+    
+    # Deepface 엄격도별 설정값
+    deepface_strictness_configs: Dict[str, Dict[str, Any]] = None
     
     # 처리 설정
     frame_interval: float = 0.4  # 프레임 간격 (초)
@@ -56,9 +62,65 @@ class DetectionConfig:
     annotated_images_dir: Path = img_dir / "annotated_images"
     
     def __post_init__(self):
-        """초기화 후 디렉토리 생성"""
+        """초기화 후 디렉토리 생성 및 설정 초기화"""
         for dir_path in [self.result_dir, self.img_dir, self.json_dir, self.video_dir]:
             dir_path.mkdir(parents=True, exist_ok=True)
+        
+        # Deepface 엄격도별 설정 초기화
+        self._init_deepface_strictness_configs()
+    
+    def _init_deepface_strictness_configs(self):
+        """Deepface 엄격도별 설정값 초기화"""
+        self.deepface_strictness_configs = {
+            "strict": {
+                "min_confidence": 0.9,
+                "min_face_size": 120,
+                "face_alignment": True,
+                "quality_threshold": 0.8,
+                "brightness_min": 0.4,
+                "brightness_max": 0.8,
+                "max_yaw": 15.0,
+                "max_roll": 10.0,
+                "blur_threshold": 50.0,
+                "description": "엄격한 조건 - 고품질 얼굴만"
+            },
+            "normal": {
+                "min_confidence": self.deepface_ready_confidence,
+                "min_face_size": self.deepface_ready_min_size,
+                "face_alignment": self.face_alignment_enabled,
+                "quality_threshold": self.face_quality_threshold,
+                "brightness_min": 0.3,
+                "brightness_max": 0.9,
+                "max_yaw": 30.0,
+                "max_roll": 15.0,
+                "blur_threshold": self.post_crop_blur_threshold,
+                "description": "일반 조건 - 기본 설정"
+            },
+            "relaxed": {
+                "min_confidence": 0.5,
+                "min_face_size": 50,
+                "face_alignment": self.face_alignment_enabled,
+                "quality_threshold": 0.3,
+                "brightness_min": 0.1,
+                "brightness_max": 0.98,
+                "max_yaw": 45.0,
+                "max_roll": 30.0,
+                "blur_threshold": 15.0,
+                "description": "완화된 조건 - 더 많은 얼굴 포함"
+            },
+            "max_relaxed": {
+                "min_confidence": 0.3,
+                "min_face_size": 30,
+                "face_alignment": False,
+                "quality_threshold": 0.1,
+                "brightness_min": 0.05,
+                "brightness_max": 0.99,
+                "max_yaw": 60.0,
+                "max_roll": 45.0,
+                "blur_threshold": 5.0,
+                "description": "최대 완화 조건 - 최대한 많은 얼굴 포함"
+            }
+        }
     
     def to_dict(self) -> Dict[str, Any]:
         """설정을 딕셔너리로 변환"""
@@ -110,4 +172,34 @@ class DetectionConfig:
             "min_face_size": self.deepface_ready_min_size,
             "face_alignment": self.face_alignment_enabled,
             "quality_threshold": self.face_quality_threshold
-        } 
+        }
+    
+    def get_relaxed_deepface_requirements(self) -> Dict[str, Any]:
+        """완화된 Deepface 분석 요구사항 반환"""
+        if self.deepface_strictness_level in self.deepface_strictness_configs:
+            return self.deepface_strictness_configs[self.deepface_strictness_level].copy()
+        else:
+            # 기본값으로 normal 설정 반환
+            return self.deepface_strictness_configs["normal"].copy()
+    
+    def get_strictness_levels(self) -> List[str]:
+        """사용 가능한 엄격도 레벨 목록 반환"""
+        return list(self.deepface_strictness_configs.keys())
+    
+    def get_strictness_description(self, level: str = None) -> str:
+        """엄격도 레벨에 대한 설명 반환"""
+        if level is None:
+            level = self.deepface_strictness_level
+        
+        if level in self.deepface_strictness_configs:
+            return self.deepface_strictness_configs[level]["description"]
+        else:
+            return "알 수 없는 엄격도 레벨"
+    
+    def set_strictness_level(self, level: str) -> bool:
+        """엄격도 레벨 설정"""
+        if level in self.deepface_strictness_configs:
+            self.deepface_strictness_level = level
+            return True
+        else:
+            return False 

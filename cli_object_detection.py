@@ -263,8 +263,6 @@ class ObjectDetectionCLI:
             
             # 분석 리포트 생성
             report_file = json_output_dir / f"{source_path.stem}_report.json"
-            # prepared_data가 아직 정의되지 않았으므로 기본값 0 사용
-            result_manager.create_analysis_report(detections, report_file, 0)
             
             # 주석이 추가된 미디어 저장
             if self.config.save_annotated_video or self.config.save_annotated_images:
@@ -285,64 +283,89 @@ class ObjectDetectionCLI:
                 )
                 print(f"저장된 얼굴 크롭: {len(saved_crops)}개")
 
-            # Deepface 준비
+            # Deepface 준비 - 변수 초기화
             prepared_data = None
             input_list_file = None
-            deepface_prepared_count = 0 # deepface_prepared_count 초기화
+            deepface_prepared_count = 0
             
             if detections.get('face_detections'):
                 print("\n🔍 Deepface 분석 준비 중...")
+                deepface_prep = DeepfacePreparator(self.config)
                 
-                try:
-                    deepface_prep = DeepfacePreparator(self.config)
+                # Deepface 요구사항 검증
+                validation = deepface_prep.validate_deepface_requirements(detections['face_detections'])
+                
+                # Deepface 조건 엄격도 선택
+                print("\n🔍 Deepface 조건 엄격도 선택:")
+                strictness_levels = self.config.get_strictness_levels()
+                
+                for i, level in enumerate(strictness_levels, 1):
+                    description = self.config.get_strictness_description(level)
+                    print(f"{i}. {level.title()} - {description}")
+                
+                while True:
+                    strictness_choice = input(f"선택 (1-{len(strictness_levels)}, 기본값: 3): ").strip()
+                    if not strictness_choice:
+                        strictness_choice = "3"
                     
-                    # Deepface 요구사항 검증
-                    validation = deepface_prep.validate_deepface_requirements(detections['face_detections'])
+                    try:
+                        choice_idx = int(strictness_choice) - 1
+                        if 0 <= choice_idx < len(strictness_levels):
+                            selected_level = strictness_levels[choice_idx]
+                            break
+                        else:
+                            print(f"❌ 1-{len(strictness_levels)} 사이의 번호를 입력해주세요.")
+                    except ValueError:
+                        print("❌ 올바른 숫자를 입력해주세요.")
+                
+                # 엄격도 설정 적용
+                if self.config.set_strictness_level(selected_level):
+                    description = self.config.get_strictness_description(selected_level)
+                    print(f"✅ Deepface 조건 엄격도: {selected_level.title()} - {description}")
+                else:
+                    print("❌ 엄격도 레벨 설정에 실패했습니다.")
+                
+                # 하이브리드 방식 선택
+                print("\n📋 Deepface 데이터 준비 방식 선택:")
+                print("1. 기본 방식 (크롭된 얼굴만)")
+                print("2. 하이브리드 방식 (크롭된 얼굴 + 바운딩 박스 메타데이터)")
+                
+                while True:
+                    choice = input("선택 (1-2, 기본값: 2): ").strip()
+                    if not choice:
+                        choice = "2"
                     
-                    # Deepface 준비된 얼굴 데이터 생성
+                    if choice in ["1", "2"]:
+                        break
+                    else:
+                        print("❌ 1 또는 2를 입력해주세요.")
+                
+                # 선택된 방식으로 데이터 준비
+                if choice == "1":
+                    # 기본 방식
                     prepared_data = deepface_prep.prepare_face_data(
                         detections['face_detections'],
                         source_path,
                         movie_id
                     )
-                    
-                    # Deepface 입력 리스트 생성
                     input_list_file = json_output_dir / f"{source_path.stem}_deepface_input.json"
                     deepface_prep.create_deepface_input_list(prepared_data, input_list_file)
-                    
-                except Exception as e:
-                    print(f"Deepface 준비 중 오류: {e}")
-                    prepared_data = None
+                else:
+                    # 하이브리드 방식
+                    prepared_data = deepface_prep.prepare_face_data_hybrid(
+                        detections['face_detections'],
+                        source_path,
+                        movie_id,
+                        include_bbox_info=True
+                    )
+                    input_list_file = json_output_dir / f"{source_path.stem}_deepface_input_with_context.json"
+                    deepface_prep.create_deepface_input_with_context(prepared_data, input_list_file)
             
             # 결과 요약
-            deepface_prepared_count = 0
-            if prepared_data and 'summary' in prepared_data and 'total_prepared' in prepared_data['summary']:
-                deepface_prepared_count = prepared_data['summary']['total_prepared']
+            deepface_prepared_count = prepared_data['summary']['total_prepared'] if prepared_data else 0
             
-            # 결과 출력
-            summary = result_manager.get_result_summary(detections, deepface_prepared_count)
-            
-            print(f"\n✅ 처리 완료!")
-            print(f"📊 결과 요약:")
-            print(f"  - 총 얼굴: {summary['summary']['total_faces']}")
-            print(f"  - Deepface 준비 얼굴: {summary['summary']['deepface_ready_faces']}")
-            print(f"  - 고신뢰도 얼굴: {summary['summary']['high_confidence_faces']}")
-            print(f"  - 분석 준비 상태: {'예' if summary['analysis_ready'] else '아니오'}")
-            
-            print(f"\n📁 결과 파일:")
-            print(f"  - 탐지 결과: {detection_file}")
-            print(f"  - 분석 리포트: {report_file}")
-            if prepared_data:
-                print(f"  - Deepface 입력: {input_list_file}")
-                print(f"  - 전체 얼굴 크롭: {self.config.img_dir / f'{movie_id:04d}' / 'all_faces'}")
-                print(f"  - Deepface 준비 얼굴: {self.config.img_dir / f'{movie_id:04d}' / 'deepface_ready'}")
-            if source_path.suffix.lower() in ['.mp4', '.avi', '.mov']:
-                print(f"  - 주석 비디오: {self.config.annotated_videos_dir / f'{movie_id:04d}'}")
-            else:
-                print(f"  - 주석 이미지: {self.config.annotated_images_dir / f'{movie_id:04d}'}")
-            
-            if not detections.get('face_detections'):
-                print("❌ 얼굴이 탐지되지 않았습니다.")
+            # 분석 리포트 생성 (deepface_prepared_count가 계산된 후)
+            result_manager.create_analysis_report(detections, report_file, deepface_prepared_count)
                 
         except Exception as e:
             print(f"❌ 처리 중 오류 발생: {e}")

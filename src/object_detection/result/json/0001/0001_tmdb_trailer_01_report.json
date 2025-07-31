@@ -2,12 +2,12 @@
     "analysis_summary": {
         "movie_id": 1,
         "media_file": "0001_tmdb_trailer_01.mp4",
-        "analysis_date": "2025-07-30T18:59:05.905322",
+        "analysis_date": "2025-07-31T16:59:51.046495",
         "processing_time": "N/A"
     },
     "face_analysis": {
         "total_faces": 107,
-        "deepface_ready_faces": 0,
+        "deepface_ready_faces": 83,
         "high_confidence_faces": 47,
         "face_quality_distribution": {
             "blur_score_stats": {

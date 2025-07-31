@@ -49,7 +49,9 @@ def main():
     try:
         detections = processor.process_video(
             video_path=video_path,
-            movie_id=1
+            movie_id=1,
+            detect_faces=True,
+            detect_objects=False
         )
         print(f"처리 완료: 얼굴 {len(detections['face_detections'])}개 탐지")
     except Exception as e:
@@ -67,16 +69,6 @@ def main():
     # 분석 리포트 생성
     report_file = config.detections_dir / f"{video_path.stem}_report.json"
     result_manager.create_analysis_report(detections, report_file)
-    
-    # 5-1. 모든 얼굴 크롭 저장
-    if detections['face_detections']:
-        print("\n5-1. 모든 얼굴 크롭 저장...")
-        saved_crops = processor.save_face_crops(
-            video_path,
-            detections['face_detections'],
-            1  # movie_id
-        )
-        print(f"저장된 얼굴 크롭: {len(saved_crops)}개")
     
     # 6. Deepface 준비
     print("\n6. Deepface 분석 준비...")
@@ -101,42 +93,28 @@ def main():
     input_list_file = None
     
     if detections['face_detections']:
-        try:
-            prepared_data = deepface_prep.prepare_face_data(
-                detections['face_detections'],
-                video_path,
-                config.deepface_ready_dir
-            )
-            
-            print(f"\nDeepface 준비 완료:")
-            print(f"  - 준비된 얼굴: {prepared_data['summary']['total_prepared']}")
-            print(f"  - 감정 분석용: {prepared_data['summary']['emotion_ready']}")
-            print(f"  - 나이/성별 분석용: {prepared_data['summary']['age_gender_ready']}")
-            print(f"  - 인종 분석용: {prepared_data['summary']['race_ready']}")
-            print(f"  - 얼굴 인식용: {prepared_data['summary']['recognition_ready']}")
-            
-            # Deepface 입력 리스트 생성
-            input_list_file = config.deepface_ready_dir / f"{video_path.stem}_deepface_input.json"
-            deepface_prep.create_deepface_input_list(prepared_data, input_list_file)
-            
-        except Exception as e:
-            print(f"Deepface 준비 중 오류: {e}")
-            prepared_data = None
+        prepared_data = deepface_prep.prepare_face_data(
+            detections['face_detections'],
+            video_path,
+            config.deepface_ready_dir
+        )
+        
+        print(f"\nDeepface 준비 완료:")
+        print(f"  - 준비된 얼굴: {prepared_data['summary']['total_prepared']}")
+        print(f"  - 감정 분석용: {prepared_data['summary']['emotion_ready']}")
+        print(f"  - 나이/성별 분석용: {prepared_data['summary']['age_gender_ready']}")
+        print(f"  - 인종 분석용: {prepared_data['summary']['race_ready']}")
+        print(f"  - 얼굴 인식용: {prepared_data['summary']['recognition_ready']}")
+        
+        # Deepface 입력 리스트 생성
+        input_list_file = config.deepface_ready_dir / f"{video_path.stem}_deepface_input.json"
+        deepface_prep.create_deepface_input_list(prepared_data, input_list_file)
+    else:
+        print("\nDeepface 준비: 얼굴이 탐지되지 않아 Deepface 분석을 건너뜁니다.")
     
     # 7. 결과 요약
     print("\n7. 처리 완료!")
-    print(f"[DEBUG] 결과 요약 시작 - prepared_data: {prepared_data}")
-    deepface_prepared_count = 0
-    if prepared_data and 'summary' in prepared_data and 'total_prepared' in prepared_data['summary']:
-        deepface_prepared_count = prepared_data['summary']['total_prepared']
-        print(f"[DEBUG] deepface_prepared_count 설정: {deepface_prepared_count}")
-    else:
-        print(f"[DEBUG] prepared_data 조건 불만족 - deepface_prepared_count: 0")
-    
-    print(f"[DEBUG] get_result_summary 호출 시작")
-    summary = result_manager.get_result_summary(detections, deepface_prepared_count)
-    print(f"[DEBUG] get_result_summary 완료")
-    
+    summary = result_manager.get_result_summary(detections)
     print(f"최종 결과:")
     print(f"  - 총 얼굴: {summary['summary']['total_faces']}")
     print(f"  - Deepface 준비 얼굴: {summary['summary']['deepface_ready_faces']}")
@@ -146,14 +124,10 @@ def main():
     print(f"\n결과 파일 위치:")
     print(f"  - 탐지 결과: {detection_file}")
     print(f"  - 분석 리포트: {report_file}")
-    if detections['face_detections']:
-        print(f"  - 전체 얼굴 크롭: {config.img_dir / '0001' / 'all_faces'}")
-        if prepared_data:
-            print(f"  - Deepface 입력: {input_list_file}")
+    if input_list_file:
+        print(f"  - Deepface 입력: {input_list_file}")
+        print(f"  - 얼굴 크롭: {config.face_crops_dir}")
         print(f"  - Deepface 준비: {config.deepface_ready_dir}")
-    
-    if not detections['face_detections']:
-        print("❌ 얼굴이 탐지되지 않았습니다.")
 
 
 if __name__ == "__main__":
