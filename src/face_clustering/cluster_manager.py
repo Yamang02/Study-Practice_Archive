@@ -45,21 +45,29 @@ class ClusterManager:
         """
         self.base_dir = Path(base_dir)
         self.clusters_dir = self.base_dir / "clusters"
-        self.metadata_file = self.base_dir / "cluster_metadata.json"
+        self.metadata_dir = self.base_dir / "metadata"
         
         # 디렉토리 생성
         self.clusters_dir.mkdir(parents=True, exist_ok=True)
+        self.metadata_dir.mkdir(parents=True, exist_ok=True)
         
-        # 메타데이터 로드
+        # 메타데이터는 영화별로 관리 (초기화시에는 로드하지 않음)
         self.persons: Dict[str, PersonInfo] = {}
         self.cluster_mapping: Dict[int, str] = {}  # cluster_id -> person_id
-        self.load_metadata()
+        self.current_movie_id: str = None
     
-    def load_metadata(self):
-        """메타데이터 파일에서 인물 정보 로드"""
-        if self.metadata_file.exists():
+    def get_metadata_file(self, movie_id: str) -> Path:
+        """영화별 메타데이터 파일 경로 반환"""
+        return self.metadata_dir / f"{movie_id}_cluster_metadata.json"
+    
+    def load_metadata(self, movie_id: str):
+        """특정 영화의 메타데이터 파일에서 인물 정보 로드"""
+        self.current_movie_id = movie_id
+        metadata_file = self.get_metadata_file(movie_id)
+        
+        if metadata_file.exists():
             try:
-                with open(self.metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                 
                 # PersonInfo 객체로 변환
@@ -70,17 +78,31 @@ class ClusterManager:
                 # 문자열 키를 정수로 변환
                 self.cluster_mapping = {int(k): v for k, v in self.cluster_mapping.items()}
                 
-                print(f"✅ 메타데이터 로드 완료: {len(self.persons)}명의 인물 정보")
+                print(f"✅ 영화 {movie_id} 메타데이터 로드 완료: {len(self.persons)}명의 인물 정보")
                 
             except Exception as e:
-                print(f"❌ 메타데이터 로드 실패: {e}")
+                print(f"❌ 영화 {movie_id} 메타데이터 로드 실패: {e}")
                 self.persons = {}
                 self.cluster_mapping = {}
+        else:
+            print(f"📄 영화 {movie_id}의 새로운 메타데이터 파일 생성")
+            self.persons = {}
+            self.cluster_mapping = {}
     
-    def save_metadata(self):
-        """메타데이터를 파일에 저장"""
+    def save_metadata(self, movie_id: str = None):
+        """특정 영화의 메타데이터를 파일에 저장"""
+        if movie_id is None:
+            movie_id = self.current_movie_id
+        
+        if movie_id is None:
+            print("❌ movie_id가 설정되지 않았습니다.")
+            return
+        
+        metadata_file = self.get_metadata_file(movie_id)
+        
         try:
             data = {
+                "movie_id": movie_id,
                 "persons": {
                     person_id: {
                         "person_id": info.person_id,
@@ -99,13 +121,13 @@ class ClusterManager:
                 "last_updated": datetime.now().isoformat()
             }
             
-            with open(self.metadata_file, 'w', encoding='utf-8') as f:
+            with open(metadata_file, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             
-            print(f"💾 메타데이터 저장 완료: {self.metadata_file}")
+            print(f"💾 영화 {movie_id} 메타데이터 저장 완료: {metadata_file}")
             
         except Exception as e:
-            print(f"❌ 메타데이터 저장 실패: {e}")
+            print(f"❌ 영화 {movie_id} 메타데이터 저장 실패: {e}")
     
     def import_classification_results(self, classification_results: Dict[str, Any], 
                                     source_dir: Path) -> Dict[str, str]:
@@ -120,6 +142,10 @@ class ClusterManager:
             {cluster_id: person_id} 매핑 딕셔너리
         """
         print("📥 분류 결과 가져오기 시작...")
+        
+        if not self.current_movie_id:
+            print("❌ movie_id가 설정되지 않았습니다.")
+            return {}
         
         imported_persons = {}
         
@@ -145,8 +171,9 @@ class ClusterManager:
                 )
             )
             
-            # 클러스터 디렉토리 생성 및 이미지 복사
-            person_dir = self.clusters_dir / person_id
+            # 영화별 클러스터 디렉토리 생성 및 이미지 복사
+            movie_cluster_dir = self.clusters_dir / self.current_movie_id
+            person_dir = movie_cluster_dir / person_id
             person_dir.mkdir(parents=True, exist_ok=True)
             
             # 소스 디렉토리에서 이미지 복사
@@ -235,13 +262,18 @@ class ClusterManager:
         if source_person_id not in self.persons or target_person_id not in self.persons:
             return False
         
+        if not self.current_movie_id:
+            print("❌ movie_id가 설정되지 않았습니다.")
+            return False
+        
         try:
             source_info = self.persons[source_person_id]
             target_info = self.persons[target_person_id]
             
-            # 소스 디렉토리의 이미지들을 타겟 디렉토리로 이동
-            source_dir = self.clusters_dir / source_person_id
-            target_dir = self.clusters_dir / target_person_id
+            # 영화별 디렉토리에서 소스 디렉토리의 이미지들을 타겟 디렉토리로 이동
+            movie_cluster_dir = self.clusters_dir / self.current_movie_id
+            source_dir = movie_cluster_dir / source_person_id
+            target_dir = movie_cluster_dir / target_person_id
             
             if source_dir.exists():
                 for img_file in source_dir.glob("*.jpg"):
@@ -269,7 +301,7 @@ class ClusterManager:
             return True
             
         except Exception as e:
-            print(f"❌ 인물 병합 실패: {e}")
+            print(f"❌인물 병합 실패: {e}")
             return False
     
     def list_persons(self) -> List[PersonInfo]:

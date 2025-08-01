@@ -84,23 +84,31 @@ class LabelingSystem:
             base_dir: 라벨링 데이터가 저장될 기본 디렉토리
         """
         self.base_dir = Path(base_dir)
-        self.labels_file = self.base_dir / "image_labels.json"
-        self.profiles_file = self.base_dir / "emotion_profiles.json"
         
         # 디렉토리 생성
         self.base_dir.mkdir(parents=True, exist_ok=True)
         
-        # 데이터 로드
+        # 데이터는 영화별로 관리 (초기화시에는 로드하지 않음)
         self.image_labels: Dict[str, ImageLabel] = {}
         self.person_profiles: Dict[str, PersonEmotionProfile] = {}
-        self.load_labels()
-        self.load_profiles()
+        self.current_movie_id: str = None
     
-    def load_labels(self):
-        """이미지 라벨 데이터 로드"""
-        if self.labels_file.exists():
+    def get_labels_file(self, movie_id: str) -> Path:
+        """영화별 라벨 파일 경로 반환"""
+        return self.base_dir / f"{movie_id}_image_labels.json"
+    
+    def get_profiles_file(self, movie_id: str) -> Path:
+        """영화별 감정 프로필 파일 경로 반환"""
+        return self.base_dir / f"{movie_id}_emotion_profiles.json"
+    
+    def load_labels(self, movie_id: str):
+        """특정 영화의 이미지 라벨 데이터 로드"""
+        self.current_movie_id = movie_id
+        labels_file = self.get_labels_file(movie_id)
+        
+        if labels_file.exists():
             try:
-                with open(self.labels_file, 'r', encoding='utf-8') as f:
+                with open(labels_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                 
                 for image_path, label_data in data.items():
@@ -110,30 +118,47 @@ class LabelingSystem:
                     
                     self.image_labels[image_path] = ImageLabel(**label_data)
                 
-                print(f"✅ 이미지 라벨 로드 완료: {len(self.image_labels)}개")
+                print(f"✅ 영화 {movie_id} 라벨 로드 완료: {len(self.image_labels)}개")
                 
             except Exception as e:
-                print(f"❌ 이미지 라벨 로드 실패: {e}")
+                print(f"❌ 영화 {movie_id} 라벨 로드 실패: {e}")
                 self.image_labels = {}
+        else:
+            print(f"📄 영화 {movie_id}의 새로운 라벨 파일 생성")
+            self.image_labels = {}
     
-    def load_profiles(self):
-        """인물 감정 프로필 로드"""
-        if self.profiles_file.exists():
+    def load_profiles(self, movie_id: str):
+        """특정 영화의 인물 감정 프로필 로드"""
+        profiles_file = self.get_profiles_file(movie_id)
+        
+        if profiles_file.exists():
             try:
-                with open(self.profiles_file, 'r', encoding='utf-8') as f:
+                with open(profiles_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                 
                 for person_id, profile_data in data.items():
                     self.person_profiles[person_id] = PersonEmotionProfile(**profile_data)
                 
-                print(f"✅ 감정 프로필 로드 완료: {len(self.person_profiles)}명")
+                print(f"✅ 영화 {movie_id} 감정 프로필 로드 완료: {len(self.person_profiles)}명")
                 
             except Exception as e:
-                print(f"❌ 감정 프로필 로드 실패: {e}")
+                print(f"❌ 영화 {movie_id} 감정 프로필 로드 실패: {e}")
                 self.person_profiles = {}
+        else:
+            print(f"📄 영화 {movie_id}의 새로운 감정 프로필 파일 생성")
+            self.person_profiles = {}
     
-    def save_labels(self):
-        """이미지 라벨 데이터 저장"""
+    def save_labels(self, movie_id: str = None):
+        """특정 영화의 이미지 라벨 데이터 저장"""
+        if movie_id is None:
+            movie_id = self.current_movie_id
+        
+        if movie_id is None:
+            print("❌ movie_id가 설정되지 않았습니다.")
+            return
+        
+        labels_file = self.get_labels_file(movie_id)
+        
         try:
             data = {}
             for image_path, label in self.image_labels.items():
@@ -143,29 +168,41 @@ class LabelingSystem:
                 label_dict['quality'] = label.quality.value
                 data[image_path] = label_dict
             
-            with open(self.labels_file, 'w', encoding='utf-8') as f:
+            with open(labels_file, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             
-            print(f"💾 이미지 라벨 저장 완료: {len(data)}개")
+            print(f"💾 영화 {movie_id} 라벨 저장 완료: {len(data)}개")
             
         except Exception as e:
-            print(f"❌ 이미지 라벨 저장 실패: {e}")
+            print(f"❌ 영화 {movie_id} 라벨 저장 실패: {e}")
     
-    def save_profiles(self):
-        """인물 감정 프로필 저장"""
+    def save_profiles(self, movie_id: str = None):
+        """특정 영화의 인물 감정 프로필 저장"""
+        if movie_id is None:
+            movie_id = self.current_movie_id
+        
+        if movie_id is None:
+            print("❌ movie_id가 설정되지 않았습니다.")
+            return
+        
+        profiles_file = self.get_profiles_file(movie_id)
+        
         try:
             data = {
-                person_id: asdict(profile) 
-                for person_id, profile in self.person_profiles.items()
+                "movie_id": movie_id,
+                "profiles": {
+                    person_id: asdict(profile) 
+                    for person_id, profile in self.person_profiles.items()
+                }
             }
             
-            with open(self.profiles_file, 'w', encoding='utf-8') as f:
+            with open(profiles_file, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             
-            print(f"💾 감정 프로필 저장 완료: {len(data)}명")
+            print(f"💾 영화 {movie_id} 감정 프로필 저장 완료: {len(data['profiles'])}명")
             
         except Exception as e:
-            print(f"❌ 감정 프로필 저장 실패: {e}")
+            print(f"❌ 영화 {movie_id} 감정 프로필 저장 실패: {e}")
     
     def add_image_label(self, image_path: str, person_id: str, 
                        emotion: EmotionLabel = EmotionLabel.UNKNOWN,

@@ -8,7 +8,7 @@ import json
 import numpy as np
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
-from sklearn.cluster import DBSCAN
+import networkx as nx
 from sklearn.metrics.pairwise import cosine_similarity
 import cv2
 
@@ -135,60 +135,49 @@ class FaceClassifier:
     def cluster_faces(self, similarity_matrix: np.ndarray, image_names: List[str],
                      eps: float = None, min_samples: int = 2) -> Dict[int, List[str]]:
         """
-        유사도 기반 얼굴 클러스터링
+        Connected Components 기반 얼굴 클러스터링
         
         Args:
             similarity_matrix: 유사도 행렬
             image_names: 이미지 이름 리스트
-            eps: DBSCAN eps 파라미터 (None이면 자동 계산)
-            min_samples: 클러스터 최소 샘플 수
+            eps: 사용하지 않음 (호환성 유지)
+            min_samples: 사용하지 않음 (호환성 유지)
             
         Returns:
             {cluster_id: [image_names]} 딕셔너리
         """
-        print("🎯 얼굴 클러스터링 시작...")
+        print(f"🎯 Connected Components 클러스터링 시작 (임계값: {self.similarity_threshold})")
         
-        # 유사도를 거리로 변환 (1 - similarity)
-        # 유사도가 1을 넘는 경우를 대비해 클리핑
-        similarity_matrix = np.clip(similarity_matrix, 0, 1)
-        distance_matrix = 1 - similarity_matrix
+        n = len(image_names)
         
-        # eps 자동 계산 (임계값 기반)
-        if eps is None:
-            eps = 1 - self.similarity_threshold
-            print(f"자동 계산된 eps: {eps:.3f} (similarity_threshold: {self.similarity_threshold})")
+        # 그래프 생성
+        G = nx.Graph()
+        G.add_nodes_from(range(n))
         
-        # DBSCAN 클러스터링
-        clustering = DBSCAN(
-            eps=eps,
-            min_samples=min_samples,
-            metric='precomputed'
-        )
+        # 임계값 이상의 유사도를 가진 노드들만 연결
+        edges_added = 0
+        for i in range(n):
+            for j in range(i+1, n):
+                if similarity_matrix[i][j] >= self.similarity_threshold:
+                    G.add_edge(i, j, weight=similarity_matrix[i][j])
+                    edges_added += 1
         
-        cluster_labels = clustering.fit_predict(distance_matrix)
+        print(f"📊 {edges_added}개 연결 생성 (임계값 {self.similarity_threshold} 이상)")
+        
+        # 연결된 컴포넌트 찾기
+        components = list(nx.connected_components(G))
         
         # 클러스터 결과 정리
         clusters = {}
-        noise_images = []
-        
-        for i, label in enumerate(cluster_labels):
-            if label == -1:  # 노이즈 (클러스터에 속하지 않음)
-                noise_images.append(image_names[i])
-            else:
-                if label not in clusters:
-                    clusters[label] = []
-                clusters[label].append(image_names[i])
+        for cluster_id, component in enumerate(components):
+            clusters[cluster_id] = [image_names[i] for i in component]
         
         # 결과 통계
-        print(f"✅ 클러스터링 완료:")
+        print(f"✅ Connected Components 클러스터링 완료:")
         print(f"  - 총 클러스터 수: {len(clusters)}")
-        print(f"  - 노이즈 이미지: {len(noise_images)}개")
         
         for cluster_id, images in clusters.items():
             print(f"  - 클러스터 {cluster_id}: {len(images)}개 이미지")
-        
-        if noise_images:
-            clusters[-1] = noise_images  # 노이즈를 -1 클러스터로 저장
         
         return clusters
     
@@ -199,12 +188,13 @@ class FaceClassifier:
         
         Args:
             face_dir: 얼굴 이미지가 있는 디렉토리
-            output_dir: 결과 저장할 디렉토리 (None이면 face_dir 사용)
+            output_dir: 결과 저장할 디렉토리 (None이면 face_dir 기준으로 자동 설정)
             
         Returns:
             분류 결과 딕셔너리
         """
         if output_dir is None:
+            # face_dir 기준으로 자동 설정 (기존 방식 유지)
             output_dir = face_dir.parent / f"{face_dir.name}_classified"
         
         output_dir.mkdir(parents=True, exist_ok=True)

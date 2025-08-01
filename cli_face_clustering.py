@@ -22,7 +22,8 @@ class FaceClusteringCLI:
     
     def __init__(self):
         self.movie_manager = MovieManager()
-        self.base_dir = Path(__file__).parent / "face_clustering_results"
+        # face_clustering 모듈 내부의 result 디렉토리 사용
+        self.base_dir = Path(__file__).parent / "src" / "face_clustering" / "result"
         self.base_dir.mkdir(parents=True, exist_ok=True)
         
         # 컴포넌트 초기화
@@ -180,9 +181,9 @@ class FaceClusteringCLI:
         try:
             print(f"\n🚀 분류 실행 중: {deepface_dir}")
             
-            # 출력 디렉토리 설정
+            # 출력 디렉토리 설정 - face_clustering 모듈의 result/clusters 디렉토리 사용
             movie_id = deepface_dir.parent.name
-            output_dir = self.base_dir / f"classification_{movie_id}"
+            output_dir = Path(__file__).parent / "src" / "face_clustering" / "result" / "clusters" / f"{movie_id}"
             
             # 분류 실행
             results = self.face_classifier.classify_faces_from_directory(
@@ -190,13 +191,24 @@ class FaceClusteringCLI:
                 output_dir=output_dir
             )
             
+            # movie_id별 메타데이터 로드
+            print(f"\n📥 영화 {movie_id} 메타데이터 로드...")
+            self.cluster_manager.load_metadata(movie_id)
+            self.labeling_system.load_labels(movie_id)
+            self.labeling_system.load_profiles(movie_id)
+            
             # 결과를 ClusterManager로 가져오기
             print("\n📥 클러스터 매니저로 결과 가져오기...")
             imported = self.cluster_manager.import_classification_results(results, output_dir)
             
+            # movie_id별 메타데이터 저장
+            print(f"\n💾 영화 {movie_id} 메타데이터 저장...")
+            self.cluster_manager.save_metadata(movie_id)
+            
             print(f"\n✅ 분류 완료!")
             print(f"  - 총 인물: {len(imported)}명")
             print(f"  - 결과 위치: {output_dir}")
+            print(f"  - 메타데이터: {self.cluster_manager.get_metadata_file(movie_id)}")
             
             # 통계 출력
             stats = self.cluster_manager.get_statistics()
@@ -208,19 +220,73 @@ class FaceClusteringCLI:
         except Exception as e:
             print(f"❌ 분류 실행 중 오류 발생: {e}")
     
+    def select_movie_for_management(self) -> str:
+        """클러스터 관리를 위한 영화 선택"""
+        print("\n🎬 클러스터 관리할 영화 선택")
+        print("-" * 40)
+        
+        # 사용 가능한 영화 목록 찾기
+        clusters_base = self.base_dir / "clusters"
+        available_movies = []
+        
+        if clusters_base.exists():
+            for movie_dir in clusters_base.iterdir():
+                if movie_dir.is_dir():
+                    person_count = len([d for d in movie_dir.iterdir() if d.is_dir() and d.name.startswith("person_")])
+                    if person_count > 0:
+                        available_movies.append((movie_dir.name, person_count))
+        
+        if not available_movies:
+            print("❌ 관리할 수 있는 클러스터가 없습니다.")
+            print("   먼저 인물 분류를 실행하세요.")
+            return None
+        
+        print("📂 사용 가능한 영화:")
+        for i, (movie_id, person_count) in enumerate(available_movies, 1):
+            print(f"{i}. {movie_id}: {person_count}명의 인물")
+        
+        while True:
+            try:
+                choice = input(f"\n선택할 영화 번호 (1-{len(available_movies)}): ").strip()
+                if not choice:
+                    return None
+                
+                index = int(choice) - 1
+                if 0 <= index < len(available_movies):
+                    selected_movie = available_movies[index][0]
+                    print(f"✅ 선택된 영화: {selected_movie}")
+                    return selected_movie
+                else:
+                    print(f"❌ 1-{len(available_movies)} 사이의 번호를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+
     def manage_clusters(self):
         """클러스터 관리"""
+        # 1. 영화 선택
+        movie_id = self.select_movie_for_management()
+        if not movie_id:
+            return
+        
+        # 2. 선택된 영화의 메타데이터 로드
+        print(f"\n📥 영화 {movie_id} 데이터 로드 중...")
+        self.cluster_manager.load_metadata(movie_id)
+        self.labeling_system.load_labels(movie_id)
+        self.labeling_system.load_profiles(movie_id)
+        
+        # 3. 클러스터 관리 메뉴
         while True:
-            print("\n👥 인물 클러스터 관리")
-            print("-" * 30)
+            print(f"\n👥 인물 클러스터 관리 - {movie_id}")
+            print("-" * 50)
             print("1. 인물 목록 보기")
             print("2. 인물 이름 변경")
             print("3. 인물 태그 관리")
             print("4. 인물 병합")
             print("5. 통계 보기")
+            print("6. 다른 영화 선택")
             print("0. 뒤로 가기")
             
-            choice = input("\n선택 (0-5): ").strip()
+            choice = input("\n선택 (0-6): ").strip()
             
             if choice == "0":
                 break
@@ -234,6 +300,15 @@ class FaceClusteringCLI:
                 self._merge_persons()
             elif choice == "5":
                 self._show_cluster_statistics()
+            elif choice == "6":
+                # 다른 영화 선택
+                new_movie_id = self.select_movie_for_management()
+                if new_movie_id:
+                    movie_id = new_movie_id
+                    print(f"\n📥 영화 {movie_id} 데이터 로드 중...")
+                    self.cluster_manager.load_metadata(movie_id)
+                    self.labeling_system.load_labels(movie_id)
+                    self.labeling_system.load_profiles(movie_id)
             else:
                 print("❌ 올바른 번호를 입력해주세요.")
     
@@ -370,15 +445,34 @@ class FaceClusteringCLI:
         """감정 라벨링"""
         print("\n🎭 감정 라벨링 시스템")
         print("=" * 40)
+        
+        # 1. 영화 선택
+        movie_id = self.select_movie_for_management()
+        if not movie_id:
+            return
+        
+        # 2. 선택된 영화의 데이터 로드
+        print(f"\n📥 영화 {movie_id} 라벨링 데이터 로드 중...")
+        self.cluster_manager.load_metadata(movie_id)
+        self.labeling_system.load_labels(movie_id)
+        self.labeling_system.load_profiles(movie_id)
+        
         print("감정 분석을 위한 데이터 준비 단계입니다.")
         print("현재는 기본 구조만 제공되며, 향후 확장 예정입니다.")
         
-        # 라벨링 통계
+        # 3. 선택된 영화의 라벨링 통계 출력
         stats = self.labeling_system.get_labeling_statistics()
-        print(f"\n📊 라벨링 현황:")
+        print(f"\n📊 영화 {movie_id} 라벨링 현황:")
         print(f"  - 총 이미지: {stats['total_images']}개")
         print(f"  - 라벨링 완료: {stats['labeled_images']}개")
         print(f"  - 진행률: {stats['labeling_progress']:.1f}%")
+        print(f"  - 등록된 인물: {stats['person_count']}명")
+        
+        if stats['emotion_distribution']:
+            print(f"\n📈 감정 분포:")
+            for emotion, count in stats['emotion_distribution'].items():
+                if count > 0:
+                    print(f"  - {emotion}: {count}개")
         
         input("\n엔터를 눌러 계속...")
     
