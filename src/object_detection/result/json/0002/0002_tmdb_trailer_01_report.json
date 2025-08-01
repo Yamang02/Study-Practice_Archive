@@ -1,0 +1,47 @@
+{
+    "analysis_summary": {
+        "movie_id": 2,
+        "media_file": "0002_tmdb_trailer_01.mp4",
+        "analysis_date": "2025-08-01T13:07:18.114291",
+        "processing_time": "N/A"
+    },
+    "face_analysis": {
+        "total_faces": 138,
+        "deepface_ready_faces": 114,
+        "high_confidence_faces": 57,
+        "face_quality_distribution": {
+            "blur_score_stats": {
+                "min": 0.0,
+                "max": 0.9948108154892795,
+                "avg": 0.8775078052508448
+            },
+            "brightness_stats": {
+                "min": 0.11176410237840904,
+                "max": 0.5044160575472793,
+                "avg": 0.2277139747171363
+            }
+        },
+        "face_orientation_distribution": {
+            "yaw_distribution": {
+                "frontal": 138,
+                "slight_angle": 0,
+                "side_angle": 0
+            },
+            "roll_distribution": {
+                "upright": 113,
+                "slight_tilt": 12,
+                "tilted": 13
+            }
+        }
+    },
+    "deepface_readiness": {
+        "emotion_analysis_ready": 15,
+        "age_gender_ready": 15,
+        "race_analysis_ready": 15,
+        "face_recognition_ready": 15
+    },
+    "recommendations": [
+        "Deepface 분석을 위한 고품질 얼굴이 부족합니다. 더 높은 해상도나 더 나은 조명 조건을 고려하세요.",
+        "얼굴 탐지 신뢰도가 낮습니다. 얼굴이 더 명확하게 보이는 프레임을 선택하세요."
+    ]
+}

@@ -428,14 +428,28 @@ class FaceClusteringCLI:
         """클러스터 통계 표시"""
         stats = self.cluster_manager.get_statistics()
         
+        # 실제 디렉토리 기반 통계도 계산
+        movie_cluster_dir = self.base_dir / "clusters" / self.cluster_manager.current_movie_id
+        actual_person_dirs = []
+        if movie_cluster_dir.exists():
+            actual_person_dirs = [d for d in movie_cluster_dir.iterdir() 
+                                if d.is_dir() and d.name.startswith("person_")]
+        
         print(f"\n📊 클러스터 통계:")
         print("-" * 30)
-        print(f"총 인물 수: {stats['total_persons']}명")
-        print(f"총 이미지 수: {stats['total_images']}개")
-        print(f"평균 이미지/인물: {stats['average_images_per_person']:.1f}개")
-        print(f"가장 큰 클러스터: {stats['largest_cluster_size']}개")
-        print(f"가장 작은 클러스터: {stats['smallest_cluster_size']}개")
-        print(f"평균 신뢰도: {stats['average_confidence']:.3f}")
+        print(f"메타데이터 기반:")
+        print(f"  - 총 인물 수: {stats['total_persons']}명")
+        print(f"  - 총 이미지 수: {stats['total_images']}개")
+        print(f"  - 평균 이미지/인물: {stats['average_images_per_person']:.1f}개")
+        print(f"  - 가장 큰 클러스터: {stats['largest_cluster_size']}개")
+        print(f"  - 가장 작은 클러스터: {stats['smallest_cluster_size']}개")
+        print(f"  - 평균 신뢰도: {stats['average_confidence']:.3f}")
+        
+        print(f"\n실제 디렉토리 기반:")
+        print(f"  - 총 인물 디렉토리: {len(actual_person_dirs)}개")
+        
+        if len(actual_person_dirs) != stats['total_persons']:
+            print(f"⚠️  경고: 메타데이터({stats['total_persons']})와 실제 디렉토리({len(actual_person_dirs)}) 수가 다릅니다!")
         
         print(f"\n신뢰도 분포:")
         for range_name, count in stats['confidence_distribution'].items():

@@ -155,8 +155,8 @@ class ClusterManager:
             if cluster_id == -1:  # 미분류 클러스터는 건너뛰기
                 continue
             
-            # 새로운 person_id 생성
-            person_id = f"person_{cluster_id:04d}"
+            # FaceClassifier가 생성한 디렉토리명을 그대로 사용
+            person_id = cluster_key  # "person_000", "person_001" 등
             
             # PersonInfo 생성
             person_info = PersonInfo(
@@ -171,17 +171,8 @@ class ClusterManager:
                 )
             )
             
-            # 영화별 클러스터 디렉토리 생성 및 이미지 복사
-            movie_cluster_dir = self.clusters_dir / self.current_movie_id
-            person_dir = movie_cluster_dir / person_id
-            person_dir.mkdir(parents=True, exist_ok=True)
-            
-            # 소스 디렉토리에서 이미지 복사
-            source_cluster_dir = source_dir / cluster_key
-            if source_cluster_dir.exists():
-                for img_file in source_cluster_dir.glob("*.jpg"):
-                    dst_file = person_dir / img_file.name
-                    shutil.copy2(img_file, dst_file)
+            # FaceClassifier가 이미 생성한 디렉토리를 그대로 사용
+            # 추가 디렉토리 생성이나 파일 복사 작업 없음
             
             # 메타데이터 업데이트
             self.persons[person_id] = person_info
@@ -193,8 +184,12 @@ class ClusterManager:
         # 메타데이터 저장
         self.save_metadata()
         
-        print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
-        return imported_persons
+                    print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
+            
+            # 중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)
+            self._cleanup_duplicate_directories()
+            
+            return imported_persons
     
     def _calculate_cluster_confidence(self, image_names: List[str], 
                                     image_metadata: Dict[str, Any]) -> float:
@@ -220,6 +215,44 @@ class ClusterManager:
             return 0.5  # 기본값
         
         return total_similarity / comparison_count
+    
+    def _cleanup_duplicate_directories(self):
+        """중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)"""
+        if not self.current_movie_id:
+            return
+        
+        movie_cluster_dir = self.clusters_dir / self.current_movie_id
+        if not movie_cluster_dir.exists():
+            return
+        
+        removed_count = 0
+        for person_dir in movie_cluster_dir.iterdir():
+            if person_dir.is_dir() and person_dir.name.startswith("person_"):
+                # 4자리 패딩 디렉토리 확인 (person_0000, person_0001 등)
+                if len(person_dir.name) == 9 and person_dir.name[7:].isdigit():
+                    try:
+                        # 디렉토리 내 파일들을 3자리 패딩 디렉토리로 이동
+                        target_dir_name = f"person_{int(person_dir.name[7:]):03d}"
+                        target_dir = movie_cluster_dir / target_dir_name
+                        
+                        if target_dir.exists():
+                            # 이미 3자리 디렉토리가 있으면 파일들을 이동
+                            for img_file in person_dir.glob("*.jpg"):
+                                dst_file = target_dir / img_file.name
+                                if not dst_file.exists():  # 중복 방지
+                                    shutil.move(str(img_file), str(dst_file))
+                            
+                            # 빈 디렉토리 제거
+                            if not any(person_dir.iterdir()):
+                                person_dir.rmdir()
+                                removed_count += 1
+                                print(f"🗑️  중복 디렉토리 제거: {person_dir.name}")
+                        
+                    except Exception as e:
+                        print(f"⚠️  디렉토리 정리 중 오류: {person_dir.name} - {e}")
+        
+        if removed_count > 0:
+            print(f"✅ 중복 디렉토리 정리 완료: {removed_count}개 제거")
     
     def get_person_info(self, person_id: str) -> Optional[PersonInfo]:
         """인물 정보 조회"""
