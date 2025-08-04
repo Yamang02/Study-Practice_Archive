@@ -44,12 +44,13 @@ class DetectionConfig:
     deepface_strictness_configs: Dict[str, Dict[str, Any]] = None
     
     # 처리 설정
-    frame_interval: float = 0.4  # 프레임 간격 (초)
+    frame_interval: float = 1.0  # 프레임 간격 (초)
     batch_size: int = 10
     enable_gpu: bool = False
     
     # 출력 설정
     save_annotated_video: bool = True
+    save_annotated_images: bool = True
     save_face_crops: bool = True
     save_detection_json: bool = True
     
@@ -141,6 +142,7 @@ class DetectionConfig:
             "batch_size": self.batch_size,
             "enable_gpu": self.enable_gpu,
             "save_annotated_video": self.save_annotated_video,
+            "save_annotated_images": self.save_annotated_images,
             "save_face_crops": self.save_face_crops,
             "save_detection_json": self.save_detection_json
         }

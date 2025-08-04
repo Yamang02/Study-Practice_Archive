@@ -184,12 +184,12 @@ class ClusterManager:
         # 메타데이터 저장
         self.save_metadata()
         
-                    print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
-            
-            # 중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)
-            self._cleanup_duplicate_directories()
-            
-            return imported_persons
+        print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
+        
+        # 중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)
+        self._cleanup_duplicate_directories()
+        
+        return imported_persons
     
     def _calculate_cluster_confidence(self, image_names: List[str], 
                                     image_metadata: Dict[str, Any]) -> float:
@@ -217,7 +217,7 @@ class ClusterManager:
         return total_similarity / comparison_count
     
     def _cleanup_duplicate_directories(self):
-        """중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)"""
+        """중복 디렉토리 정리 (이전 3자리 패딩 디렉토리를 4자리로 변환)"""
         if not self.current_movie_id:
             return
         
@@ -225,34 +225,40 @@ class ClusterManager:
         if not movie_cluster_dir.exists():
             return
         
-        removed_count = 0
+        converted_count = 0
         for person_dir in movie_cluster_dir.iterdir():
             if person_dir.is_dir() and person_dir.name.startswith("person_"):
-                # 4자리 패딩 디렉토리 확인 (person_0000, person_0001 등)
-                if len(person_dir.name) == 9 and person_dir.name[7:].isdigit():
+                # 3자리 패딩 디렉토리 확인 (person_000, person_001 등) - 이전 버전 호환성
+                if len(person_dir.name) == 8 and person_dir.name[7:].isdigit():
                     try:
-                        # 디렉토리 내 파일들을 3자리 패딩 디렉토리로 이동
-                        target_dir_name = f"person_{int(person_dir.name[7:]):03d}"
-                        target_dir = movie_cluster_dir / target_dir_name
+                        # 3자리 패딩을 4자리 패딩으로 변환
+                        old_id = int(person_dir.name[7:])
+                        new_dir_name = f"person_{old_id:04d}"
+                        new_dir = movie_cluster_dir / new_dir_name
                         
-                        if target_dir.exists():
-                            # 이미 3자리 디렉토리가 있으면 파일들을 이동
+                        if not new_dir.exists():
+                            # 디렉토리 이름 변경
+                            person_dir.rename(new_dir)
+                            converted_count += 1
+                            print(f"🔄 디렉토리 변환: {person_dir.name} -> {new_dir_name}")
+                        else:
+                            # 이미 4자리 디렉토리가 있으면 파일들을 이동
                             for img_file in person_dir.glob("*.jpg"):
-                                dst_file = target_dir / img_file.name
+                                dst_file = new_dir / img_file.name
                                 if not dst_file.exists():  # 중복 방지
                                     shutil.move(str(img_file), str(dst_file))
                             
                             # 빈 디렉토리 제거
                             if not any(person_dir.iterdir()):
                                 person_dir.rmdir()
-                                removed_count += 1
+                                converted_count += 1
                                 print(f"🗑️  중복 디렉토리 제거: {person_dir.name}")
                         
                     except Exception as e:
-                        print(f"⚠️  디렉토리 정리 중 오류: {person_dir.name} - {e}")
+                        print(f"⚠️  디렉토리 변환 중 오류: {person_dir.name} - {e}")
         
-        if removed_count > 0:
-            print(f"✅ 중복 디렉토리 정리 완료: {removed_count}개 제거")
+        if converted_count > 0:
+            print(f"✅ 디렉토리 변환 완료: {converted_count}개 처리")
     
     def get_person_info(self, person_id: str) -> Optional[PersonInfo]:
         """인물 정보 조회"""
@@ -290,9 +296,28 @@ class ClusterManager:
                 return True
         return False
     
-    def merge_persons(self, source_person_id: str, target_person_id: str) -> bool:
-        """두 인물을 병합 (같은 사람으로 판단된 경우)"""
-        if source_person_id not in self.persons or target_person_id not in self.persons:
+    def merge_persons(self, source_person_ids: List[str], target_person_id: str) -> bool:
+        """여러 인물을 하나의 타겟 인물로 병합 (같은 사람으로 판단된 경우)"""
+        if isinstance(source_person_ids, str):
+            source_person_ids = [source_person_ids]  # 단일 인물도 리스트로 변환
+        
+        print(f"🔄 다중 병합 시작: {len(source_person_ids)}개 인물 -> {target_person_id}")
+        
+        # 1. 입력 검증
+        for source_id in source_person_ids:
+            if source_id not in self.persons:
+                print(f"❌ 소스 인물을 찾을 수 없습니다: {source_id}")
+                print(f"   사용 가능한 인물: {list(self.persons.keys())}")
+                return False
+        
+        if target_person_id not in self.persons:
+            print(f"❌ 타겟 인물을 찾을 수 없습니다: {target_person_id}")
+            print(f"   사용 가능한 인물: {list(self.persons.keys())}")
+            return False
+        
+        # 타겟이 소스 목록에 포함되어 있는지 확인
+        if target_person_id in source_person_ids:
+            print("❌ 타겟 인물이 소스 목록에 포함되어 있습니다.")
             return False
         
         if not self.current_movie_id:
@@ -300,41 +325,97 @@ class ClusterManager:
             return False
         
         try:
-            source_info = self.persons[source_person_id]
             target_info = self.persons[target_person_id]
+            total_source_images = 0
             
-            # 영화별 디렉토리에서 소스 디렉토리의 이미지들을 타겟 디렉토리로 이동
+            print(f"📊 병합 정보:")
+            for source_id in source_person_ids:
+                source_info = self.persons[source_id]
+                total_source_images += source_info.image_count
+                print(f"   소스: {source_info.name} ({source_info.image_count}개 이미지)")
+            print(f"   타겟: {target_info.name} ({target_info.image_count}개 이미지)")
+            print(f"   예상 결과: {target_info.name} ({target_info.image_count + total_source_images}개 이미지)")
+            
+            # 2. 각 소스 인물에 대해 병합 수행
             movie_cluster_dir = self.clusters_dir / self.current_movie_id
-            source_dir = movie_cluster_dir / source_person_id
             target_dir = movie_cluster_dir / target_person_id
             
-            if source_dir.exists():
-                for img_file in source_dir.glob("*.jpg"):
-                    dst_file = target_dir / img_file.name
-                    shutil.move(str(img_file), str(dst_file))
-                
-                # 소스 디렉토리 제거
-                source_dir.rmdir()
+            total_moved = 0
+            total_skipped = 0
+            total_removed = 0
             
-            # 타겟 정보 업데이트
-            target_info.image_count += source_info.image_count
-            target_info.tags.extend(tag for tag in source_info.tags if tag not in target_info.tags)
+            for source_person_id in source_person_ids:
+                source_info = self.persons[source_person_id]
+                source_dir = movie_cluster_dir / source_person_id
+                
+                print(f"\n🔄 {source_person_id} 병합 중...")
+                
+                if not source_dir.exists():
+                    print(f"  ⚠️  소스 디렉토리가 존재하지 않습니다: {source_dir}")
+                    print("     메타데이터만 병합을 진행합니다.")
+                else:
+                    # 3. 파일 이동
+                    moved_count = 0
+                    skipped_count = 0
+                    
+                    # 타겟 디렉토리 생성 (없는 경우)
+                    target_dir.mkdir(parents=True, exist_ok=True)
+                    
+                    for img_file in source_dir.glob("*.jpg"):
+                        dst_file = target_dir / img_file.name
+                        
+                        if dst_file.exists():
+                            print(f"    ⚠️  파일 중복, 건너뜀: {img_file.name}")
+                            skipped_count += 1
+                            # 중복 파일 삭제 (소스에서)
+                            img_file.unlink()
+                        else:
+                            try:
+                                shutil.move(str(img_file), str(dst_file))
+                                moved_count += 1
+                            except Exception as e:
+                                print(f"    ❌ 파일 이동 실패: {img_file.name} - {e}")
+                                return False
+                    
+                    print(f"    📁 파일 이동 완료: {moved_count}개 이동, {skipped_count}개 건너뜀")
+                    total_moved += moved_count
+                    total_skipped += skipped_count
+                    
+                    # 소스 디렉토리 제거 (비어있는 경우)
+                    if source_dir.exists() and not any(source_dir.iterdir()):
+                        source_dir.rmdir()
+                        print(f"    🗑️  빈 소스 디렉토리 제거: {source_person_id}")
+                        total_removed += 1
+                
+                # 4. 메타데이터 업데이트
+                target_info.image_count += source_info.image_count
+                target_info.tags.extend(tag for tag in source_info.tags if tag not in target_info.tags)
+                
+                # 소스 인물 정보 제거
+                del self.persons[source_person_id]
+                
+                # 클러스터 매핑 업데이트
+                for cluster_id, person_id in list(self.cluster_mapping.items()):
+                    if person_id == source_person_id:
+                        self.cluster_mapping[cluster_id] = target_person_id
+            
             target_info.updated_at = datetime.now().isoformat()
             
-            # 소스 인물 정보 제거
-            del self.persons[source_person_id]
-            
-            # 클러스터 매핑 업데이트
-            for cluster_id, person_id in list(self.cluster_mapping.items()):
-                if person_id == source_person_id:
-                    self.cluster_mapping[cluster_id] = target_person_id
-            
+            # 5. 메타데이터 저장
             self.save_metadata()
-            print(f"🔄 인물 병합 완료: {source_person_id} -> {target_person_id}")
+            
+            print(f"\n✅ 다중 인물 병합 완료!")
+            print(f"   총 처리: {len(source_person_ids)}개 인물")
+            print(f"   파일 이동: {total_moved}개")
+            print(f"   파일 건너뜀: {total_skipped}개")
+            print(f"   디렉토리 제거: {total_removed}개")
+            print(f"   최종 타겟: {target_info.name} ({target_info.image_count}개 이미지)")
             return True
             
         except Exception as e:
-            print(f"❌인물 병합 실패: {e}")
+            print(f"❌ 다중 인물 병합 실패: {e}")
+            import traceback
+            traceback.print_exc()
             return False
     
     def list_persons(self) -> List[PersonInfo]:
@@ -391,3 +472,62 @@ class ClusterManager:
             "confidence_distribution": confidence_ranges,
             "average_confidence": sum(confidences) / len(confidences) if confidences else 0
         }
+    
+    def debug_merge_status(self, source_person_ids: List[str], target_person_id: str) -> Dict[str, Any]:
+        """병합 전 상태를 디버깅하기 위한 정보 반환"""
+        if isinstance(source_person_ids, str):
+            source_person_ids = [source_person_ids]
+        
+        debug_info = {
+            "source_exists": [source_id in self.persons for source_id in source_person_ids],
+            "target_exists": target_person_id in self.persons,
+            "current_movie_id": self.current_movie_id,
+            "available_persons": list(self.persons.keys()),
+            "source_infos": [],
+            "target_info": None,
+            "source_dir_exists": [],
+            "target_dir_exists": False,
+            "source_file_counts": [],
+            "target_file_count": 0
+        }
+        
+        # 소스 인물들 정보 수집
+        for source_id in source_person_ids:
+            if source_id in self.persons:
+                debug_info["source_infos"].append({
+                    "person_id": self.persons[source_id].person_id,
+                    "name": self.persons[source_id].name,
+                    "image_count": self.persons[source_id].image_count,
+                    "cluster_id": self.persons[source_id].cluster_id
+                })
+            else:
+                debug_info["source_infos"].append(None)
+        
+        if debug_info["target_exists"]:
+            debug_info["target_info"] = {
+                "person_id": self.persons[target_person_id].person_id,
+                "name": self.persons[target_person_id].name,
+                "image_count": self.persons[target_person_id].image_count,
+                "cluster_id": self.persons[target_person_id].cluster_id
+            }
+        
+        # 디렉토리 상태 확인
+        if self.current_movie_id:
+            movie_cluster_dir = self.clusters_dir / self.current_movie_id
+            target_dir = movie_cluster_dir / target_person_id
+            debug_info["target_dir_exists"] = target_dir.exists()
+            
+            if target_dir.exists():
+                debug_info["target_file_count"] = len(list(target_dir.glob("*.jpg")))
+            
+            # 소스 디렉토리들 상태 확인
+            for source_id in source_person_ids:
+                source_dir = movie_cluster_dir / source_id
+                debug_info["source_dir_exists"].append(source_dir.exists())
+                
+                if source_dir.exists():
+                    debug_info["source_file_counts"].append(len(list(source_dir.glob("*.jpg"))))
+                else:
+                    debug_info["source_file_counts"].append(0)
+        
+        return debug_info

@@ -283,10 +283,11 @@ class FaceClusteringCLI:
             print("3. 인물 태그 관리")
             print("4. 인물 병합")
             print("5. 통계 보기")
-            print("6. 다른 영화 선택")
+            print("6. 병합 디버깅")
+            print("7. 다른 영화 선택")
             print("0. 뒤로 가기")
             
-            choice = input("\n선택 (0-6): ").strip()
+            choice = input("\n선택 (0-7): ").strip()
             
             if choice == "0":
                 break
@@ -301,6 +302,8 @@ class FaceClusteringCLI:
             elif choice == "5":
                 self._show_cluster_statistics()
             elif choice == "6":
+                self._debug_merge()
+            elif choice == "7":
                 # 다른 영화 선택
                 new_movie_id = self.select_movie_for_management()
                 if new_movie_id:
@@ -393,36 +396,340 @@ class FaceClusteringCLI:
                 print("❌ 올바른 번호를 입력해주세요.")
     
     def _merge_persons(self):
-        """인물 병합"""
-        print("병합할 두 인물의 ID를 입력하세요.")
-        source_id = input("소스 인물 ID (삭제될 인물): ").strip()
-        target_id = input("타겟 인물 ID (병합될 인물): ").strip()
+        """인물 병합 (다중 선택 지원)"""
+        print("\n🔄 인물 병합")
+        print("-" * 30)
+        
+        # 1. 현재 인물 목록 표시
+        persons = self.cluster_manager.list_persons()
+        if not persons:
+            print("❌ 등록된 인물이 없습니다.")
+            return
+        
+        print("📋 현재 인물 목록:")
+        sorted_persons = sorted(persons, key=lambda p: p.person_id)
+        for i, person in enumerate(sorted_persons, 1):
+            print(f"{i:2d}. {person.person_id} - {person.name} ({person.image_count}개 이미지)")
+        
+        print("\n병합 방식을 선택하세요:")
+        print("1. 단일 병합 (1:1)")
+        print("2. 다중 병합 (N:1)")
+        
+        while True:
+            try:
+                merge_type = input("선택 (1-2): ").strip()
+                if merge_type in ['1', '2']:
+                    break
+                else:
+                    print("❌ 1 또는 2를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        if merge_type == '1':
+            self._single_merge(sorted_persons)
+        else:
+            self._multi_merge(sorted_persons)
+    
+    def _single_merge(self, sorted_persons):
+        """단일 병합 (1:1)"""
+        print("\n🔄 단일 병합 모드")
+        print("-" * 20)
+        
+        # 소스 인물 선택
+        while True:
+            try:
+                source_choice = input("소스 인물 번호 (삭제될 인물): ").strip()
+                if not source_choice:
+                    return
+                
+                source_idx = int(source_choice) - 1
+                if 0 <= source_idx < len(sorted_persons):
+                    source_person = sorted_persons[source_idx]
+                    break
+                else:
+                    print(f"❌ 1-{len(sorted_persons)} 사이의 번호를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        # 타겟 인물 선택
+        while True:
+            try:
+                target_choice = input("타겟 인물 번호 (병합될 인물): ").strip()
+                if not target_choice:
+                    return
+                
+                target_idx = int(target_choice) - 1
+                if 0 <= target_idx < len(sorted_persons):
+                    target_person = sorted_persons[target_idx]
+                    if target_person.person_id == source_person.person_id:
+                        print("❌ 같은 인물을 선택할 수 없습니다.")
+                        continue
+                    break
+                else:
+                    print(f"❌ 1-{len(sorted_persons)} 사이의 번호를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        source_id = source_person.person_id
+        target_id = target_person.person_id
+        
+        # 최종 확인
+        print(f"\n📊 병합 확인:")
+        print(f"소스: {source_person.name} ({source_person.person_id}) - {source_person.image_count}개 이미지")
+        print(f"타겟: {target_person.name} ({target_person.person_id}) - {target_person.image_count}개 이미지")
+        print(f"결과: {target_person.name} - {source_person.image_count + target_person.image_count}개 이미지")
+        
+        confirm = input("\n정말로 병합하시겠습니까? (y/N): ").strip().lower()
+        if confirm == 'y':
+            print("\n🔄 병합 진행 중...")
+            if self.cluster_manager.merge_persons([source_id], target_id):
+                print("✅ 인물 병합이 완료되었습니다.")
+                
+                # 병합 후 상태 확인
+                updated_target = self.cluster_manager.get_person_info(target_id)
+                if updated_target:
+                    print(f"📊 최종 상태: {updated_target.name} - {updated_target.image_count}개 이미지")
+            else:
+                print("❌ 인물 병합에 실패했습니다.")
+        else:
+            print("❌ 병합이 취소되었습니다.")
+    
+    def _multi_merge(self, sorted_persons):
+        """다중 병합 (N:1)"""
+        print("\n🔄 다중 병합 모드")
+        print("-" * 20)
+        print("병합할 소스 인물들을 선택하세요 (여러 개 선택 가능)")
+        print("입력 예시: 1,3,5 또는 1 3 5")
+        
+        # 소스 인물들 선택
+        source_persons = []
+        while True:
+            try:
+                source_input = input("소스 인물 번호들: ").strip()
+                if not source_input:
+                    return
+                
+                # 쉼표나 공백으로 구분된 번호들 파싱
+                source_numbers = []
+                for part in source_input.replace(',', ' ').split():
+                    source_numbers.append(int(part))
+                
+                # 유효성 검사
+                valid_selection = True
+                for num in source_numbers:
+                    if num < 1 or num > len(sorted_persons):
+                        print(f"❌ {num}번은 유효하지 않은 번호입니다. (1-{len(sorted_persons)})")
+                        valid_selection = False
+                        break
+                
+                if not valid_selection:
+                    continue
+                
+                # 중복 제거
+                source_numbers = list(set(source_numbers))
+                source_persons = [sorted_persons[num-1] for num in source_numbers]
+                
+                if len(source_persons) == 0:
+                    print("❌ 최소 1개 이상의 인물을 선택해주세요.")
+                    continue
+                
+                break
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        # 타겟 인물 선택
+        while True:
+            try:
+                target_choice = input("타겟 인물 번호 (병합될 인물): ").strip()
+                if not target_choice:
+                    return
+                
+                target_idx = int(target_choice) - 1
+                if 0 <= target_idx < len(sorted_persons):
+                    target_person = sorted_persons[target_idx]
+                    
+                    # 타겟이 소스 목록에 포함되어 있는지 확인
+                    if target_person in source_persons:
+                        print("❌ 타겟 인물이 소스 목록에 포함되어 있습니다.")
+                        continue
+                    break
+                else:
+                    print(f"❌ 1-{len(sorted_persons)} 사이의 번호를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        source_ids = [p.person_id for p in source_persons]
+        target_id = target_person.person_id
+        
+        # 최종 확인
+        print(f"\n📊 다중 병합 확인:")
+        total_source_images = sum(p.image_count for p in source_persons)
+        print(f"소스 인물들 ({len(source_persons)}개):")
+        for person in source_persons:
+            print(f"  - {person.name} ({person.person_id}) - {person.image_count}개 이미지")
+        print(f"타겟: {target_person.name} ({target_person.person_id}) - {target_person.image_count}개 이미지")
+        print(f"예상 결과: {target_person.name} - {target_person.image_count + total_source_images}개 이미지")
+        
+        confirm = input("\n정말로 병합하시겠습니까? (y/N): ").strip().lower()
+        if confirm == 'y':
+            print("\n🔄 다중 병합 진행 중...")
+            if self.cluster_manager.merge_persons(source_ids, target_id):
+                print("✅ 다중 인물 병합이 완료되었습니다.")
+                
+                # 병합 후 상태 확인
+                updated_target = self.cluster_manager.get_person_info(target_id)
+                if updated_target:
+                    print(f"📊 최종 상태: {updated_target.name} - {updated_target.image_count}개 이미지")
+            else:
+                print("❌ 다중 인물 병합에 실패했습니다.")
+        else:
+            print("❌ 병합이 취소되었습니다.")
+    
+    def _debug_merge(self):
+        """병합 디버깅 (다중 병합 지원)"""
+        print("\n🔍 병합 디버깅")
+        print("-" * 30)
+        
+        print("디버깅할 병합 방식을 선택하세요:")
+        print("1. 단일 병합 디버깅")
+        print("2. 다중 병합 디버깅")
+        
+        while True:
+            try:
+                debug_type = input("선택 (1-2): ").strip()
+                if debug_type in ['1', '2']:
+                    break
+                else:
+                    print("❌ 1 또는 2를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+        
+        if debug_type == '1':
+            self._debug_single_merge()
+        else:
+            self._debug_multi_merge()
+    
+    def _debug_single_merge(self):
+        """단일 병합 디버깅"""
+        print("\n🔍 단일 병합 디버깅")
+        print("-" * 25)
+        
+        source_id = input("소스 인물 ID: ").strip()
+        target_id = input("타겟 인물 ID: ").strip()
         
         if not source_id or not target_id:
             return
         
-        if source_id == target_id:
-            print("❌ 같은 인물입니다.")
+        # 디버그 정보 수집
+        debug_info = self.cluster_manager.debug_merge_status([source_id], target_id)
+        
+        print(f"\n📊 디버그 정보:")
+        print(f"현재 영화 ID: {debug_info['current_movie_id']}")
+        print(f"사용 가능한 인물: {debug_info['available_persons']}")
+        print()
+        
+        print(f"소스 인물 ({source_id}):")
+        print(f"  - 메타데이터 존재: {'✅' if debug_info['source_exists'][0] else '❌'}")
+        print(f"  - 디렉토리 존재: {'✅' if debug_info['source_dir_exists'][0] else '❌'}")
+        if debug_info['source_infos'][0]:
+            print(f"  - 이름: {debug_info['source_infos'][0]['name']}")
+            print(f"  - 이미지 수: {debug_info['source_infos'][0]['image_count']}개")
+            print(f"  - 실제 파일 수: {debug_info['source_file_counts'][0]}개")
+        print()
+        
+        print(f"타겟 인물 ({target_id}):")
+        print(f"  - 메타데이터 존재: {'✅' if debug_info['target_exists'] else '❌'}")
+        print(f"  - 디렉토리 존재: {'✅' if debug_info['target_dir_exists'] else '❌'}")
+        if debug_info['target_info']:
+            print(f"  - 이름: {debug_info['target_info']['name']}")
+            print(f"  - 이미지 수: {debug_info['target_info']['image_count']}개")
+            print(f"  - 실제 파일 수: {debug_info['target_file_count']}개")
+        print()
+        
+        # 문제점 진단
+        issues = []
+        if not debug_info['source_exists'][0]:
+            issues.append(f"❌ 소스 인물 '{source_id}'이 메타데이터에 존재하지 않습니다.")
+        if not debug_info['target_exists']:
+            issues.append(f"❌ 타겟 인물 '{target_id}'이 메타데이터에 존재하지 않습니다.")
+        if debug_info['source_exists'][0] and debug_info['source_infos'][0]['image_count'] != debug_info['source_file_counts'][0]:
+            issues.append(f"⚠️  소스 인물의 메타데이터 이미지 수({debug_info['source_infos'][0]['image_count']})와 실제 파일 수({debug_info['source_file_counts'][0]})가 다릅니다.")
+        if debug_info['target_exists'] and debug_info['target_info']['image_count'] != debug_info['target_file_count']:
+            issues.append(f"⚠️  타겟 인물의 메타데이터 이미지 수({debug_info['target_info']['image_count']})와 실제 파일 수({debug_info['target_file_count']})가 다릅니다.")
+        
+        if issues:
+            print("🚨 발견된 문제점:")
+            for issue in issues:
+                print(f"  {issue}")
+        else:
+            print("✅ 병합 가능한 상태입니다.")
+        
+        input("\n엔터를 눌러 계속...")
+    
+    def _debug_multi_merge(self):
+        """다중 병합 디버깅"""
+        print("\n🔍 다중 병합 디버깅")
+        print("-" * 25)
+        
+        print("병합할 소스 인물들의 ID를 입력하세요 (쉼표로 구분):")
+        source_input = input("소스 인물 ID들: ").strip()
+        target_id = input("타겟 인물 ID: ").strip()
+        
+        if not source_input or not target_id:
             return
         
-        # 확인
-        source_info = self.cluster_manager.get_person_info(source_id)
-        target_info = self.cluster_manager.get_person_info(target_id)
+        # 소스 ID들 파싱
+        source_ids = [id.strip() for id in source_input.split(',')]
         
-        if not source_info or not target_info:
-            print("❌ 인물을 찾을 수 없습니다.")
-            return
+        # 디버그 정보 수집
+        debug_info = self.cluster_manager.debug_merge_status(source_ids, target_id)
         
-        print(f"\n병합 확인:")
-        print(f"소스: {source_info.name} ({source_info.image_count}개 이미지)")
-        print(f"타겟: {target_info.name} ({target_info.image_count}개 이미지)")
+        print(f"\n📊 디버그 정보:")
+        print(f"현재 영화 ID: {debug_info['current_movie_id']}")
+        print(f"사용 가능한 인물: {debug_info['available_persons']}")
+        print()
         
-        confirm = input("정말로 병합하시겠습니까? (y/N): ").strip().lower()
-        if confirm == 'y':
-            if self.cluster_manager.merge_persons(source_id, target_id):
-                print("✅ 인물 병합이 완료되었습니다.")
-            else:
-                print("❌ 인물 병합에 실패했습니다.")
+        print(f"소스 인물들 ({len(source_ids)}개):")
+        for i, source_id in enumerate(source_ids):
+            print(f"  {i+1}. {source_id}:")
+            print(f"    - 메타데이터 존재: {'✅' if debug_info['source_exists'][i] else '❌'}")
+            print(f"    - 디렉토리 존재: {'✅' if debug_info['source_dir_exists'][i] else '❌'}")
+            if debug_info['source_infos'][i]:
+                print(f"    - 이름: {debug_info['source_infos'][i]['name']}")
+                print(f"    - 이미지 수: {debug_info['source_infos'][i]['image_count']}개")
+                print(f"    - 실제 파일 수: {debug_info['source_file_counts'][i]}개")
+            print()
+        
+        print(f"타겟 인물 ({target_id}):")
+        print(f"  - 메타데이터 존재: {'✅' if debug_info['target_exists'] else '❌'}")
+        print(f"  - 디렉토리 존재: {'✅' if debug_info['target_dir_exists'] else '❌'}")
+        if debug_info['target_info']:
+            print(f"  - 이름: {debug_info['target_info']['name']}")
+            print(f"  - 이미지 수: {debug_info['target_info']['image_count']}개")
+            print(f"  - 실제 파일 수: {debug_info['target_file_count']}개")
+        print()
+        
+        # 문제점 진단
+        issues = []
+        for i, source_id in enumerate(source_ids):
+            if not debug_info['source_exists'][i]:
+                issues.append(f"❌ 소스 인물 '{source_id}'이 메타데이터에 존재하지 않습니다.")
+            elif debug_info['source_infos'][i]['image_count'] != debug_info['source_file_counts'][i]:
+                issues.append(f"⚠️  소스 인물 '{source_id}'의 메타데이터 이미지 수({debug_info['source_infos'][i]['image_count']})와 실제 파일 수({debug_info['source_file_counts'][i]})가 다릅니다.")
+        
+        if not debug_info['target_exists']:
+            issues.append(f"❌ 타겟 인물 '{target_id}'이 메타데이터에 존재하지 않습니다.")
+        elif debug_info['target_info']['image_count'] != debug_info['target_file_count']:
+            issues.append(f"⚠️  타겟 인물의 메타데이터 이미지 수({debug_info['target_info']['image_count']})와 실제 파일 수({debug_info['target_file_count']})가 다릅니다.")
+        
+        if issues:
+            print("🚨 발견된 문제점:")
+            for issue in issues:
+                print(f"  {issue}")
+        else:
+            print("✅ 병합 가능한 상태입니다.")
+        
+        input("\n엔터를 눌러 계속...")
     
     def _show_cluster_statistics(self):
         """클러스터 통계 표시"""

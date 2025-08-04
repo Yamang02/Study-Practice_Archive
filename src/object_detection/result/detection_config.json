@@ -1,0 +1,21 @@
+{
+    "face_detection_model": "mediapipe_face_detection",
+    "face_detection_confidence": 0.5,
+    "face_detection_model_selection": 0,
+    "object_detection_confidence": 0.5,
+    "object_detection_max_results": 5,
+    "min_face_size": 80,
+    "max_face_size": 500,
+    "min_face_confidence": 0.7,
+    "face_quality_threshold": 0.6,
+    "deepface_ready_confidence": 0.8,
+    "deepface_ready_min_size": 100,
+    "face_alignment_enabled": true,
+    "frame_interval": 1.0,
+    "batch_size": 10,
+    "enable_gpu": false,
+    "save_annotated_video": false,
+    "save_annotated_images": false,
+    "save_face_crops": true,
+    "save_detection_json": true
+}

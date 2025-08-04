@@ -28,3 +28,19 @@ def dumps(obj, **kwargs):
 
 def loads(s, **kwargs):
     return json.loads(s, **kwargs)
+
+def ask_save_config(save_config_func):
+    """
+    설정 저장 여부를 묻고 저장하는 유틸리티 함수
+    
+    Args:
+        save_config_func: 설정 저장 함수 (호출 가능한 객체)
+    
+    Returns:
+        bool: 저장 여부
+    """
+    save_choice = input("설정을 파일에 저장하시겠습니까? (y/n): ").strip().lower()
+    if save_choice in ['y', 'yes', '예']:
+        save_config_func()
+        return True
+    return False

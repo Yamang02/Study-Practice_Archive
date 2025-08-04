@@ -69,7 +69,10 @@ MediaPipe를 사용한 객체 탐지 및 Deepface 분석을 위한 데이터 준
 
 ```bash
 # 객체 탐지 모듈 실행
-python run_object_detection.py
+python cli_object_detection.py
+
+# 주석 생성 건너뛰기 (처리 속도 향상)
+python cli_object_detection.py --skip-annotation
 ```
 
 ### 2. 모듈 구성
@@ -119,6 +122,20 @@ src/object_detection/
 
 ### 4. 설정 옵션
 
+#### CLI 설정 메뉴
+Object Detection CLI는 인터랙티브 설정 메뉴를 제공합니다:
+- 얼굴 탐지 신뢰도
+- 최소 얼굴 크기
+- Deepface 준비 신뢰도
+- 얼굴 품질 임계값
+- **주석 미디어 저장 설정** (새로 추가!)
+- 얼굴 크롭 저장 설정
+- 탐지 JSON 저장 설정
+- 프레임 간격
+- 배치 크기
+- GPU 사용 설정
+
+#### 프로그래밍 방식 설정
 ```python
 from src.object_detection import DetectionConfig
 
@@ -128,6 +145,8 @@ config = DetectionConfig(
     deepface_ready_min_size=100,        # 최소 얼굴 크기
     face_quality_threshold=0.6,         # 품질 임계값
     frame_interval=1,                   # 프레임 간격 (초)
+    save_annotated_video=True,          # 주석 비디오 저장
+    save_annotated_images=True,         # 주석 이미지 저장
     save_face_crops=True,               # 얼굴 크롭 저장
     save_detection_json=True            # JSON 결과 저장
 )

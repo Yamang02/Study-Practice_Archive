@@ -18,12 +18,19 @@ sys.path.insert(0, str(project_root))
 
 from src.source_collector.movie_manager import MovieManager
 from src.object_detection import DetectionConfig, MediaProcessor, DetectionResultManager, DeepfacePreparator
+from src.object_detection.util import ask_save_config
 
 
 class ObjectDetectionCLI:
-    def __init__(self):
+    def __init__(self, skip_annotation: bool = False):
         self.config = DetectionConfig()
         self.movie_manager = MovieManager()
+        self.skip_annotation = skip_annotation
+        
+        # skip_annotation이 True이면 설정에서 annotation 비활성화
+        if self.skip_annotation:
+            self.config.save_annotated_video = False
+            self.config.save_annotated_images = False
         
     def show_banner(self):
         """CLI 배너 출력"""
@@ -97,36 +104,43 @@ class ObjectDetectionCLI:
             "최소 얼굴 크기": f"{self.config.min_face_size}px",
             "Deepface 준비 신뢰도": f"{self.config.deepface_ready_confidence:.2f}",
             "얼굴 품질 임계값": f"{self.config.face_quality_threshold:.2f}",
+            "주석 비디오 저장": "✅ 활성화" if self.config.save_annotated_video else "❌ 비활성화",
+            "주석 이미지 저장": "✅ 활성화" if self.config.save_annotated_images else "❌ 비활성화",
+            "얼굴 크롭 저장": "✅ 활성화" if self.config.save_face_crops else "❌ 비활성화",
+            "탐지 JSON 저장": "✅ 활성화" if self.config.save_detection_json else "❌ 비활성화",
             # "최대 얼굴 기울기": f"{self.config.max_face_rotation}도",
-            "결과 디렉토리": str(self.config.result_dir),
-            "이미지 결과 디렉토리": str(self.config.img_dir),
-            "JSON 결과 디렉토리": str(self.config.json_dir),
-            "주석 비디오 디렉토리": str(self.config.annotated_videos_dir),
-            "주석 이미지 디렉토리": str(self.config.annotated_images_dir),
         }
         
         for key, value in config_dict.items():
             print(f"  {key}: {value}")
+        
+        print(f"\n  프레임 간격: {self.config.frame_interval}초")
+        print(f"  배치 크기: {self.config.batch_size}")
+        print(f"  GPU 사용: {'✅ 활성화' if self.config.enable_gpu else '❌ 비활성화'}")
+        
+        if self.skip_annotation:
+            print(f"\n⚠️  주석 생성이 비활성화되어 있습니다 (--skip-annotation 옵션)")
     
     def configure_settings(self):
-        """MediaPipe 설정 변경"""
-        print("\n🔧 설정 변경:")
-        print("-" * 40)
-        
+        """설정 변경 메뉴"""
         while True:
-            print("\n변경할 설정을 선택하세요:")
-            print("1. 얼굴 탐지 신뢰도")
-            print("2. 최소 얼굴 크기")
-            print("3. Deepface 준비 신뢰도")
-            print("4. 얼굴 품질 임계값")
-            # print("5. 최대 얼굴 기울기")
-            print("6. 설정 저장")
-            print("0. 설정 변경 취소")
+            print("\n🔧 설정 변경 메뉴:")
+            print("1. 얼굴 탐지 신뢰도 변경")
+            print("2. 최소 얼굴 크기 변경")
+            print("3. Deepface 준비 신뢰도 변경")
+            print("4. 얼굴 품질 임계값 변경")
+            print("5. 주석 미디어 저장 설정")
+            print("6. 얼굴 크롭 저장 설정")
+            print("7. 탐지 JSON 저장 설정")
+            print("8. 프레임 간격 변경")
+            print("9. 배치 크기 변경")
+            print("10. GPU 사용 설정")
+            print("11. 설정 저장")
+            print("0. 이전 메뉴로")
             
-            choice = input("\n선택 (0-6): ").strip()
+            choice = input("\n선택 (0-11): ").strip()
             
             if choice == "0":
-                print("❌ 설정 변경을 취소했습니다.")
                 break
             elif choice == "1":
                 self._configure_face_detection_confidence()
@@ -136,11 +150,20 @@ class ObjectDetectionCLI:
                 self._configure_deepface_ready_confidence()
             elif choice == "4":
                 self._configure_face_quality_threshold()
-            # elif choice == "5":
-            #     self._configure_max_face_rotation()
+            elif choice == "5":
+                self._configure_annotation_settings()
             elif choice == "6":
+                self._configure_face_crops_setting()
+            elif choice == "7":
+                self._configure_detection_json_setting()
+            elif choice == "8":
+                self._configure_frame_interval()
+            elif choice == "9":
+                self._configure_batch_size()
+            elif choice == "10":
+                self._configure_gpu_setting()
+            elif choice == "11":
                 self._save_config()
-                break
             else:
                 print("❌ 올바른 번호를 입력해주세요.")
     
@@ -152,6 +175,9 @@ class ObjectDetectionCLI:
                 if 0.0 <= value <= 1.0:
                     self.config.face_detection_confidence = value
                     print(f"✅ 얼굴 탐지 신뢰도가 {value:.2f}로 설정되었습니다.")
+                    
+                    # 설정 자동 저장
+                    ask_save_config(self._save_config)
                     break
                 else:
                     print("❌ 0.0-1.0 사이의 값을 입력해주세요.")
@@ -166,6 +192,9 @@ class ObjectDetectionCLI:
                 if 10 <= value <= 200:
                     self.config.min_face_size = value
                     print(f"✅ 최소 얼굴 크기가 {value}px로 설정되었습니다.")
+                    
+                    # 설정 자동 저장
+                    ask_save_config(self._save_config)
                     break
                 else:
                     print("❌ 10-200 사이의 값을 입력해주세요.")
@@ -180,6 +209,9 @@ class ObjectDetectionCLI:
                 if 0.0 <= value <= 1.0:
                     self.config.deepface_ready_confidence = value
                     print(f"✅ Deepface 준비 신뢰도가 {value:.2f}로 설정되었습니다.")
+                    
+                    # 설정 자동 저장
+                    ask_save_config(self._save_config)
                     break
                 else:
                     print("❌ 0.0-1.0 사이의 값을 입력해주세요.")
@@ -194,6 +226,9 @@ class ObjectDetectionCLI:
                 if 0.0 <= value <= 1.0:
                     self.config.face_quality_threshold = value
                     print(f"✅ 얼굴 품질 임계값이 {value:.2f}로 설정되었습니다.")
+                    
+                    # 설정 자동 저장
+                    ask_save_config(self._save_config)
                     break
                 else:
                     print("❌ 0.0-1.0 사이의 값을 입력해주세요.")
@@ -214,6 +249,132 @@ class ObjectDetectionCLI:
     #         except ValueError:
     #             print("❌ 올바른 숫자를 입력해주세요.")
     
+    def _configure_annotation_settings(self):
+        """주석 미디어 저장 설정 변경"""
+        print(f"\n📹 현재 주석 비디오 저장: {'✅ 활성화' if self.config.save_annotated_video else '❌ 비활성화'}")
+        print(f"🖼️  현재 주석 이미지 저장: {'✅ 활성화' if self.config.save_annotated_images else '❌ 비활성화'}")
+        
+        if self.skip_annotation:
+            print("\n⚠️  --skip-annotation 옵션이 활성화되어 있어 주석 생성이 비활성화됩니다.")
+            print("   주석 생성을 활성화하려면 CLI를 다시 실행하세요.")
+            return
+        
+        choice = input("\n주석 미디어 저장을 활성화하시겠습니까? (y/n): ").strip().lower()
+        
+        if choice in ['y', 'yes', '예']:
+            self.config.save_annotated_video = True
+            self.config.save_annotated_images = True
+            print("✅ 주석 미디어 저장이 활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        elif choice in ['n', 'no', '아니오']:
+            self.config.save_annotated_video = False
+            self.config.save_annotated_images = False
+            print("❌ 주석 미디어 저장이 비활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        else:
+            print("❌ y 또는 n을 입력해주세요.")
+    
+    def _configure_face_crops_setting(self):
+        """얼굴 크롭 저장 설정 변경"""
+        print(f"\n👤 현재 얼굴 크롭 저장: {'✅ 활성화' if self.config.save_face_crops else '❌ 비활성화'}")
+        
+        choice = input("\n얼굴 크롭 저장을 활성화하시겠습니까? (y/n): ").strip().lower()
+        
+        if choice in ['y', 'yes', '예']:
+            self.config.save_face_crops = True
+            print("✅ 얼굴 크롭 저장이 활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        elif choice in ['n', 'no', '아니오']:
+            self.config.save_face_crops = False
+            print("❌ 얼굴 크롭 저장이 비활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        else:
+            print("❌ y 또는 n을 입력해주세요.")
+    
+    def _configure_detection_json_setting(self):
+        """탐지 JSON 저장 설정 변경"""
+        print(f"\n📄 현재 탐지 JSON 저장: {'✅ 활성화' if self.config.save_detection_json else '❌ 비활성화'}")
+        
+        choice = input("\n탐지 JSON 저장을 활성화하시겠습니까? (y/n): ").strip().lower()
+        
+        if choice in ['y', 'yes', '예']:
+            self.config.save_detection_json = True
+            print("✅ 탐지 JSON 저장이 활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        elif choice in ['n', 'no', '아니오']:
+            self.config.save_detection_json = False
+            print("❌ 탐지 JSON 저장이 비활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        else:
+            print("❌ y 또는 n을 입력해주세요.")
+    
+    def _configure_frame_interval(self):
+        """프레임 간격 설정 변경"""
+        print(f"\n⏱️  현재 프레임 간격: {self.config.frame_interval}초")
+        
+        try:
+            new_interval = float(input("새로운 프레임 간격을 입력하세요 (초): ").strip())
+            if new_interval > 0:
+                self.config.frame_interval = new_interval
+                print(f"✅ 프레임 간격이 {new_interval}초로 변경되었습니다.")
+                
+                # 설정 자동 저장
+                ask_save_config(self._save_config)
+            else:
+                print("❌ 0보다 큰 값을 입력해주세요.")
+        except ValueError:
+            print("❌ 올바른 숫자를 입력해주세요.")
+    
+    def _configure_batch_size(self):
+        """배치 크기 설정 변경"""
+        print(f"\n📦 현재 배치 크기: {self.config.batch_size}")
+        
+        try:
+            new_batch_size = int(input("새로운 배치 크기를 입력하세요: ").strip())
+            if new_batch_size > 0:
+                self.config.batch_size = new_batch_size
+                print(f"✅ 배치 크기가 {new_batch_size}로 변경되었습니다.")
+                
+                # 설정 자동 저장
+                ask_save_config(self._save_config)
+            else:
+                print("❌ 0보다 큰 값을 입력해주세요.")
+        except ValueError:
+            print("❌ 올바른 숫자를 입력해주세요.")
+    
+    def _configure_gpu_setting(self):
+        """GPU 사용 설정 변경"""
+        print(f"\n🖥️  현재 GPU 사용: {'✅ 활성화' if self.config.enable_gpu else '❌ 비활성화'}")
+        
+        choice = input("\nGPU 사용을 활성화하시겠습니까? (y/n): ").strip().lower()
+        
+        if choice in ['y', 'yes', '예']:
+            self.config.enable_gpu = True
+            print("✅ GPU 사용이 활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        elif choice in ['n', 'no', '아니오']:
+            self.config.enable_gpu = False
+            print("❌ GPU 사용이 비활성화되었습니다.")
+            
+            # 설정 자동 저장
+            ask_save_config(self._save_config)
+        else:
+            print("❌ y 또는 n을 입력해주세요.")
+    
     def _save_config(self):
         """설정을 파일로 저장"""
         config_file = self.config.result_dir / "detection_config.json"
@@ -227,6 +388,9 @@ class ObjectDetectionCLI:
         """선택된 소스 처리"""
         print(f"\n🚀 소스 처리 시작: {source_path.name}")
         print("-" * 40)
+        
+        if self.skip_annotation:
+            print("⚠️  주석 생성이 비활성화되어 있습니다 (--skip-annotation 옵션)")
         
         try:
             # movie_id 추출 (파일명에서)
@@ -258,30 +422,27 @@ class ObjectDetectionCLI:
             json_output_dir.mkdir(parents=True, exist_ok=True)
 
             # 탐지 결과 JSON 저장
-            detection_file = json_output_dir / f"{source_path.stem}_detections.json"
-            result_manager.save_detection_results(detections, detection_file)
+            if self.config.save_detection_json:
+                detection_file = json_output_dir / f"{source_path.stem}_detections.json"
+                result_manager.save_detection_results(detections, detection_file)
+                print(f"✅ 탐지 결과 저장: {detection_file}")
             
             # 분석 리포트 생성
             report_file = json_output_dir / f"{source_path.stem}_report.json"
             
-            # 주석이 추가된 미디어 저장
-            if self.config.save_annotated_video or self.config.save_annotated_images:
+            # 주석이 추가된 미디어 저장 (skip_annotation이 False일 때만)
+            if not self.skip_annotation and (self.config.save_annotated_video or self.config.save_annotated_images):
+                print("🎨 주석 미디어 생성 중...")
                 processor.create_annotated_media(source_path, detections, movie_id)
+            elif self.skip_annotation:
+                print("⏭️  주석 미디어 생성 건너뜀 (--skip-annotation 옵션)")
 
-            # [DEBUG] 탐지 결과 확인
-            print(f"[DEBUG] Detections dictionary keys: {detections.keys()}")
-            face_count = len(detections.get('face_detections', []))
-            print(f"[DEBUG] MediaProcessor가 반환한 얼굴 수: {face_count}")
-
-            # 모든 얼굴 크롭 저장 (Deepface 준비와 별도로)
-            if detections.get('face_detections'):
-                print("\n💾 모든 얼굴 크롭 저장...")
-                saved_crops = processor.save_face_crops(
-                    source_path,
-                    detections['face_detections'],
-                    movie_id
-                )
-                print(f"저장된 얼굴 크롭: {len(saved_crops)}개")
+            # 얼굴 크롭 저장
+            if self.config.save_face_crops:
+                print("👤 얼굴 크롭 저장 중...")
+                processor.save_face_crops(source_path, detections.get("face_detections", []), movie_id)
+            else:
+                print("⏭️  얼굴 크롭 저장 건너뜀")
 
             # Deepface 준비 - 변수 초기화
             prepared_data = None
@@ -420,14 +581,21 @@ def main():
         epilog="""
 사용 예시:
   python cli_object_detection.py                    # 인터랙티브 모드
+  python cli_object_detection.py --skip-annotation  # 주석 생성 건너뛰기
   python cli_object_detection.py --help            # 도움말
         """
+    )
+    
+    parser.add_argument(
+        '--skip-annotation',
+        action='store_true',
+        help='주석이 추가된 이미지나 동영상 생성을 건너뜁니다 (처리 속도 향상)'
     )
     
     args = parser.parse_args()
     
     try:
-        cli = ObjectDetectionCLI()
+        cli = ObjectDetectionCLI(skip_annotation=args.skip_annotation)
         cli.run()
     except KeyboardInterrupt:
         print("\n\n👋 사용자에 의해 중단되었습니다.")

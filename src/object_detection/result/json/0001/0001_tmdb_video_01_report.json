@@ -1,44 +1,44 @@
 {
     "analysis_summary": {
         "movie_id": 1,
-        "media_file": "0001_tmdb_trailer_01.mp4",
-        "analysis_date": "2025-08-01T13:05:06.784391",
+        "media_file": "0001_tmdb_video_01.mp4",
+        "analysis_date": "2025-08-04T10:07:05.993213",
         "processing_time": "N/A"
     },
     "face_analysis": {
-        "total_faces": 81,
-        "deepface_ready_faces": 23,
-        "high_confidence_faces": 37,
+        "total_faces": 5423,
+        "deepface_ready_faces": 3294,
+        "high_confidence_faces": 2442,
         "face_quality_distribution": {
             "blur_score_stats": {
-                "min": 0.04666831850013542,
+                "min": 0.6667498535599501,
                 "max": 1.0,
-                "avg": 0.9720123967028691
+                "avg": 0.9776801845075649
             },
             "brightness_stats": {
                 "min": 0.0,
-                "max": 0.3347143451948681,
-                "avg": 0.14141323256487412
+                "max": 0.6232334342388108,
+                "avg": 0.1966438659152758
             }
         },
         "face_orientation_distribution": {
             "yaw_distribution": {
-                "frontal": 81,
+                "frontal": 5423,
                 "slight_angle": 0,
                 "side_angle": 0
             },
             "roll_distribution": {
-                "upright": 69,
-                "slight_tilt": 9,
-                "tilted": 3
+                "upright": 4297,
+                "slight_tilt": 689,
+                "tilted": 437
             }
         }
     },
     "deepface_readiness": {
-        "emotion_analysis_ready": 0,
-        "age_gender_ready": 0,
-        "race_analysis_ready": 0,
-        "face_recognition_ready": 0
+        "emotion_analysis_ready": 282,
+        "age_gender_ready": 256,
+        "race_analysis_ready": 256,
+        "face_recognition_ready": 256
     },
     "recommendations": [
         "Deepface 분석을 위한 고품질 얼굴이 부족합니다. 더 높은 해상도나 더 나은 조명 조건을 고려하세요.",

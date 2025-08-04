@@ -2,43 +2,43 @@
     "analysis_summary": {
         "movie_id": 2,
         "media_file": "0002_tmdb_trailer_01.mp4",
-        "analysis_date": "2025-08-01T13:07:18.114291",
+        "analysis_date": "2025-08-04T09:03:57.442006",
         "processing_time": "N/A"
     },
     "face_analysis": {
-        "total_faces": 138,
-        "deepface_ready_faces": 114,
-        "high_confidence_faces": 57,
+        "total_faces": 151,
+        "deepface_ready_faces": 117,
+        "high_confidence_faces": 89,
         "face_quality_distribution": {
             "blur_score_stats": {
-                "min": 0.0,
-                "max": 0.9948108154892795,
-                "avg": 0.8775078052508448
+                "min": 0.875724652449577,
+                "max": 1.0,
+                "avg": 0.9803738885046617
             },
             "brightness_stats": {
-                "min": 0.11176410237840904,
-                "max": 0.5044160575472793,
-                "avg": 0.2277139747171363
+                "min": 0.0,
+                "max": 0.574616486900398,
+                "avg": 0.3204385334857548
             }
         },
         "face_orientation_distribution": {
             "yaw_distribution": {
-                "frontal": 138,
+                "frontal": 151,
                 "slight_angle": 0,
                 "side_angle": 0
             },
             "roll_distribution": {
-                "upright": 113,
-                "slight_tilt": 12,
-                "tilted": 13
+                "upright": 126,
+                "slight_tilt": 16,
+                "tilted": 9
             }
         }
     },
     "deepface_readiness": {
-        "emotion_analysis_ready": 15,
-        "age_gender_ready": 15,
-        "race_analysis_ready": 15,
-        "face_recognition_ready": 15
+        "emotion_analysis_ready": 62,
+        "age_gender_ready": 55,
+        "race_analysis_ready": 55,
+        "face_recognition_ready": 55
     },
     "recommendations": [
         "Deepface 분석을 위한 고품질 얼굴이 부족합니다. 더 높은 해상도나 더 나은 조명 조건을 고려하세요.",

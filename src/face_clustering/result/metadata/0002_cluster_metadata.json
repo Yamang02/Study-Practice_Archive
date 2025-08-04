@@ -5,265 +5,101 @@
       "person_id": "person_0000",
       "name": "Person 0",
       "cluster_id": 0,
-      "image_count": 55,
-      "representative_image": "0002_deepface_face_0451_000",
-      "confidence_score": 0.9505082634917571,
+      "image_count": 63,
+      "representative_image": "0002_deepface_face_0027_000",
+      "confidence_score": 0.9481428231379926,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.427942",
-      "updated_at": "2025-08-01T13:08:24.427942"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0001": {
       "person_id": "person_0001",
       "name": "Person 1",
       "cluster_id": 1,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_0462_000",
-      "confidence_score": 0.5,
+      "image_count": 37,
+      "representative_image": "0002_deepface_face_0171_000",
+      "confidence_score": 0.8384143964889146,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.629930",
-      "updated_at": "2025-08-01T13:08:24.629930"
+      "created_at": "2025-08-04T09:22:10.257120",
+      
+      "updated_at": "2025-08-04T09:29:17.716650"
     },
     "person_0002": {
       "person_id": "person_0002",
       "name": "Person 2",
       "cluster_id": 2,
       "image_count": 1,
-      "representative_image": "0002_deepface_face_0473_000",
+      "representative_image": "0002_deepface_face_0567_000",
       "confidence_score": 0.5,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.638605",
-      "updated_at": "2025-08-01T13:08:24.638605"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0003": {
       "person_id": "person_0003",
       "name": "Person 3",
       "cluster_id": 3,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_0517_000",
-      "confidence_score": 0.5,
+      "image_count": 3,
+      "representative_image": "0002_deepface_face_1017_000",
+      "confidence_score": 0.6960717702076021,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.646957",
-      "updated_at": "2025-08-01T13:08:24.646957"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0004": {
       "person_id": "person_0004",
       "name": "Person 4",
       "cluster_id": 4,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_0528_000",
-      "confidence_score": 0.5,
+      "image_count": 2,
+      "representative_image": "0002_deepface_face_1215_000",
+      "confidence_score": 0.8842456443234482,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.653956",
-      "updated_at": "2025-08-01T13:08:24.653956"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0005": {
       "person_id": "person_0005",
       "name": "Person 5",
       "cluster_id": 5,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_0572_000",
-      "confidence_score": 0.8546313481569768,
+      "image_count": 1,
+      "representative_image": "0002_deepface_face_1251_000",
+      "confidence_score": 0.5,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.663080",
-      "updated_at": "2025-08-01T13:08:24.663080"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0006": {
       "person_id": "person_0006",
       "name": "Person 6",
       "cluster_id": 6,
       "image_count": 1,
-      "representative_image": "0002_deepface_face_0869_000",
+      "representative_image": "0002_deepface_face_1278_001",
       "confidence_score": 0.5,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.667446",
-      "updated_at": "2025-08-01T13:08:24.667446"
-    },
-    "person_0007": {
-      "person_id": "person_0007",
-      "name": "Person 7",
-      "cluster_id": 7,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_0935_000",
-      "confidence_score": 0.5,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.669454",
-      "updated_at": "2025-08-01T13:08:24.669454"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     },
     "person_0008": {
       "person_id": "person_0008",
       "name": "Person 8",
       "cluster_id": 8,
-      "image_count": 9,
-      "representative_image": "0002_deepface_face_2750_000",
-      "confidence_score": 0.7393630613677988,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.671453",
-      "updated_at": "2025-08-01T13:08:24.671453"
-    },
-    "person_0009": {
-      "person_id": "person_0009",
-      "name": "Person 9",
-      "cluster_id": 9,
       "image_count": 8,
-      "representative_image": "0002_deepface_face_1122_000",
-      "confidence_score": 0.8349627836455429,
+      "representative_image": "0002_deepface_face_1656_000",
+      "confidence_score": 0.7512272433671822,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.731990",
-      "updated_at": "2025-08-01T13:08:24.731990"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:28:19.501137"
     },
     "person_0010": {
       "person_id": "person_0010",
       "name": "Person 10",
       "cluster_id": 10,
-      "image_count": 3,
-      "representative_image": "0002_deepface_face_1001_000",
-      "confidence_score": 0.7006046125676789,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.779711",
-      "updated_at": "2025-08-01T13:08:24.779711"
-    },
-    "person_0011": {
-      "person_id": "person_0011",
-      "name": "Person 11",
-      "cluster_id": 11,
-      "image_count": 3,
-      "representative_image": "0002_deepface_face_1067_000",
-      "confidence_score": 0.9023477900155958,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.785362",
-      "updated_at": "2025-08-01T13:08:24.785362"
-    },
-    "person_0012": {
-      "person_id": "person_0012",
-      "name": "Person 12",
-      "cluster_id": 12,
       "image_count": 1,
-      "representative_image": "0002_deepface_face_1364_000",
+      "representative_image": "0002_deepface_face_1629_001",
       "confidence_score": 0.5,
       "tags": [],
-      "created_at": "2025-08-01T13:08:24.803632",
-      "updated_at": "2025-08-01T13:08:24.803632"
-    },
-    "person_0013": {
-      "person_id": "person_0013",
-      "name": "Person 13",
-      "cluster_id": 13,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_1397_000",
-      "confidence_score": 0.9411240749564884,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.812645",
-      "updated_at": "2025-08-01T13:08:24.812645"
-    },
-    "person_0014": {
-      "person_id": "person_0014",
-      "name": "Person 14",
-      "cluster_id": 14,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_1617_000",
-      "confidence_score": 0.8997340576159969,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.827870",
-      "updated_at": "2025-08-01T13:08:24.827870"
-    },
-    "person_0015": {
-      "person_id": "person_0015",
-      "name": "Person 15",
-      "cluster_id": 15,
-      "image_count": 6,
-      "representative_image": "0002_deepface_face_1925_000",
-      "confidence_score": 0.6965425932520826,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.830970",
-      "updated_at": "2025-08-01T13:08:24.830970"
-    },
-    "person_0016": {
-      "person_id": "person_0016",
-      "name": "Person 16",
-      "cluster_id": 16,
-      "image_count": 3,
-      "representative_image": "0002_deepface_face_2024_000",
-      "confidence_score": 0.9051302228346775,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.876483",
-      "updated_at": "2025-08-01T13:08:24.876483"
-    },
-    "person_0017": {
-      "person_id": "person_0017",
-      "name": "Person 17",
-      "cluster_id": 17,
-      "image_count": 3,
-      "representative_image": "0002_deepface_face_2013_001",
-      "confidence_score": 0.9807048196298499,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.901453",
-      "updated_at": "2025-08-01T13:08:24.901453"
-    },
-    "person_0018": {
-      "person_id": "person_0018",
-      "name": "Person 18",
-      "cluster_id": 18,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_2200_000",
-      "confidence_score": 0.5,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.924311",
-      "updated_at": "2025-08-01T13:08:24.924311"
-    },
-    "person_0019": {
-      "person_id": "person_0019",
-      "name": "Person 19",
-      "cluster_id": 19,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_2519_000",
-      "confidence_score": 0.7962279074511217,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.933556",
-      "updated_at": "2025-08-01T13:08:24.933556"
-    },
-    "person_0020": {
-      "person_id": "person_0020",
-      "name": "Person 20",
-      "cluster_id": 20,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_2596_000",
-      "confidence_score": 0.8445712583111651,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.936560",
-      "updated_at": "2025-08-01T13:08:24.936560"
-    },
-    "person_0021": {
-      "person_id": "person_0021",
-      "name": "Person 21",
-      "cluster_id": 21,
-      "image_count": 2,
-      "representative_image": "0002_deepface_face_2915_000",
-      "confidence_score": 0.8219932341956646,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.951571",
-      "updated_at": "2025-08-01T13:08:24.951571"
-    },
-    "person_0022": {
-      "person_id": "person_0022",
-      "name": "Person 22",
-      "cluster_id": 22,
-      "image_count": 3,
-      "representative_image": "0002_deepface_face_2937_000",
-      "confidence_score": 0.8271838835448103,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.966792",
-      "updated_at": "2025-08-01T13:08:24.966792"
-    },
-    "person_0023": {
-      "person_id": "person_0023",
-      "name": "Person 23",
-      "cluster_id": 23,
-      "image_count": 1,
-      "representative_image": "0002_deepface_face_2970_000",
-      "confidence_score": 0.5,
-      "tags": [],
-      "created_at": "2025-08-01T13:08:24.989560",
-      "updated_at": "2025-08-01T13:08:24.989560"
+      "created_at": "2025-08-04T09:22:10.257120",
+      "updated_at": "2025-08-04T09:22:10.257120"
     }
   },
   "cluster_mapping": {
@@ -274,23 +110,12 @@
     "4": "person_0004",
     "5": "person_0005",
     "6": "person_0006",
-    "7": "person_0007",
+    "7": "person_0001",
     "8": "person_0008",
-    "9": "person_0009",
+    "9": "person_0008",
     "10": "person_0010",
-    "11": "person_0011",
-    "12": "person_0012",
-    "13": "person_0013",
-    "14": "person_0014",
-    "15": "person_0015",
-    "16": "person_0016",
-    "17": "person_0017",
-    "18": "person_0018",
-    "19": "person_0019",
-    "20": "person_0020",
-    "21": "person_0021",
-    "22": "person_0022",
-    "23": "person_0023"
+    "11": "person_0008",
+    "12": "person_0008"
   },
-  "last_updated": "2025-08-01T13:08:24.999700"
+  "last_updated": "2025-08-04T09:29:17.716650"
 }

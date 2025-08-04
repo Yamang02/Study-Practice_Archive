@@ -247,7 +247,7 @@ class FaceClassifier:
                 cluster_dir = output_dir / "unclustered"
                 cluster_name = "미분류"
             else:
-                cluster_dir = output_dir / f"person_{cluster_id:03d}"
+                cluster_dir = output_dir / f"person_{cluster_id:04d}"
                 cluster_name = f"인물 {cluster_id}"
             
             cluster_dir.mkdir(parents=True, exist_ok=True)
@@ -288,7 +288,7 @@ class FaceClassifier:
             if cluster_id == -1:
                 cluster_key = "unclustered"
             else:
-                cluster_key = f"person_{cluster_id:03d}"
+                cluster_key = f"person_{cluster_id:04d}"
             
             result["clusters"][cluster_key] = {
                 "cluster_id": int(cluster_id),
