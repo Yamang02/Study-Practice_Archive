@@ -55,15 +55,32 @@ class ClusterManager:
         self.persons: Dict[str, PersonInfo] = {}
         self.cluster_mapping: Dict[int, str] = {}  # cluster_id -> person_id
         self.current_movie_id: str = None
+        self.current_model_threshold: str = None  # 현재 사용 중인 모델_임계값
     
-    def get_metadata_file(self, movie_id: str) -> Path:
+    def _get_model_threshold_suffix(self, model_name: str, similarity_threshold: float) -> str:
+        """모델명과 임계값을 파일명에 사용할 수 있는 형태로 변환"""
+        # 임계값을 문자열로 변환하고 소수점을 언더스코어로 변경
+        threshold_str = str(similarity_threshold).replace('.', '_')
+        return f"{model_name}_{threshold_str}"
+    
+    def get_metadata_file(self, movie_id: str, model_name: str = None, similarity_threshold: float = None) -> Path:
         """영화별 메타데이터 파일 경로 반환"""
-        return self.metadata_dir / f"{movie_id}_cluster_metadata.json"
+        if model_name and similarity_threshold:
+            suffix = self._get_model_threshold_suffix(model_name, similarity_threshold)
+            return self.metadata_dir / f"{movie_id}_cluster_metadata_{suffix}.json"
+        elif self.current_model_threshold:
+            return self.metadata_dir / f"{movie_id}_cluster_metadata_{self.current_model_threshold}.json"
+        else:
+            return self.metadata_dir / f"{movie_id}_cluster_metadata.json"
     
-    def load_metadata(self, movie_id: str):
+    def load_metadata(self, movie_id: str, model_name: str = None, similarity_threshold: float = None):
         """특정 영화의 메타데이터 파일에서 인물 정보 로드"""
         self.current_movie_id = movie_id
-        metadata_file = self.get_metadata_file(movie_id)
+        
+        if model_name and similarity_threshold:
+            self.current_model_threshold = self._get_model_threshold_suffix(model_name, similarity_threshold)
+        
+        metadata_file = self.get_metadata_file(movie_id, model_name, similarity_threshold)
         
         if metadata_file.exists():
             try:
@@ -78,18 +95,20 @@ class ClusterManager:
                 # 문자열 키를 정수로 변환
                 self.cluster_mapping = {int(k): v for k, v in self.cluster_mapping.items()}
                 
-                print(f"✅ 영화 {movie_id} 메타데이터 로드 완료: {len(self.persons)}명의 인물 정보")
+                model_info = f" ({self.current_model_threshold})" if self.current_model_threshold else ""
+                print(f"✅ 영화 {movie_id}{model_info} 메타데이터 로드 완료: {len(self.persons)}명의 인물 정보")
                 
             except Exception as e:
                 print(f"❌ 영화 {movie_id} 메타데이터 로드 실패: {e}")
                 self.persons = {}
                 self.cluster_mapping = {}
         else:
-            print(f"📄 영화 {movie_id}의 새로운 메타데이터 파일 생성")
+            model_info = f" ({self.current_model_threshold})" if self.current_model_threshold else ""
+            print(f"📄 영화 {movie_id}{model_info}의 새로운 메타데이터 파일 생성")
             self.persons = {}
             self.cluster_mapping = {}
     
-    def save_metadata(self, movie_id: str = None):
+    def save_metadata(self, movie_id: str = None, model_name: str = None, similarity_threshold: float = None):
         """특정 영화의 메타데이터를 파일에 저장"""
         if movie_id is None:
             movie_id = self.current_movie_id
@@ -98,45 +117,55 @@ class ClusterManager:
             print("❌ movie_id가 설정되지 않았습니다.")
             return
         
-        metadata_file = self.get_metadata_file(movie_id)
+        if model_name and similarity_threshold:
+            self.current_model_threshold = self._get_model_threshold_suffix(model_name, similarity_threshold)
+        
+        metadata_file = self.get_metadata_file(movie_id, model_name, similarity_threshold)
+        
+        # 저장할 데이터 구성
+        data = {
+            "movie_id": movie_id,
+            "model_threshold": self.current_model_threshold,
+            "created_at": datetime.now().isoformat(),
+            "updated_at": datetime.now().isoformat(),
+            "persons": {},
+            "cluster_mapping": self.cluster_mapping
+        }
+        
+        # PersonInfo 객체를 딕셔너리로 변환
+        for person_id, person_info in self.persons.items():
+            data["persons"][person_id] = {
+                "person_id": person_info.person_id,
+                "name": person_info.name,
+                "cluster_id": person_info.cluster_id,
+                "image_count": person_info.image_count,
+                "representative_image": person_info.representative_image,
+                "confidence_score": person_info.confidence_score,
+                "tags": person_info.tags,
+                "created_at": person_info.created_at,
+                "updated_at": person_info.updated_at
+            }
         
         try:
-            data = {
-                "movie_id": movie_id,
-                "persons": {
-                    person_id: {
-                        "person_id": info.person_id,
-                        "name": info.name,
-                        "cluster_id": info.cluster_id,
-                        "image_count": info.image_count,
-                        "representative_image": info.representative_image,
-                        "confidence_score": info.confidence_score,
-                        "tags": info.tags,
-                        "created_at": info.created_at,
-                        "updated_at": info.updated_at
-                    }
-                    for person_id, info in self.persons.items()
-                },
-                "cluster_mapping": {str(k): v for k, v in self.cluster_mapping.items()},
-                "last_updated": datetime.now().isoformat()
-            }
-            
             with open(metadata_file, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             
-            print(f"💾 영화 {movie_id} 메타데이터 저장 완료: {metadata_file}")
+            model_info = f" ({self.current_model_threshold})" if self.current_model_threshold else ""
+            print(f"💾 영화 {movie_id}{model_info} 메타데이터 저장 완료")
             
         except Exception as e:
             print(f"❌ 영화 {movie_id} 메타데이터 저장 실패: {e}")
     
     def import_classification_results(self, classification_results: Dict[str, Any], 
-                                    source_dir: Path) -> Dict[str, str]:
+                                    source_dir: Path, model_name: str = None, similarity_threshold: float = None) -> Dict[str, str]:
         """
         FaceClassifier 결과를 ClusterManager로 가져오기
         
         Args:
             classification_results: FaceClassifier.classify_faces_from_directory() 결과
             source_dir: 분류된 이미지들이 있는 디렉토리
+            model_name: 사용된 모델명 (선택사항)
+            similarity_threshold: 사용된 임계값 (선택사항)
             
         Returns:
             {cluster_id: person_id} 매핑 딕셔너리
@@ -146,6 +175,16 @@ class ClusterManager:
         if not self.current_movie_id:
             print("❌ movie_id가 설정되지 않았습니다.")
             return {}
+        
+        # 모델과 임계값 정보 설정
+        if model_name and similarity_threshold:
+            self.current_model_threshold = self._get_model_threshold_suffix(model_name, similarity_threshold)
+        elif "classification_info" in classification_results:
+            info = classification_results["classification_info"]
+            self.current_model_threshold = self._get_model_threshold_suffix(
+                info.get("model_name", "Unknown"), 
+                info.get("similarity_threshold", 0.6)
+            )
         
         imported_persons = {}
         
@@ -184,7 +223,8 @@ class ClusterManager:
         # 메타데이터 저장
         self.save_metadata()
         
-        print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물")
+        model_info = f" ({self.current_model_threshold})" if self.current_model_threshold else ""
+        print(f"✅ 가져오기 완료: {len(imported_persons)}명의 인물{model_info}")
         
         # 중복 디렉토리 정리 (4자리 패딩 디렉토리 제거)
         self._cleanup_duplicate_directories()
@@ -221,7 +261,12 @@ class ClusterManager:
         if not self.current_movie_id:
             return
         
-        movie_cluster_dir = self.clusters_dir / self.current_movie_id
+        # 모델_임계값 폴더를 고려한 경로 설정
+        if self.current_model_threshold:
+            movie_cluster_dir = self.clusters_dir / self.current_movie_id / self.current_model_threshold
+        else:
+            movie_cluster_dir = self.clusters_dir / self.current_movie_id
+        
         if not movie_cluster_dir.exists():
             return
         
@@ -337,7 +382,12 @@ class ClusterManager:
             print(f"   예상 결과: {target_info.name} ({target_info.image_count + total_source_images}개 이미지)")
             
             # 2. 각 소스 인물에 대해 병합 수행
-            movie_cluster_dir = self.clusters_dir / self.current_movie_id
+            # 모델_임계값 폴더를 고려한 경로 설정
+            if self.current_model_threshold:
+                movie_cluster_dir = self.clusters_dir / self.current_movie_id / self.current_model_threshold
+            else:
+                movie_cluster_dir = self.clusters_dir / self.current_movie_id
+            
             target_dir = movie_cluster_dir / target_person_id
             
             total_moved = 0
@@ -409,13 +459,11 @@ class ClusterManager:
             print(f"   파일 이동: {total_moved}개")
             print(f"   파일 건너뜀: {total_skipped}개")
             print(f"   디렉토리 제거: {total_removed}개")
-            print(f"   최종 타겟: {target_info.name} ({target_info.image_count}개 이미지)")
+            
             return True
             
         except Exception as e:
-            print(f"❌ 다중 인물 병합 실패: {e}")
-            import traceback
-            traceback.print_exc()
+            print(f"❌ 병합 중 오류 발생: {e}")
             return False
     
     def list_persons(self) -> List[PersonInfo]:

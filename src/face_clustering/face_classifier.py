@@ -50,6 +50,17 @@ class FaceClassifier:
         if distance_metric not in self.supported_metrics:
             raise ValueError(f"지원하지 않는 거리 메트릭입니다. 지원 메트릭: {self.supported_metrics}")
     
+    def _get_model_threshold_suffix(self) -> str:
+        """모델명과 임계값을 파일명에 사용할 수 있는 형태로 변환"""
+        # 임계값을 문자열로 변환하고 소수점을 언더스코어로 변경
+        threshold_str = str(self.similarity_threshold).replace('.', '_')
+        return f"{self.model_name}_{threshold_str}"
+    
+    def _get_output_dir_with_model_threshold(self, base_output_dir: Path) -> Path:
+        """모델과 임계값을 포함한 출력 디렉토리 경로 생성"""
+        suffix = self._get_model_threshold_suffix()
+        return base_output_dir / suffix
+    
     def extract_face_embeddings(self, image_paths: List[Path]) -> Dict[str, np.ndarray]:
         """
         얼굴 이미지들로부터 임베딩 벡터 추출
@@ -195,9 +206,15 @@ class FaceClassifier:
         """
         if output_dir is None:
             # face_dir 기준으로 자동 설정 (기존 방식 유지)
-            output_dir = face_dir.parent / f"{face_dir.name}_classified"
+            base_output_dir = face_dir.parent / f"{face_dir.name}_classified"
+        else:
+            base_output_dir = output_dir
         
+        # 모델과 임계값을 포함한 출력 디렉토리 생성
+        output_dir = self._get_output_dir_with_model_threshold(base_output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
+        
+        print(f"📁 출력 디렉토리: {output_dir}")
         
         # 이미지 파일 찾기
         image_extensions = ['.jpg', '.jpeg', '.png', '.bmp']
@@ -323,8 +340,9 @@ class FaceClassifier:
                 name: float(score) for name, score in similarities[:5]
             }
         
-        # JSON 파일 저장
-        result_file = output_dir / "classification_results.json"
+        # JSON 파일 저장 (모델과 임계값 접미사 포함)
+        suffix = self._get_model_threshold_suffix()
+        result_file = output_dir / f"classification_results_{suffix}.json"
         with open(result_file, 'w', encoding='utf-8') as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
         

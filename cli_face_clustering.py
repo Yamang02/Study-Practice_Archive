@@ -191,15 +191,20 @@ class FaceClusteringCLI:
                 output_dir=output_dir
             )
             
-            # movie_id별 메타데이터 로드
+            # movie_id별 메타데이터 로드 (모델 정보 포함)
             print(f"\n📥 영화 {movie_id} 메타데이터 로드...")
             self.cluster_manager.load_metadata(movie_id)
             self.labeling_system.load_labels(movie_id)
             self.labeling_system.load_profiles(movie_id)
             
-            # 결과를 ClusterManager로 가져오기
+            # 결과를 ClusterManager로 가져오기 (모델 정보 전달)
             print("\n📥 클러스터 매니저로 결과 가져오기...")
-            imported = self.cluster_manager.import_classification_results(results, output_dir)
+            imported = self.cluster_manager.import_classification_results(
+                results, 
+                output_dir,
+                model_name=self.face_classifier.model_name,
+                similarity_threshold=self.face_classifier.similarity_threshold
+            )
             
             # movie_id별 메타데이터 저장
             print(f"\n💾 영화 {movie_id} 메타데이터 저장...")
@@ -232,9 +237,24 @@ class FaceClusteringCLI:
         if clusters_base.exists():
             for movie_dir in clusters_base.iterdir():
                 if movie_dir.is_dir():
-                    person_count = len([d for d in movie_dir.iterdir() if d.is_dir() and d.name.startswith("person_")])
-                    if person_count > 0:
-                        available_movies.append((movie_dir.name, person_count))
+                    # 모델_임계값 폴더들 확인
+                    model_threshold_dirs = []
+                    for subdir in movie_dir.iterdir():
+                        if subdir.is_dir() and '_' in subdir.name:
+                            # 모델_임계값 형태인지 확인 (예: Facenet512_0_6)
+                            parts = subdir.name.split('_')
+                            if len(parts) >= 2:
+                                try:
+                                    # 마지막 부분이 숫자인지 확인
+                                    float(parts[-1].replace('_', '.'))
+                                    person_count = len([d for d in subdir.iterdir() if d.is_dir() and d.name.startswith("person_")])
+                                    if person_count > 0:
+                                        model_threshold_dirs.append((subdir.name, person_count))
+                                except ValueError:
+                                    continue
+                    
+                    if model_threshold_dirs:
+                        available_movies.append((movie_dir.name, model_threshold_dirs))
         
         if not available_movies:
             print("❌ 관리할 수 있는 클러스터가 없습니다.")
@@ -242,8 +262,10 @@ class FaceClusteringCLI:
             return None
         
         print("📂 사용 가능한 영화:")
-        for i, (movie_id, person_count) in enumerate(available_movies, 1):
-            print(f"{i}. {movie_id}: {person_count}명의 인물")
+        for i, (movie_id, model_dirs) in enumerate(available_movies, 1):
+            print(f"{i}. {movie_id}:")
+            for model_name, person_count in model_dirs:
+                print(f"   - {model_name}: {person_count}명의 인물")
         
         while True:
             try:
@@ -268,15 +290,71 @@ class FaceClusteringCLI:
         if not movie_id:
             return
         
-        # 2. 선택된 영화의 메타데이터 로드
-        print(f"\n📥 영화 {movie_id} 데이터 로드 중...")
+        # 2. 모델_임계값 선택
+        model_threshold = self.select_model_threshold_for_management(movie_id)
+        if not model_threshold:
+            return
+        
+        # 3. 메타데이터 로드
+        print(f"\n📥 영화 {movie_id} ({model_threshold}) 메타데이터 로드...")
         self.cluster_manager.load_metadata(movie_id)
         self.labeling_system.load_labels(movie_id)
         self.labeling_system.load_profiles(movie_id)
         
-        # 3. 클러스터 관리 메뉴
+        # 4. 관리 메뉴 실행
+        self._show_management_menu()
+    
+    def select_model_threshold_for_management(self, movie_id: str) -> str:
+        """특정 영화의 모델_임계값 선택"""
+        print(f"\n🔧 {movie_id}의 모델_임계값 선택")
+        print("-" * 40)
+        
+        movie_dir = self.base_dir / "clusters" / movie_id
+        available_models = []
+        
+        if movie_dir.exists():
+            for subdir in movie_dir.iterdir():
+                if subdir.is_dir() and '_' in subdir.name:
+                    parts = subdir.name.split('_')
+                    if len(parts) >= 2:
+                        try:
+                            float(parts[-1].replace('_', '.'))
+                            person_count = len([d for d in subdir.iterdir() if d.is_dir() and d.name.startswith("person_")])
+                            if person_count > 0:
+                                available_models.append((subdir.name, person_count))
+                        except ValueError:
+                            continue
+        
+        if not available_models:
+            print("❌ 사용 가능한 모델_임계값이 없습니다.")
+            return None
+        
+        print("📂 사용 가능한 모델_임계값:")
+        for i, (model_name, person_count) in enumerate(available_models, 1):
+            print(f"{i}. {model_name}: {person_count}명의 인물")
+        
         while True:
-            print(f"\n👥 인물 클러스터 관리 - {movie_id}")
+            try:
+                choice = input(f"\n선택할 모델_임계값 번호 (1-{len(available_models)}): ").strip()
+                if not choice:
+                    return None
+                
+                index = int(choice) - 1
+                if 0 <= index < len(available_models):
+                    selected_model = available_models[index][0]
+                    print(f"✅ 선택된 모델_임계값: {selected_model}")
+                    return selected_model
+                else:
+                    print(f"❌ 1-{len(available_models)} 사이의 번호를 입력해주세요.")
+            except ValueError:
+                print("❌ 올바른 숫자를 입력해주세요.")
+
+    def _show_management_menu(self):
+        """클러스터 관리 메뉴 표시"""
+        while True:
+            print(f"\n👥 인물 클러스터 관리 - {self.cluster_manager.current_movie_id}")
+            if self.cluster_manager.current_model_threshold:
+                print(f"모델: {self.cluster_manager.current_model_threshold}")
             print("-" * 50)
             print("1. 인물 목록 보기")
             print("2. 인물 이름 변경")
@@ -308,13 +386,15 @@ class FaceClusteringCLI:
                 new_movie_id = self.select_movie_for_management()
                 if new_movie_id:
                     movie_id = new_movie_id
-                    print(f"\n📥 영화 {movie_id} 데이터 로드 중...")
-                    self.cluster_manager.load_metadata(movie_id)
-                    self.labeling_system.load_labels(movie_id)
-                    self.labeling_system.load_profiles(movie_id)
+                    model_threshold = self.select_model_threshold_for_management(movie_id)
+                    if model_threshold:
+                        print(f"\n📥 영화 {movie_id} ({model_threshold}) 데이터 로드 중...")
+                        self.cluster_manager.load_metadata(movie_id)
+                        self.labeling_system.load_labels(movie_id)
+                        self.labeling_system.load_profiles(movie_id)
             else:
                 print("❌ 올바른 번호를 입력해주세요.")
-    
+
     def _show_person_list(self):
         """인물 목록 표시"""
         persons = self.cluster_manager.list_persons()
