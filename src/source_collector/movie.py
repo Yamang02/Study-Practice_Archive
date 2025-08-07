@@ -14,6 +14,7 @@ class Movie:
     # 필수 정보
     title: str
     director: Optional[str] = None
+    year: Optional[str] = None
     
     # 내부 ID (이 프로젝트에서 부여)
     internal_id: Optional[int] = None
@@ -24,6 +25,7 @@ class Movie:
     
     # 원본 API 정보 (참고용)
     source_id: Optional[str] = None
+    source: Optional[str] = None  # 'tmdb', 'youtube' 등
     source_data: Optional[dict] = None
     
     def get_display_info(self) -> str:
@@ -64,6 +66,10 @@ class Movie:
         title = movie_data.get('title', 'N/A')
         source_id = str(movie_data.get('id'))
         
+        # 개봉년도 추출
+        release_date = movie_data.get('release_date', '')
+        year = release_date[:4] if release_date else None
+        
         # 감독 정보 추출
         director = None
         if credits_data:
@@ -79,6 +85,8 @@ class Movie:
         return cls(
             title=title,
             director=director,
+            year=year,
             source_id=source_id,
+            source='tmdb',
             source_data=movie_data
         ) 

@@ -4,6 +4,9 @@
 requests>=2.31.0
 python-dotenv>=1.0.0
 
+# YouTube 다운로드
+yt-dlp>=2023.12.30
+
 # NumPy 1.x 고정 (TensorFlow 2.12 호환성)
 numpy>=1.21.0,<2.0.0
 

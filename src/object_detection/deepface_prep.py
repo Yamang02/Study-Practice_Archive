@@ -29,6 +29,140 @@ class DeepfacePreparator:
         # 초기화 시점에는 기본 설정 사용, 실행 시 동적으로 업데이트됨
         self.deepface_requirements = config.get_relaxed_deepface_requirements()
     
+    def prepare_face_data_for_models(self, face_detections: List[FaceDetectionResult], 
+                                   video_path: Path, movie_id: int,
+                                   target_models: List[str] = None) -> Dict[str, Any]:
+        """
+        여러 모델에 최적화된 얼굴 데이터 준비
+        
+        Args:
+            face_detections: 얼굴 탐지 결과 리스트
+            video_path: 원본 비디오 경로
+            movie_id: 영화 ID
+            target_models: 대상 모델 리스트 (None이면 모든 지원 모델)
+            
+        Returns:
+            모델별 준비된 데이터 정보
+        """
+        if target_models is None:
+            target_models = self.config.get_supported_models()
+        
+        print(f"🎯 모델별 최적화된 이미지 준비: {', '.join(target_models)}")
+        
+        results = {}
+        
+        for model_name in target_models:
+            print(f"\n📸 {model_name} 모델용 이미지 준비 중...")
+            model_result = self.prepare_face_data_for_model(
+                face_detections, video_path, movie_id, model_name
+            )
+            results[model_name] = model_result
+        
+        return results
+    
+    def prepare_face_data_for_model(self, face_detections: List[FaceDetectionResult], 
+                                  video_path: Path, movie_id: int,
+                                  model_name: str) -> Dict[str, Any]:
+        """
+        특정 모델에 최적화된 얼굴 데이터 준비
+        
+        Args:
+            face_detections: 얼굴 탐지 결과 리스트
+            video_path: 원본 비디오 경로
+            movie_id: 영화 ID
+            model_name: 대상 모델명
+            
+        Returns:
+            준비된 데이터 정보
+        """
+        # 모델별 설정 가져오기
+        model_config = self.config.get_model_config(model_name)
+        
+        # 모델별 품질 기준으로 얼굴 필터링
+        model_ready_faces = self._filter_faces_for_model(face_detections, model_config)
+        
+        if not model_ready_faces:
+            print(f"❌ {model_name} 모델용 얼굴이 없습니다.")
+            return {"prepared_faces": [], "analysis_types": {}, "model_config": model_config}
+        
+        # 모델별 출력 디렉토리 설정
+        output_dir = self.config.img_dir / f"{movie_id:04d}" / "ready" / model_name
+        output_dir.mkdir(parents=True, exist_ok=True)
+        
+        print(f"📁 {model_name} 모델용 이미지 저장 경로: {output_dir}")
+        
+        # 얼굴 크롭 및 모델별 최적화
+        prepared_faces = []
+        analysis_types = {
+            "emotion_analysis": [],
+            "age_gender_analysis": [],
+            "race_analysis": [],
+            "face_recognition": []
+        }
+        
+        # 비디오 캡처 초기화
+        cap = cv2.VideoCapture(str(video_path))
+        
+        if not cap.isOpened():
+            raise ValueError(f"비디오 파일을 열 수 없습니다: {video_path}")
+        
+        # 프레임별 얼굴 그룹화
+        frame_faces = {}
+        for face in model_ready_faces:
+            frame_num = face.frame_number
+            if frame_num not in frame_faces:
+                frame_faces[frame_num] = []
+            frame_faces[frame_num].append(face)
+        
+        print(f"🔍 {model_name} 모델용 {len(model_ready_faces)}개 얼굴 처리 중...")
+        
+        for frame_num, faces in frame_faces.items():
+            # 해당 프레임으로 이동
+            cap.set(cv2.CAP_PROP_POS_FRAMES, frame_num)
+            ret, frame = cap.read()
+            
+            if not ret:
+                print(f"⚠️ 프레임 {frame_num} 읽기 실패")
+                continue
+            
+            for face in faces:
+                # 얼굴 크롭
+                face_crop = self._crop_face(frame, face)
+                
+                # 모델별 최적화 적용
+                optimized_crop = self._optimize_for_model(face_crop, model_config)
+                
+                # 얼굴 정렬 (설정에 따라)
+                if model_config.get("face_alignment", True):
+                    optimized_crop = self._align_face(optimized_crop, face)
+                
+                # 모델별 품질 검증
+                if not self._validate_for_model(optimized_crop, face, model_config):
+                    continue
+                
+                # 모델별 최적화된 이미지 저장
+                face_info = self._save_prepared_face(
+                    optimized_crop, face, movie_id, output_dir, model_name
+                )
+                
+                if face_info:
+                    prepared_faces.append(face_info)
+                    
+                    # 분석 타입별 분류
+                    for analysis_type in analysis_types.keys():
+                        analysis_types[analysis_type].append(face_info["detection_id"])
+        
+        cap.release()
+        
+        print(f"✅ {model_name} 모델용 {len(prepared_faces)}개 얼굴 준비 완료")
+        
+        return {
+            "prepared_faces": prepared_faces,
+            "analysis_types": analysis_types,
+            "model_config": model_config,
+            "output_dir": str(output_dir)
+        }
+    
     def prepare_face_data(self, face_detections: List[FaceDetectionResult], 
                          video_path: Path, movie_id: int) -> Dict[str, Any]:
         """
@@ -65,7 +199,7 @@ class DeepfacePreparator:
             print("Deepface 분석을 위한 얼굴이 없습니다.")
             return {"prepared_faces": [], "analysis_types": {}}
         
-        # 출력 디렉토리 설정
+        # 출력 디렉토리 설정 (기본 deepface_ready 폴더)
         output_dir = self.config.img_dir / f"{movie_id:04d}" / "deepface_ready"
         output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -201,6 +335,104 @@ class DeepfacePreparator:
         print(f"[DEBUG] Finished _filter_deepface_ready_faces. {len(filtered_faces)} faces passed.")
         return filtered_faces
     
+    def _filter_faces_for_model(self, face_detections: List[FaceDetectionResult], model_config: Dict[str, Any]) -> List[FaceDetectionResult]:
+        """모델별 품질 기준으로 얼굴 필터링"""
+        filtered_faces = []
+        print(f"[DEBUG] Starting _filter_faces_for_model with {len(face_detections)} faces.")
+        print(f"[DEBUG] Using strictness level: {self.config.deepface_strictness_level}")
+        print(f"[DEBUG] Current requirements: {model_config}")
+        
+        for face in face_detections:
+            # 최소 신뢰도 확인
+            if face.confidence < model_config.get("min_confidence", self.deepface_requirements["min_confidence"]):
+                print(f"[DEBUG] Face {face.detection_id} failed confidence check: {face.confidence} < {model_config.get('min_confidence', self.deepface_requirements['min_confidence'])}")
+                continue
+            
+            # 최소 얼굴 크기 확인
+            face_size = face.bbox["width"] * face.bbox["height"]
+            if face_size < model_config.get("min_face_size", self.deepface_requirements["min_face_size"]) ** 2:
+                print(f"[DEBUG] Face {face.detection_id} failed size check: {face_size} < {model_config.get('min_face_size', self.deepface_requirements['min_face_size'])**2}")
+                continue
+            
+            # 품질 임계값 확인 (완화된 조건)
+            if face.face_quality["blur_score"] < model_config.get("quality_threshold", self.deepface_requirements["quality_threshold"]):
+                print(f"[DEBUG] Face {face.detection_id} failed blur score check: {face.face_quality['blur_score']} < {model_config.get('quality_threshold', self.deepface_requirements['quality_threshold'])}")
+                continue
+            
+            # 밝기 확인 (완화된 조건)
+            brightness = face.face_quality["brightness"]
+            brightness_min = model_config.get("brightness_min", self.deepface_requirements.get("brightness_min", 0.3))
+            brightness_max = model_config.get("brightness_max", self.deepface_requirements.get("brightness_max", 0.9))
+            
+            if not (brightness_min <= brightness <= brightness_max):
+                print(f"[DEBUG] Face {face.detection_id} failed brightness check: {brightness} not in [{brightness_min}, {brightness_max}]")
+                continue
+            
+            # 얼굴 방향 확인 (완화된 조건)
+            max_yaw = model_config.get("max_yaw", self.deepface_requirements.get("max_yaw", 30.0))
+            max_roll = model_config.get("max_roll", self.deepface_requirements.get("max_roll", 15.0))
+            
+            if abs(face.face_orientation["yaw"]) > max_yaw:
+                print(f"[DEBUG] Face {face.detection_id} failed yaw check: {abs(face.face_orientation['yaw'])} > {max_yaw}")
+                continue
+                
+            if abs(face.face_orientation["roll"]) > max_roll:
+                print(f"[DEBUG] Face {face.detection_id} failed roll check: {abs(face.face_orientation['roll'])} > {max_roll}")
+                continue
+            
+            print(f"[DEBUG] Face {face.detection_id} PASSED all initial filters.")
+            filtered_faces.append(face)
+        
+        print(f"[DEBUG] Finished _filter_faces_for_model. {len(filtered_faces)} faces passed.")
+        return filtered_faces
+    
+    def _optimize_for_model(self, face_crop: np.ndarray, model_config: Dict[str, Any]) -> np.ndarray:
+        """모델별 최적화된 얼굴 크롭"""
+        # 모델별 권장 크기 가져오기
+        recommended_size = model_config.get("recommended_size", (160, 160))
+        
+        # 이미지 크기 조정
+        optimized_crop = cv2.resize(face_crop, recommended_size)
+        
+        return optimized_crop
+    
+    def _validate_for_model(self, face_crop: np.ndarray, face: FaceDetectionResult, model_config: Dict[str, Any]) -> bool:
+        """모델별 품질 검증"""
+        if face_crop.size == 0:
+            print(f"[DEBUG] Face {face.detection_id} failed validation: empty crop.")
+            return False
+        
+        # 최소 크기 확인 (완화된 조건)
+        min_size = model_config.get("min_face_size", self.deepface_requirements["min_face_size"])
+        if face_crop.shape[0] < min_size or face_crop.shape[1] < min_size:
+            print(f"[DEBUG] Face {face.detection_id} failed validation: size check. Crop size: {face_crop.shape[:2]}, Min size: {min_size}")
+            return False
+        
+        # 블러 검증 (완화된 조건)
+        gray_face = cv2.cvtColor(face_crop, cv2.COLOR_BGR2GRAY)
+        blur_score = cv2.Laplacian(gray_face, cv2.CV_64F).var()
+        
+        # 완화된 블러 임계값 사용
+        blur_threshold = model_config.get("blur_threshold", self.deepface_requirements.get("blur_threshold", self.config.post_crop_blur_threshold))
+        
+        if blur_score < blur_threshold:
+            print(f"[DEBUG] Face {face.detection_id} failed validation: blur check. Score: {blur_score} < {blur_threshold}")
+            return False
+        
+        # 밝기 검증 (완화된 조건)
+        brightness = np.mean(gray_face) / 255.0
+        brightness_min = model_config.get("brightness_min", self.deepface_requirements.get("brightness_min", self.config.post_crop_brightness_min))
+        brightness_max = model_config.get("brightness_max", self.deepface_requirements.get("brightness_max", self.config.post_crop_brightness_max))
+        
+        if not (brightness_min <= brightness <= brightness_max):
+            print(f"[DEBUG] Face {face.detection_id} failed validation: brightness check. Value: {brightness} not in [{brightness_min}, {brightness_max}]")
+            return False
+        
+        print(f"[DEBUG] Face {face.detection_id} PASSED validation after crop.")
+        return True
+    
+    
+    
     def _crop_face(self, frame: np.ndarray, face: FaceDetectionResult, padding: int = 20) -> np.ndarray:
         """얼굴 영역 크롭"""
         bbox = face.bbox
@@ -284,11 +516,11 @@ class DeepfacePreparator:
         return True
     
     def _save_prepared_face(self, face_crop: np.ndarray, face: FaceDetectionResult, 
-                           movie_id: int, output_dir: Path) -> Optional[Dict[str, Any]]:
-        """준비된 얼굴 이미지 저장"""
+                           movie_id: int, output_dir: Path, model_name: str = "deepface") -> Optional[Dict[str, Any]]:
+        """준비된 얼굴 이미지 저장 (모델별 최적화 지원)"""
         try:
             # 파일명 생성 (영화 ID 포함)
-            filename = f"{movie_id:04d}_deepface_{face.detection_id}.jpg"
+            filename = f"{movie_id:04d}_{model_name.lower()}_{face.detection_id}.jpg"
             file_path = output_dir / filename
             
             # 이미지 저장
@@ -317,7 +549,8 @@ class DeepfacePreparator:
                 "image_size": {
                     "width": face_crop.shape[1],
                     "height": face_crop.shape[0]
-                }
+                },
+                "model_name": model_name
             }
             
             return metadata

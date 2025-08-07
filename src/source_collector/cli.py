@@ -25,7 +25,8 @@ def select_api() -> str:
     print("="*50)
     print("\n사용할 API를 선택하세요:")
     print("1. TMDB (예고편)")
-    print("2. 레지스트리 관리")
+    print("2. 유튜브 링크 직접 입력")
+    print("3. 레지스트리 관리")
     print("0. 종료")
     
     while True:
@@ -37,9 +38,11 @@ def select_api() -> str:
             elif choice == "1":
                 return "tmdb"
             elif choice == "2":
+                return "youtube"
+            elif choice == "3":
                 return "registry"
             else:
-                print("❌ 잘못된 선택입니다. 1, 2 또는 0을 입력해주세요.")
+                print("❌ 잘못된 선택입니다. 1, 2, 3 또는 0을 입력해주세요.")
         except KeyboardInterrupt:
             print("\n\n프로그램을 종료합니다.")
             sys.exit(0)
@@ -238,10 +241,10 @@ def download_trailer(trailer: Dict[str, Any], movie: Movie, movie_manager: Movie
         internal_id = movie_manager.assign_internal_id(movie)
         
         # 다음 사용 가능한 번호 찾기
-        next_number = movie_manager.get_next_available_number(internal_id, "_trailer", "mp4")
+        next_number = movie_manager.get_next_available_number(internal_id, "_trailer", "mp4", movie)
         
         # 표준화된 파일 경로 생성
-        filepath = movie_manager.get_video_path(internal_id, next_number)
+        filepath = movie_manager.get_video_path(internal_id, next_number, movie)
         
         # YouTube URL 생성
         site = trailer.get('site', '')
@@ -336,6 +339,174 @@ def download_trailer(trailer: Dict[str, Any], movie: Movie, movie_manager: Movie
         return False
 
 
+def download_youtube_direct(url: str, movie_manager: MovieManager) -> bool:
+    """유튜브 링크 직접 다운로드"""
+    try:
+        # 비디오 정보 확인
+        print(f"\n🔍 비디오 정보 확인 중...")
+        from .downloader import get_video_info
+        video_info = get_video_info(url)
+        
+        if not video_info:
+            print("❌ 비디오 정보를 가져올 수 없습니다.")
+            return False
+        
+        print(f"📺 제목: {video_info['title']}")
+        print(f"👤 업로더: {video_info['uploader']}")
+        print(f"⏱️ 길이: {video_info['duration']}초")
+        
+        # 영화 정보 입력받기
+        print(f"\n📝 영화 정보를 입력해주세요:")
+        title = input("영화 제목: ").strip()
+        if not title:
+            title = video_info['title']  # 기본값으로 비디오 제목 사용
+        
+        year = input("개봉년도 (선택사항): ").strip()
+        director = input("감독 (선택사항): ").strip()
+        
+        # Movie 객체 생성
+        from .movie import Movie
+        movie = Movie(
+            title=title,
+            year=year if year else None,
+            director=director if director else None,
+            source_id=f"youtube_{video_info.get('upload_date', 'unknown')}",
+            source="youtube"
+        )
+        
+        # MovieManager에 추가하여 내부 ID 할당
+        movie_manager.add_movie(movie)
+        internal_id = movie.internal_id
+        
+        # 다음 사용 가능한 번호 찾기
+        next_number = movie_manager.get_next_available_number(internal_id, "_trailer", "mp4", movie)
+        
+        # 표준화된 파일 경로 생성
+        filepath = movie_manager.get_video_path(internal_id, next_number, movie)
+        
+        print(f"\n📥 비디오 다운로드 중...")
+        print(f"📁 저장 위치: {filepath}")
+        print(f"🎬 영화: {movie.title} (내부 ID: {internal_id:04d})")
+        print(f"📝 파일명: {filepath.name}")
+        
+        # 사용 가능한 화질 옵션 확인
+        print(f"\n🔍 사용 가능한 화질 옵션 확인 중...")
+        formats = get_available_formats(url)
+        
+        quality = 'best'  # 기본값
+        if formats:
+            print(f"\n📊 사용 가능한 화질 (통합 스트림):")
+            for i, fmt in enumerate(formats[:10], 1):  # 상위 10개만 표시
+                filesize_mb = fmt['filesize'] / (1024 * 1024) if fmt['filesize'] else 0
+                print(f"  {i}. {fmt['height']}p ({fmt['ext']}) - {filesize_mb:.1f}MB")
+            
+            if len(formats) > 10:
+                print(f"  ... 외 {len(formats) - 10}개 더")
+            
+            # 비디오 전용 스트림 옵션 추가
+            print(f"\n🎬 비디오 전용 스트림 (얼굴 분석용):")
+            video_only_formats = get_available_formats(url, progressive_only=False)
+            if video_only_formats:
+                # 비디오 전용 스트림만 필터링 (오디오 없는 것들)
+                video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                # 파일 크기가 있는 것들만 표시 (실제 다운로드 가능한 것들)
+                valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                for i, fmt in enumerate(valid_video_only[:5], len(formats) + 1):  # 기존 번호 다음부터
+                    filesize_mb = fmt['filesize'] / (1024 * 1024) if fmt['filesize'] else 0
+                    print(f"  {i}. {fmt['height']}p ({fmt['ext']}) - {filesize_mb:.1f}MB [비디오만]")
+            
+            print(f"\n화질을 선택하세요:")
+            print(f"  - Enter: 최고 화질 (best)")
+            print(f"  - 1-{len(formats)}: 통합 스트림 선택")
+            if video_only_formats:
+                video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                if valid_video_only:
+                    print(f"  - {len(formats)+1}-{len(formats)+len(valid_video_only)}: 비디오 전용 스트림 (얼굴 분석용)")
+            print(f"  - 직접 입력: 'best', 'worst', 'best[height<=720]' 등")
+            
+            choice = input("\n> ").strip()
+            if choice.isdigit():
+                choice_num = int(choice)
+                if 1 <= choice_num <= len(formats):
+                    # 통합 스트림 선택
+                    selected_format = formats[choice_num - 1]
+                    quality = selected_format['format_id']
+                    print(f"✅ 선택된 화질: {selected_format['height']}p (통합 스트림)")
+                elif video_only_formats:
+                    video_only = [f for f in video_only_formats if not f.get('is_progressive', True)]
+                    valid_video_only = [f for f in video_only if f.get('filesize', 0) > 0]
+                    if len(formats) < choice_num <= len(formats) + len(valid_video_only):
+                        # 비디오 전용 스트림 선택
+                        selected_format = valid_video_only[choice_num - len(formats) - 1]
+                        quality = selected_format['format_id']
+                        print(f"✅ 선택된 화질: {selected_format['height']}p (비디오 전용)")
+                    else:
+                        print(f"❌ 잘못된 번호입니다. 1-{len(formats) + len(valid_video_only)} 사이의 숫자를 입력하세요.")
+                        quality = 'best'
+                else:
+                    print(f"❌ 잘못된 번호입니다. 1-{len(formats)} 사이의 숫자를 입력하세요.")
+                    quality = 'best'
+            elif choice:
+                quality = choice
+                print(f"✅ 선택된 화질: {quality}")
+            else:
+                print(f"✅ 기본 최고 화질 사용")
+        
+        success = download_youtube_video(url, str(filepath), quality)
+        if success:
+            print("✅ 다운로드 완료!")
+            return True
+        else:
+            print("❌ 다운로드 실패!")
+            return False
+            
+    except Exception as e:
+        print(f"❌ 다운로드 중 오류: {e}")
+        return False
+
+
+def handle_youtube_input(movie_manager: MovieManager) -> None:
+    """유튜브 링크 입력 처리"""
+    print("\n" + "="*50)
+    print("🎥 유튜브 링크 직접 입력")
+    print("="*50)
+    
+    while True:
+        try:
+            url = input("\n유튜브 링크를 입력하세요 (0: 메인 메뉴로): ").strip()
+            
+            if url == "0":
+                break
+            
+            if not url:
+                print("❌ 링크를 입력해주세요.")
+                continue
+            
+            # YouTube URL 검증
+            if "youtube.com" not in url and "youtu.be" not in url:
+                print("❌ 유효한 YouTube 링크가 아닙니다.")
+                continue
+            
+            # 다운로드 실행
+            success = download_youtube_direct(url, movie_manager)
+            
+            if success:
+                # 계속할지 묻기
+                continue_choice = input("\n다른 링크를 입력하시겠습니까? (y/n): ").strip().lower()
+                if continue_choice not in ['y', 'yes', 'ㅇ']:
+                    break
+            else:
+                print("다시 시도해주세요.")
+                
+        except KeyboardInterrupt:
+            print("\n\n메인 메뉴로 돌아갑니다.")
+            break
+        except Exception as e:
+            print(f"❌ 오류 발생: {e}")
+            print("다시 시도해주세요.")
+
+
 
 
 
@@ -355,13 +526,18 @@ def main():
                 manage_registry(movie_manager)
                 continue
             
-            # 3. TMDB API 클라이언트 생성
+            # 3. 유튜브 링크 직접 입력
+            if api_choice == "youtube":
+                handle_youtube_input(movie_manager)
+                continue
+            
+            # 4. TMDB API 클라이언트 생성
             if api_choice == "tmdb":
                 print("\n🔧 TMDB API 클라이언트 초기화 중...")
                 tmdb = TMDBBaseAPI()
                 print("✅ API 클라이언트 생성 완료!")
             
-            # 4. 영화 검색 루프
+            # 5. 영화 검색 루프
             while True:
                 # 영화 검색
                 results = search_movies(tmdb)

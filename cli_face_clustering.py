@@ -38,12 +38,12 @@ class FaceClusteringCLI:
         print("=" * 70)
         print()
     
-    def list_available_deepface_data(self) -> List[Path]:
-        """사용 가능한 deepface_ready 데이터 목록"""
+    def list_available_deepface_data(self) -> List[Dict[str, Any]]:
+        """사용 가능한 deepface 데이터 목록 (모델별 최적화 지원)"""
         print("📂 사용 가능한 Deepface 데이터:")
         print("-" * 50)
         
-        # object_detection 결과에서 deepface_ready 디렉토리 찾기
+        # object_detection 결과에서 데이터 찾기
         detection_base = Path(__file__).parent / "src" / "object_detection" / "result" / "img"
         
         available_data = []
@@ -51,20 +51,51 @@ class FaceClusteringCLI:
         if detection_base.exists():
             for movie_dir in detection_base.iterdir():
                 if movie_dir.is_dir():
+                    movie_id = movie_dir.name
+                    
+                    # 1. 모델별 최적화된 데이터 검색 (ready/Facenet512, ready/ArcFace 등)
+                    ready_dir = movie_dir / "ready"
+                    if ready_dir.exists():
+                        for model_dir in ready_dir.iterdir():
+                            if model_dir.is_dir():
+                                image_count = len(list(model_dir.glob("*.jpg")))
+                                if image_count > 0:
+                                    available_data.append({
+                                        "path": model_dir,
+                                        "movie_id": movie_id,
+                                        "model_name": model_dir.name,
+                                        "type": "model_optimized",
+                                        "image_count": image_count
+                                    })
+                                    print(f"📁 {movie_id}/ready/{model_dir.name}: {image_count}개 얼굴 이미지 (최적화됨)")
+                    
+                    # 2. 기존 deepface_ready 데이터 검색
                     deepface_dir = movie_dir / "deepface_ready"
                     if deepface_dir.exists():
                         image_count = len(list(deepface_dir.glob("*.jpg")))
                         if image_count > 0:
-                            available_data.append(deepface_dir)
-                            print(f"📁 {movie_dir.name}: {image_count}개 얼굴 이미지")
+                            available_data.append({
+                                "path": deepface_dir,
+                                "movie_id": movie_id,
+                                "model_name": "deepface",
+                                "type": "legacy",
+                                "image_count": image_count
+                            })
+                            print(f"📁 {movie_id}/deepface_ready: {image_count}개 얼굴 이미지 (기본)")
+        
+        # 데이터 정렬: 모델별 최적화된 데이터를 먼저, 그 다음 영화 ID 순으로
+        available_data.sort(key=lambda x: (x["type"] == "legacy", x["movie_id"], x["model_name"]))
         
         if not available_data:
             print("❌ 사용 가능한 Deepface 데이터가 없습니다.")
             print("   먼저 object_detection CLI를 실행하여 얼굴을 추출하세요.")
+        else:
+            print(f"\n💡 총 {len(available_data)}개의 데이터셋을 찾았습니다.")
+            print("   모델별 최적화된 데이터를 사용하면 더 나은 결과를 얻을 수 있습니다.")
         
         return available_data
     
-    def select_deepface_data(self) -> Path:
+    def select_deepface_data(self) -> Dict[str, Any]:
         """Deepface 데이터 선택"""
         available_data = self.list_available_deepface_data()
         if not available_data:
@@ -80,40 +111,57 @@ class FaceClusteringCLI:
                 index = int(choice) - 1
                 if 0 <= index < len(available_data):
                     selected_data = available_data[index]
-                    print(f"✅ 선택된 데이터: {selected_data.parent.name}")
+                    print(f"✅ 선택된 데이터: {selected_data['movie_id']} ({selected_data['model_name']})")
                     return selected_data
                 else:
                     print(f"❌ 1-{len(available_data)} 사이의 번호를 입력해주세요.")
             except ValueError:
                 print("❌ 올바른 숫자를 입력해주세요.")
     
-    def configure_face_classifier(self):
+    def configure_face_classifier(self, auto_model: str = None):
         """FaceClassifier 설정"""
         print("\n⚙️  Deepface 모델 설정:")
         print("-" * 30)
         
-        models = ["Facenet512", "Facenet", "OpenFace", "DeepFace", "ArcFace", "Dlib", "SFace"]
+        # object_detection 설정에서 지원하는 모델 가져오기
+        try:
+            from src.object_detection.config import DetectionConfig
+            detection_config = DetectionConfig()
+            supported_models = detection_config.get_supported_models()
+        except ImportError:
+            # fallback: 기본 모델 목록
+            supported_models = ["Facenet512", "ArcFace", "OpenFace", "DeepFace", "Facenet", "Dlib", "SFace"]
+        
         metrics = ["cosine", "euclidean", "euclidean_l2"]
         
-        # 모델 선택
-        print("\n사용할 얼굴 인식 모델을 선택하세요:")
-        for i, model in enumerate(models, 1):
-            print(f"{i}. {model}")
-        
-        while True:
-            try:
-                choice = input(f"선택 (1-{len(models)}, 기본값: 1): ").strip()
-                if not choice:
-                    choice = "1"
-                
-                model_idx = int(choice) - 1
-                if 0 <= model_idx < len(models):
-                    selected_model = models[model_idx]
-                    break
-                else:
-                    print(f"❌ 1-{len(models)} 사이의 번호를 입력해주세요.")
-            except ValueError:
-                print("❌ 올바른 숫자를 입력해주세요.")
+        # 자동 모델 매칭
+        if auto_model and auto_model in supported_models:
+            print(f"🎯 자동 모델 매칭: {auto_model}")
+            selected_model = auto_model
+        else:
+            # 모델 선택
+            print("\n사용할 얼굴 인식 모델을 선택하세요:")
+            for i, model in enumerate(supported_models, 1):
+                try:
+                    description = detection_config.get_model_description(model)
+                    print(f"{i}. {model} - {description}")
+                except:
+                    print(f"{i}. {model}")
+            
+            while True:
+                try:
+                    choice = input(f"선택 (1-{len(supported_models)}, 기본값: 1): ").strip()
+                    if not choice:
+                        choice = "1"
+                    
+                    model_idx = int(choice) - 1
+                    if 0 <= model_idx < len(supported_models):
+                        selected_model = supported_models[model_idx]
+                        break
+                    else:
+                        print(f"❌ 1-{len(supported_models)} 사이의 번호를 입력해주세요.")
+                except ValueError:
+                    print("❌ 올바른 숫자를 입력해주세요.")
         
         # 거리 메트릭 선택
         print("\n거리 측정 방식을 선택하세요:")
@@ -135,15 +183,21 @@ class FaceClusteringCLI:
             except ValueError:
                 print("❌ 올바른 숫자를 입력해주세요.")
         
-        # 유사도 임계값
+        # 유사도 임계값 (모델별 기본값 사용)
+        try:
+            model_config = detection_config.get_model_config(selected_model)
+            default_threshold = model_config.get("similarity_threshold", 0.6)
+        except:
+            default_threshold = 0.6
+        
         while True:
             try:
-                threshold = input("유사도 임계값 (0.0-1.0, 기본값: 0.6): ").strip()
-                if not threshold:
-                    threshold = 0.6
-                else:
-                    threshold = float(threshold)
+                threshold_input = input(f"유사도 임계값 (0.0-1.0, 기본값: {default_threshold}): ").strip()
+                if not threshold_input:
+                    threshold = default_threshold
+                    break
                 
+                threshold = float(threshold_input)
                 if 0.0 <= threshold <= 1.0:
                     break
                 else:
@@ -162,6 +216,14 @@ class FaceClusteringCLI:
         print(f"  - 모델: {selected_model}")
         print(f"  - 거리 메트릭: {selected_metric}")
         print(f"  - 유사도 임계값: {threshold}")
+        
+        # 모델별 권장사항 표시
+        try:
+            model_config = detection_config.get_model_config(selected_model)
+            print(f"  - 권장 이미지 크기: {model_config.get('recommended_size', 'N/A')}")
+            print(f"  - 모델 설명: {model_config.get('description', 'N/A')}")
+        except:
+            pass
     
     def run_face_classification(self):
         """얼굴 분류 실행"""
@@ -169,25 +231,45 @@ class FaceClusteringCLI:
         print("=" * 50)
         
         # 1. 데이터 선택
-        deepface_dir = self.select_deepface_data()
-        if not deepface_dir:
+        deepface_data = self.select_deepface_data()
+        if not deepface_data:
             return
         
-        # 2. 모델 설정
-        if self.face_classifier is None:
-            self.configure_face_classifier()
+        # 2. 모델 설정 (자동 매칭 또는 수동 선택)
+        selected_model = deepface_data["model_name"]
         
-        # 3. 분류 실행
+        if self.face_classifier is None:
+            # 자동 모델 매칭 시도
+            if selected_model != "deepface":
+                print(f"🎯 자동 모델 매칭: {selected_model} 모델용 데이터가 선택되었습니다.")
+                self.configure_face_classifier(auto_model=selected_model)
+            else:
+                # 기존 deepface_ready 데이터인 경우 수동 선택
+                self.configure_face_classifier()
+        
+        # 3. 모델 일치성 확인
+        classifier_model = self.face_classifier.model_name
+        
+        if selected_model != "deepface" and selected_model != classifier_model:
+            print(f"\n⚠️  경고: 선택된 데이터는 {selected_model} 모델용이지만, 분류기는 {classifier_model} 모델을 사용합니다.")
+            print("   최적의 결과를 위해 동일한 모델을 사용하는 것을 권장합니다.")
+            
+            choice = input("계속 진행하시겠습니까? (y/N): ").strip().lower()
+            if choice not in ['y', 'yes']:
+                print("❌ 분류를 취소했습니다.")
+                return
+        
+        # 4. 분류 실행
         try:
-            print(f"\n🚀 분류 실행 중: {deepface_dir}")
+            print(f"\n🚀 분류 실행 중: {deepface_data['movie_id']} ({selected_model})")
             
             # 출력 디렉토리 설정 - face_clustering 모듈의 result/clusters 디렉토리 사용
-            movie_id = deepface_dir.parent.name
+            movie_id = deepface_data["movie_id"]
             output_dir = Path(__file__).parent / "src" / "face_clustering" / "result" / "clusters" / f"{movie_id}"
             
             # 분류 실행
             results = self.face_classifier.classify_faces_from_directory(
-                face_dir=deepface_dir,
+                face_dir=deepface_data["path"],
                 output_dir=output_dir
             )
             

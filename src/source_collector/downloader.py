@@ -280,6 +280,59 @@ def download_image(url: str, filepath: str) -> bool:
         return False
 
 
+def download_video_with_audio(url: str, video_format_id: str, filepath: str) -> bool:
+    """
+    비디오 전용 스트림을 다운로드하고 오디오와 병합합니다.
+    
+    Args:
+        url: YouTube URL
+        video_format_id: 비디오 포맷 ID
+        filepath: 저장할 파일 경로
+        
+    Returns:
+        bool: 다운로드 성공 여부
+    """
+    try:
+        import yt_dlp
+        
+        # 저장 디렉토리 생성
+        save_dir = Path(filepath).parent
+        save_dir.mkdir(parents=True, exist_ok=True)
+        
+        # yt-dlp 설정 (비디오 + 오디오 병합)
+        ydl_opts = {
+            'format': f'{video_format_id}+bestaudio/best',  # 비디오 + 최고 품질 오디오
+            'outtmpl': str(filepath),
+            'quiet': False,
+            'no_warnings': False,
+            'progress_hooks': [progress_hook],
+            'postprocessors': [{
+                'key': 'FFmpegVideoConvertor',
+                'preferedformat': 'mp4',
+            }],
+        }
+        
+        # 다운로드 실행
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([url])
+        
+        # 파일이 실제로 생성되었는지 확인
+        if Path(filepath).exists():
+            file_size = Path(filepath).stat().st_size
+            if file_size > 0:
+                return True
+            else:
+                print("❌ 다운로드된 파일이 비어있습니다.")
+                return False
+        else:
+            print("❌ 파일이 생성되지 않았습니다.")
+            return False
+            
+    except Exception as e:
+        print(f"❌ 다운로드 중 오류: {e}")
+        return False
+
+
 def check_dependencies() -> bool:
     """
     필요한 의존성이 설치되어 있는지 확인합니다.

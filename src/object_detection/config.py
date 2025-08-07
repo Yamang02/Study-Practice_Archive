@@ -43,6 +43,9 @@ class DetectionConfig:
     # Deepface 엄격도별 설정값
     deepface_strictness_configs: Dict[str, Dict[str, Any]] = None
     
+    # 모델별 최적화 설정
+    model_specific_configs: Dict[str, Dict[str, Any]] = None
+    
     # 처리 설정
     frame_interval: float = 1.0  # 프레임 간격 (초)
     batch_size: int = 10
@@ -69,6 +72,9 @@ class DetectionConfig:
         
         # Deepface 엄격도별 설정 초기화
         self._init_deepface_strictness_configs()
+        
+        # 모델별 설정 초기화
+        self._init_model_specific_configs()
     
     def _init_deepface_strictness_configs(self):
         """Deepface 엄격도별 설정값 초기화"""
@@ -120,6 +126,51 @@ class DetectionConfig:
                 "max_roll": 45.0,
                 "blur_threshold": 5.0,
                 "description": "최대 완화 조건 - 최대한 많은 얼굴 포함"
+            }
+        }
+    
+    def _init_model_specific_configs(self):
+        """모델별 최적화 설정 초기화"""
+        self.model_specific_configs = {
+            "Facenet512": {
+                "recommended_size": (160, 160),
+                "brightness_min": 0.2,
+                "brightness_max": 0.9,
+                "blur_threshold": 25.0,
+                "min_face_size": 80,
+                "face_confidence": 0.7,
+                "similarity_threshold": 0.6,
+                "description": "빠른 처리, 다양한 조명 조건에 강함"
+            },
+            "ArcFace": {
+                "recommended_size": (112, 112),
+                "brightness_min": 0.3,
+                "brightness_max": 0.85,
+                "blur_threshold": 30.0,
+                "min_face_size": 100,
+                "face_confidence": 0.8,
+                "similarity_threshold": 0.7,
+                "description": "높은 정확도, 고품질 이미지 필요"
+            },
+            "OpenFace": {
+                "recommended_size": (96, 96),
+                "brightness_min": 0.15,
+                "brightness_max": 0.95,
+                "blur_threshold": 20.0,
+                "min_face_size": 60,
+                "face_confidence": 0.6,
+                "similarity_threshold": 0.5,
+                "description": "가벼운 모델, 빠른 처리"
+            },
+            "DeepFace": {
+                "recommended_size": (152, 152),
+                "brightness_min": 0.25,
+                "brightness_max": 0.88,
+                "blur_threshold": 28.0,
+                "min_face_size": 90,
+                "face_confidence": 0.75,
+                "similarity_threshold": 0.65,
+                "description": "균형잡힌 성능"
             }
         }
     
@@ -204,4 +255,33 @@ class DetectionConfig:
             self.deepface_strictness_level = level
             return True
         else:
-            return False 
+            return False
+    
+    def get_model_config(self, model_name: str) -> Dict[str, Any]:
+        """특정 모델의 설정 반환"""
+        if self.model_specific_configs and model_name in self.model_specific_configs:
+            return self.model_specific_configs[model_name].copy()
+        else:
+            # 기본 설정 반환
+            return {
+                "recommended_size": (160, 160),
+                "brightness_min": 0.2,
+                "brightness_max": 0.9,
+                "blur_threshold": 25.0,
+                "min_face_size": 80,
+                "face_confidence": 0.7,
+                "similarity_threshold": 0.6,
+                "description": "기본 설정"
+            }
+    
+    def get_supported_models(self) -> List[str]:
+        """지원하는 모델 목록 반환"""
+        if self.model_specific_configs:
+            return list(self.model_specific_configs.keys())
+        else:
+            return ["Facenet512", "ArcFace", "OpenFace", "DeepFace"]
+    
+    def get_model_description(self, model_name: str) -> str:
+        """모델 설명 반환"""
+        model_config = self.get_model_config(model_name)
+        return model_config.get("description", "설명 없음") 
