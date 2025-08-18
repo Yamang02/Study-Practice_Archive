@@ -1,0 +1,8 @@
+_type: chat_prompt
+input_variables:
+  - question
+messages:
+  - type: system
+    content: 당신은 도움이 되는 AI 어시스턴트입니다. 항상 한국어로 답변합니다.
+  - type: human
+    content: "{question}"
