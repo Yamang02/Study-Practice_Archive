@@ -1,0 +1,100 @@
+# 기술적 질문 유형 Examples
+# 기술 구현, 아키텍처, 도구 선택에 관한 질문들
+
+examples:
+  - question: "이 프로젝트에서 사용한 핵심 기술은 무엇인가요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "React, Spring Boot, LangChain4j, Google Gemini API"
+    keywords: ["기술스택", "핵심기술", "구현"]
+    answer: |
+      이 프로젝트의 핵심 기술은 **LangChain4j와 Google Gemini API를 활용한 AI 자연어 처리 시스템**입니다.
+      
+      **주요 기술 구성:**
+      1. **LangChain4j**: Java 환경에서 LLM 연동을 위한 프레임워크
+         - 프롬프트 템플릿 관리와 체인 구성
+         - 메모리 관리 및 컨텍스트 유지
+      
+      2. **Google Gemini API**: 고성능 언어 모델 활용
+         - 자연어 이해 및 생성
+         - 다국어 지원 및 빠른 응답 속도
+      
+      3. **헥사고날 아키텍처**: 확장 가능한 백엔드 설계
+         - 도메인 로직과 외부 시스템 분리
+         - 포트 & 어댑터 패턴으로 의존성 관리
+      
+      **기술 선택 이유:**
+      Java 생태계 활용과 엔터프라이즈급 안정성을 고려하여 LangChain4j를 선택했으며, Gemini API는 성능과 비용 효율성을 고려한 결정이었습니다.
+
+  - question: "시스템 아키텍처를 어떻게 설계하셨나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "conceptual"
+    complexity: "advanced"
+    tech_stack: "Spring Boot, 헥사고날 아키텍처, 도메인 격리"
+    keywords: ["아키텍처", "설계", "구조", "헥사고날"]
+    answer: |
+      **헥사고날 아키텍처**를 기반으로 도메인 중심 설계를 적용했습니다.
+      
+      **설계 원칙:**
+      1. **도메인 격리**: Portfolio와 Chatbot 도메인 완전 분리
+         - 각 도메인의 비즈니스 로직 독립성 보장
+         - 도메인 간 느슨한 결합으로 유지보수성 향상
+      
+      2. **계층 구조**:
+         ```
+         Domain Layer (핵심)
+         ├── 비즈니스 로직 및 규칙
+         └── 포트 인터페이스 정의
+         
+         Application Layer (조정)
+         ├── Use Case 구현
+         └── 도메인 서비스 조정
+         
+         Infrastructure Layer (기술)
+         ├── 외부 API 연동 (Gemini, GitHub)
+         ├── 데이터 영속성
+         └── 웹 인터페이스
+         ```
+      
+      3. **포트 & 어댑터 패턴**:
+         - Primary Port: Use Case 인터페이스
+         - Secondary Port: Repository, External Service 인터페이스
+         - 어댑터: 구체적 구현체 (REST API, Database 등)
+      
+      **설계 효과:**
+      테스트 용이성, 기술 변경 유연성, 비즈니스 로직 보호를 동시에 달성할 수 있었습니다.
+
+  - question: "어떤 데이터베이스나 저장소를 사용하셨나요?"
+    project_name: "SKKU 성미회 갤러리"
+    project_type: "web_service"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "basic"
+    tech_stack: "MySQL, Redis, Cloudinary"
+    keywords: ["데이터베이스", "저장소", "MySQL", "Redis"]
+    answer: |
+      **다층 저장소 구조**를 적용하여 각 데이터 특성에 맞는 최적의 저장 방식을 선택했습니다.
+      
+      **저장소 구성:**
+      1. **MySQL (주 데이터베이스)**
+         - 사용자 정보, 작품 메타데이터, 전시회 정보
+         - ACID 속성으로 데이터 일관성 보장
+         - Sequelize ORM으로 안전한 데이터 조작
+      
+      2. **Redis (캐시 & 세션)**
+         - 세션 저장소로 사용자 인증 상태 관리
+         - 자주 조회되는 데이터 캐싱으로 성능 향상
+         - 임시 데이터 저장 (업로드 진행 상태 등)
+      
+      3. **Cloudinary (이미지 저장)**
+         - 이미지 파일 전용 클라우드 저장소
+         - 자동 최적화 및 다양한 포맷 변환
+         - CDN 연동으로 전 세계 빠른 이미지 전송
+      
+      **선택 이유:**
+      MySQL은 관계형 데이터의 안정성, Redis는 고속 조회, Cloudinary는 이미지 처리 전문성을 고려한 결정이었습니다.
