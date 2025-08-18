@@ -126,6 +126,36 @@ def test_research_pattern_prompt():
         print(f"❌ 웹 검색 패턴 프롬프트 저장 실패: {e}")
         return False
 
+def test_portfolio_success_pattern():
+    """포트폴리오 성공 패턴 프롬프트 저장"""
+    
+    try:
+        client = Client()
+        print("\n🎯 포트폴리오 성공 패턴 프롬프트 저장")
+        
+        # YAML 파일에서 포트폴리오 성공 패턴 프롬프트 로드
+        prompt = load_chat_prompt_from_yaml("prompts/portfolio_success_pattern.yaml", encoding="utf-8")
+        
+        prompt_name = "portfolio_success_pattern_v1"
+        
+        result = client.push_prompt(
+            prompt_name,
+            object=prompt,
+            tags=["portfolio", "success-pattern", "prompt-engineering", "template-design", "chatprompttemplate"]
+        )
+        
+        print(f"✅ 포트폴리오 성공 패턴 프롬프트 저장 완료!")
+        print(f"프롬프트명: {prompt_name}")
+        print(f"결과: {result}")
+        
+        return True
+        
+    except Exception as e:
+        print(f"❌ 포트폴리오 성공 패턴 프롬프트 저장 실패: {e}")
+        import traceback
+        traceback.print_exc()
+        return False
+
 if __name__ == "__main__":
     print("🎯 성공 패턴 프롬프트 저장 테스트 시작\n")
     
@@ -141,9 +171,20 @@ if __name__ == "__main__":
     # 4. 웹 검색 패턴
     success4 = test_research_pattern_prompt()
     
-    print(f"\n🏁 테스트 완료")
-    print(f"전체 성공: {success1 and success2 and success3 and success4}")
+    # 5. 포트폴리오 성공 패턴 (신규 추가)
+    success5 = test_portfolio_success_pattern()
     
-    if success1 and success2 and success3 and success4:
+    overall_success = success1 and success2 and success3 and success4 and success5
+    
+    print(f"\n🏁 테스트 완료")
+    print(f"전체 성공: {overall_success}")
+    
+    if overall_success:
         print("\n🎉 모든 성공 패턴이 LangSmith PromptHub에 저장되었습니다!")
-        print("이제 LangSmith 대시보드에서 확인하고 재사용할 수 있어요.")
+        print("📋 저장된 프롬프트들:")
+        print("  - basic_assistant_v1: 기본 AI 어시스턴트")
+        print("  - simplification_feedback_v1: 단순화 피드백 패턴")
+        print("  - file_management_antipattern_v1: 파일 관리 안티패턴")
+        print("  - research_websearch_v1: 웹 검색 패턴")
+        print("  - portfolio_success_pattern_v1: 포트폴리오 성공 패턴 🆕")
+        print("\n이제 LangSmith 대시보드에서 확인하고 재사용할 수 있어요.")
