@@ -4,3 +4,8 @@ langchain>=0.2.0
 langchain-openai>=0.1.0
 langchain-core>=0.2.0
 pyyaml>=6.0.0
+
+# SemanticSimilarityExampleSelector 실습을 위한 추가 패키지
+langchain-community>=0.2.0
+chromadb>=0.4.0
+openai>=1.0.0

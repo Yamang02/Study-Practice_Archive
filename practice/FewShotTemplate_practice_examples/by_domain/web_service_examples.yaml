@@ -1,0 +1,31 @@
+# Web Service Domain Examples - 웹 서비스, 사용자 관리, 실제 운영 중심
+examples:
+  - question: "PyQt5 기반 데스크탑 앱에서 사용자 경험을 어떻게 개선했나요?"
+    project_name: "FileTagger"
+    project_type: "web_service"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "PyQt5, Python, MVVM, 사용자 인터페이스"
+    keywords: ["사용자 경험", "UI/UX", "태그 시스템", "파일 미리보기"]
+    answer: |
+      PyQt5의 시그널-슬롯 메커니즘과 MVVM 패턴을 활용하여 직관적인 사용자 경험을 구현했습니다.
+      - 태그 칩 형태로 시각적 태그 확인 가능
+      - 드래그 앤 드롭으로 간편한 태그 추가
+      - 실시간 파일 미리보기로 내용 파악 용이
+      - 작업 공간별 독립적인 태그 관리로 프로젝트 분리
+
+  - question: "Express.js 기반 웹 서비스의 성능 최적화 방법은?"
+    project_name: "SKKU 성미회 갤러리"
+    project_type: "web_service"
+    question_type: "technical"
+    answer_style: "conceptual"
+    complexity: "basic"
+    tech_stack: "Node.js, Express.js, Redis, MySQL, Cloudinary"
+    keywords: ["성능 최적화", "캐싱", "CDN", "데이터베이스 최적화"]
+    answer: |
+      Express.js 서비스의 성능을 위해 다층적 최적화 전략을 적용했습니다.
+      - Redis를 통한 세션 스토어 및 캐싱 시스템
+      - Cloudinary CDN으로 이미지 로딩 속도 향상
+      - MySQL 인덱싱과 쿼리 최적화
+      - Winston 기반 구조화된 로깅으로 성능 모니터링

@@ -1,0 +1,81 @@
+# All Examples Combined - 모든 카테고리 통합
+examples:
+  # Technical Examples
+  - question: "LangChain4j를 선택한 이유와 활용 방법은?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Spring Boot, Java, Gemini API"
+    keywords: ["LangChain4j", "Java", "AI 모델 통합", "프롬프트 관리"]
+    answer: |
+      Java 기반 백엔드와의 자연스러운 통합을 위해 LangChain4j를 선택했습니다.
+      - Spring Boot 환경에서 Java 기반 AI 모델 연동
+      - Chain과 Agent 패턴을 통한 체계적인 프롬프트 관리
+      - 메모리 시스템으로 대화 컨텍스트 유지
+      - 에러 처리와 fallback 메커니즘 구현
+
+  # Achievement Examples
+  - question: "프로젝트에서 가장 큰 성과는 무엇이었나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "achievement"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain, OpenAI GPT, FastAPI"
+    keywords: ["성과", "사용자 만족도", "응답 정확도"]
+    answer: |
+      가장 큰 성과는 사용자 만족도 85% 달성과 응답 정확도 92%입니다.
+      - 초기 정확도 78%에서 92%로 14% 향상
+      - 평균 응답 시간 2.3초에서 1.1초로 단축
+      - 월간 활성 사용자 1,200명에서 3,500명으로 증가
+      - 고객 문의 해결률 95% 달성
+
+  # Learning Examples
+  - question: "프로젝트를 통해 무엇을 배웠나요?"
+    project_name: "LangChain 기반 챗봇"
+    project_type: "ai_ml"
+    question_type: "learning"
+    answer_style: "conceptual"
+    complexity: "intermediate"
+    tech_stack: "LangChain, Python, OpenAI API"
+    keywords: ["LangChain", "프롬프트 엔지니어링", "AI 모델 통합"]
+    answer: |
+      LangChain의 핵심 개념과 프롬프트 엔지니어링을 깊이 이해하게 되었습니다.
+      - Chain과 Agent의 차이점과 활용법
+      - Few-shot learning을 통한 모델 성능 향상
+      - 메모리 관리와 대화 컨텍스트 유지
+      - 에러 핸들링과 fallback 전략의 중요성
+
+  # Process Examples
+  - question: "프로젝트 개발 과정에서 가장 어려웠던 문제는 무엇이었나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "process"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Spring Boot, Google Gemini API"
+    keywords: ["프롬프트 엔지니어링", "컨텍스트 관리", "에러 처리"]
+    answer: |
+      가장 어려웠던 문제는 AI 챗봇의 컨텍스트 관리와 프롬프트 엔지니어링이었습니다.
+      - LangChain4j에서 메모리 관리 구현의 복잡성
+      - Gemini API 응답의 일관성 유지 어려움
+      - 프로젝트별 컨텍스트 전환 시 이전 대화 내용 유실
+      - 해결책: 체인 기반 메모리 시스템과 fallback 메커니즘 구현
+
+  # Comparison Examples
+  - question: "다른 포트폴리오 사이트와 비교했을 때 어떤 차별화 포인트가 있나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "comparison"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Gemini API, Spring Boot, React"
+    keywords: ["AI 챗봇", "인터랙티브", "프로젝트 설명", "자연어"]
+    answer: |
+      기존 포트폴리오 사이트와 달리 AI 챗봇을 통한 인터랙티브한 프로젝트 설명이 가능합니다.
+      - 정적 텍스트 대신 자연어로 프로젝트에 대해 질문 가능
+      - 프로젝트별 컨텍스트를 유지한 맞춤형 답변 제공
+      - GitHub API 연동으로 실시간 프로젝트 정보 반영
+      - 헥사고날 아키텍처로 확장성과 유지보수성 우수

@@ -1,0 +1,33 @@
+# Detailed Examples - 구체적, 기술적, 코드/수치 포함
+examples:
+  - question: "Spring Boot 헥사고날 아키텍처의 구체적 구현 방법은?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "advanced"
+    tech_stack: "Spring Boot, Java, 헥사고날 아키텍처, 포트-어댑터 패턴"
+    keywords: ["헥사고날 아키텍처", "포트-어댑터", "의존성 역전", "도메인 중심"]
+    answer: |
+      Spring Boot에서 헥사고날 아키텍처를 다음과 같이 구현했습니다:
+      - Domain Layer: Project, Education, Experience 엔티티와 도메인 서비스
+      - Application Layer: ChatService, PortfolioService 등 Use Case 구현
+      - Infrastructure Layer: GeminiAdapter, GitHubAdapter 등 외부 서비스 어댑터
+      - Port Interface: ChatPort, PortfolioPort 등 의존성 역전 원칙 적용
+      - 의존성 주입으로 도메인 로직과 인프라 분리
+
+  - question: "MongoDB 태그 시스템의 데이터 구조와 인덱싱 전략은?"
+    project_name: "FileTagger"
+    project_type: "web_service"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "MongoDB, Python, PyMongo, 인덱싱"
+    keywords: ["MongoDB", "태그 시스템", "인덱싱", "데이터 구조"]
+    answer: |
+      MongoDB 태그 시스템의 데이터 구조와 인덱싱을 다음과 같이 설계했습니다:
+      - Collection: files (파일 메타데이터), tags (태그 정보), workspaces (작업공간)
+      - Document 구조: {file_id, filename, path, tags: [tag1, tag2], workspace_id}
+      - 인덱싱: tags 배열에 복합 인덱스, workspace_id + tags 조합 인덱스
+      - 쿼리 최적화: $in 연산자로 태그 검색, aggregation pipeline으로 통계 집계
+      - 성능: 태그별 검색 시 평균 50ms 이하 응답 시간 달성

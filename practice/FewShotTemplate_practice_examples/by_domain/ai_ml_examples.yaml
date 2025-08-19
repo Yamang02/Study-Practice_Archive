@@ -1,0 +1,31 @@
+# AI/ML Domain Examples - AI/ML, LLM, 자연어 처리 중심
+examples:
+  - question: "LangChain4j를 선택한 이유와 활용 방법은?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Spring Boot, Java, Gemini API"
+    keywords: ["LangChain4j", "Java", "AI 모델 통합", "프롬프트 관리"]
+    answer: |
+      Java 기반 백엔드와의 자연스러운 통합을 위해 LangChain4j를 선택했습니다.
+      - Spring Boot 환경에서 Java 기반 AI 모델 연동
+      - Chain과 Agent 패턴을 통한 체계적인 프롬프트 관리
+      - 메모리 시스템으로 대화 컨텍스트 유지
+      - 에러 처리와 fallback 메커니즘 구현
+
+  - question: "Gemini API와의 연동에서 어떤 최적화를 했나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "conceptual"
+    complexity: "basic"
+    tech_stack: "Google Gemini API, 프롬프트 엔지니어링, 컨텍스트 관리"
+    keywords: ["프롬프트 엔지니어링", "컨텍스트 제한", "응답 품질", "API 최적화"]
+    answer: |
+      Gemini API 연동에서 프롬프트 엔지니어링과 컨텍스트 관리를 최적화했습니다.
+      - 시스템 인스트럭션으로 AI 역할과 제약사항 명확화
+      - 프로젝트별 컨텍스트 정보를 구조화하여 제공
+      - Few-shot learning으로 응답 품질 향상
+      - API 호출 최적화를 위한 캐싱 시스템 구현

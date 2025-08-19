@@ -1,0 +1,31 @@
+# Process Examples - 개발 과정, 문제 해결, 의사결정 중심
+examples:
+  - question: "프로젝트 개발 과정에서 가장 어려웠던 문제는 무엇이었나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "process"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Spring Boot, Google Gemini API"
+    keywords: ["프롬프트 엔지니어링", "컨텍스트 관리", "에러 처리"]
+    answer: |
+      가장 어려웠던 문제는 AI 챗봇의 컨텍스트 관리와 프롬프트 엔지니어링이었습니다.
+      - LangChain4j에서 메모리 관리 구현의 복잡성
+      - Gemini API 응답의 일관성 유지 어려움
+      - 프로젝트별 컨텍스트 전환 시 이전 대화 내용 유실
+      - 해결책: 체인 기반 메모리 시스템과 fallback 메커니즘 구현
+
+  - question: "아키텍처 설계 과정에서 어떤 의사결정을 했나요?"
+    project_name: "FileTagger"
+    project_type: "web_service"
+    question_type: "process"
+    answer_style: "conceptual"
+    complexity: "basic"
+    tech_stack: "Python, PyQt5, MongoDB, MVVM"
+    keywords: ["MVVM 패턴", "아키텍처", "데이터 바인딩"]
+    answer: |
+      MVVM 패턴을 선택하여 UI와 비즈니스 로직의 의존성을 낮췄습니다.
+      - View와 Model 간 직접 의존성 제거
+      - ViewModel을 통한 데이터 바인딩 구현
+      - 테스트 용이성과 유지보수성 향상
+      - PyQt5의 시그널-슬롯 메커니즘과 MVVM 패턴의 자연스러운 통합

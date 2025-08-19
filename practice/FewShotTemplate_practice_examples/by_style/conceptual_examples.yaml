@@ -1,0 +1,32 @@
+# Conceptual Examples - 개념적, 원리 설명, 이론 기반
+examples:
+  - question: "FSD 아키텍처의 핵심 원리와 적용 이유는?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "conceptual"
+    complexity: "intermediate"
+    tech_stack: "React, TypeScript, FSD, 아키텍처 패턴"
+    keywords: ["FSD", "Feature-Sliced Design", "레이어 분리", "의존성 규칙"]
+    answer: |
+      FSD 아키텍처는 기능별로 코드를 분리하고 의존성 방향을 명확히 하는 원리를 기반으로 합니다.
+      - app: 전역 설정과 Provider로 애플리케이션 초기화 담당
+      - entities: 비즈니스 도메인 모델로 재사용 가능한 핵심 로직
+      - features: 독립적인 기능 단위로 사용자 액션과 관련된 로직
+      - shared: 공통 유틸리티로 하위 레이어에서만 사용 가능
+      - 의존성 규칙: 상위 레이어는 하위 레이어에만 의존 가능
+
+  - question: "포트-어댑터 패턴의 설계 철학과 장점은?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "technical"
+    answer_style: "conceptual"
+    complexity: "basic"
+    tech_stack: "헥사고날 아키텍처, 의존성 역전, 인터페이스 분리"
+    keywords: ["포트-어댑터", "의존성 역전", "인터페이스 분리", "테스트 용이성"]
+    answer: |
+      포트-어댑터 패턴은 도메인 로직을 외부 의존성으로부터 보호하는 설계 철학을 담고 있습니다.
+      - 포트: 도메인에서 정의하는 인터페이스로 의존성 방향 제어
+      - 어댑터: 외부 시스템과의 구체적 연동을 담당하는 구현체
+      - 의존성 역전: 도메인이 외부에 의존하지 않고 외부가 도메인에 의존
+      - 테스트 용이성: 모킹을 통한 단위 테스트와 통합 테스트 분리 가능
