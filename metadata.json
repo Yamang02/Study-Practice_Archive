@@ -1,0 +1,5 @@
+{
+  "name": "Agent Hub",
+  "description": "A platform to discover, share, and copy AI agent prompts and configurations.",
+  "requestFramePermissions": []
+}
