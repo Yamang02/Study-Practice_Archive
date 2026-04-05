@@ -1,0 +1,31 @@
+# Comparison Examples - 비교 분석, 차별화 포인트 중심
+examples:
+  - question: "다른 포트폴리오 사이트와 비교했을 때 어떤 차별화 포인트가 있나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "comparison"
+    answer_style: "detailed"
+    complexity: "intermediate"
+    tech_stack: "LangChain4j, Gemini API, Spring Boot, React"
+    keywords: ["AI 챗봇", "인터랙티브", "프로젝트 설명", "자연어"]
+    answer: |
+      기존 포트폴리오 사이트와 달리 AI 챗봇을 통한 인터랙티브한 프로젝트 설명이 가능합니다.
+      - 정적 텍스트 대신 자연어로 프로젝트에 대해 질문 가능
+      - 프로젝트별 컨텍스트를 유지한 맞춤형 답변 제공
+      - GitHub API 연동으로 실시간 프로젝트 정보 반영
+      - 헥사고날 아키텍처로 확장성과 유지보수성 우수
+
+  - question: "기존 파일 관리 도구와 비교했을 때 FileTagger의 장점은?"
+    project_name: "FileTagger"
+    project_type: "web_service"
+    question_type: "comparison"
+    answer_style: "conceptual"
+    complexity: "basic"
+    tech_stack: "Python, PyQt5, MongoDB, 태그 시스템"
+    keywords: ["태그 기반", "다차원 분류", "유연한 검색", "파일 미리보기"]
+    answer: |
+      전통적인 폴더 구조 기반 파일 관리와 달리 태그 기반의 다차원적 분류가 가능합니다.
+      - 폴더 구조에 구애받지 않는 자유로운 파일 분류
+      - 여러 태그 조합으로 정확한 파일 검색
+      - 파일 내용 미리보기로 열어보지 않고도 내용 파악
+      - 작업 공간별 독립적인 태그 데이터베이스 관리

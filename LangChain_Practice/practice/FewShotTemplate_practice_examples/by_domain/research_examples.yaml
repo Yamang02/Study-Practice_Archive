@@ -1,0 +1,31 @@
+# Research Examples - 연구, 실험, 데이터 분석 중심
+examples:
+  - question: "프롬프트 엔지니어링 실험을 통해 어떤 인사이트를 얻었나요?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "learning"
+    answer_style: "experiential"
+    complexity: "intermediate"
+    tech_stack: "프롬프트 엔지니어링, A/B 테스트, 응답 품질 분석"
+    keywords: ["프롬프트 엔지니어링", "실험", "응답 품질", "사용자 피드백"]
+    answer: |
+      다양한 프롬프트 패턴을 실험하며 AI 응답 품질 향상에 대한 인사이트를 얻었습니다.
+      - Few-shot examples가 응답 일관성에 가장 큰 영향을 미침
+      - 시스템 인스트럭션의 명확성이 컨텍스트 이해도 향상
+      - 온도 설정 0.7에서 가장 균형잡힌 응답 생성
+      - 사용자 피드백 기반으로 프롬프트 지속적 개선
+
+  - question: "태그 시스템의 사용자 행동 패턴 분석 결과는?"
+    project_name: "FileTagger"
+    project_type: "web_service"
+    question_type: "learning"
+    answer_style: "detailed"
+    complexity: "basic"
+    tech_stack: "사용자 행동 분석, MongoDB, 데이터 집계"
+    keywords: ["사용자 행동", "태그 패턴", "데이터 분석", "UX 개선"]
+    answer: |
+      사용자 행동 패턴 분석을 통해 태그 시스템의 개선점을 발견했습니다.
+      - 가장 많이 사용되는 태그: "중요", "프로젝트", "참고자료"
+      - 평균 태그 개수: 파일당 3.2개
+      - 검색 패턴: 2-3개 태그 조합으로 검색하는 경우가 70%
+      - 개선점: 자주 사용되는 태그 자동 추천 기능 필요성 확인

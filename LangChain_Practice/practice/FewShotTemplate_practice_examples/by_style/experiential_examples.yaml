@@ -1,0 +1,32 @@
+# Experiential Examples - 경험적, 회고적, 개인적 인사이트
+examples:
+  - question: "프로젝트 개발 과정에서 가장 큰 깨달음은?"
+    project_name: "AI Portfolio Chatbot"
+    project_type: "ai_ml"
+    question_type: "learning"
+    answer_style: "experiential"
+    complexity: "basic"
+    tech_stack: "LangChain4j, Spring Boot, AI 모델 통합"
+    keywords: ["개발 경험", "깨달음", "아키텍처 설계", "AI 시스템"]
+    answer: |
+      AI 시스템을 개발하면서 "완벽한 설계보다는 점진적 개선"의 중요성을 깨달았습니다.
+      - 초기에는 모든 것을 완벽하게 설계하려 했지만, AI 모델의 특성상 예측 불가능한 부분이 많았음
+      - 사용자 피드백을 받아가며 프롬프트를 지속적으로 개선하는 것이 핵심이었음
+      - 헥사고날 아키텍처가 AI 시스템의 불확실성에 대응하는 데 큰 도움이 됨
+      - "빠른 실패, 빠른 학습"의 애자일 방식이 AI 프로젝트에 가장 적합함을 경험
+
+  - question: "팀 프로젝트에서 가장 어려웠던 부분과 해결 방법은?"
+    project_name: "SKKU 성미회 갤러리"
+    project_type: "web_service"
+    question_type: "process"
+    answer_style: "experiential"
+    complexity: "intermediate"
+    tech_stack: "Node.js, Express, 팀 협업, 프로젝트 관리"
+    keywords: ["팀 협업", "의사소통", "기술적 의사결정", "프로젝트 관리"]
+    answer: |
+      팀원 간의 기술적 견해 차이와 의사소통 문제가 가장 큰 도전이었습니다.
+      - 프론트엔드 프레임릿 선택에서 React vs Vue 논쟁이 있었음
+      - 해결책: 각자의 장단점을 정리한 비교 문서 작성 후 팀 투표로 결정
+      - 코드 리뷰 시스템 도입으로 기술적 품질 향상과 지식 공유 동시 달성
+      - 정기적인 기술 공유 세션으로 팀원 간 기술 격차 해소
+      - "기술보다는 팀워크"라는 교훈을 얻음
