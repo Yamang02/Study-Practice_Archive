@@ -1,0 +1,3458 @@
+{
+    "movie_id": 2,
+    "video_file": "0002_tmdb_trailer_01.mp4",
+    "video_info": {
+        "fps": 23.976023976023978,
+        "total_frames": 2283,
+        "duration": 95.220125,
+        "processed_frames": 100
+    },
+    "processing_config": {
+        "frame_interval": 1.0
+    },
+    "face_detections": [
+        {
+            "detection_id": "face_0184_000",
+            "frame_number": 184,
+            "timestamp": 7.674333333333333,
+            "confidence": 0.9368339776992798,
+            "bbox": {
+                "x": 823,
+                "y": 388,
+                "width": 358,
+                "height": 358
+            },
+            "landmarks": [
+                [
+                    862.3539161682129,
+                    484.8664426803589
+                ],
+                [
+                    1083.7101745605469,
+                    473.9781332015991
+                ],
+                [
+                    975.2986907958984,
+                    600.1653385162354
+                ],
+                [
+                    921.335506439209,
+                    657.1364235877991
+                ],
+                [
+                    1041.4756393432617,
+                    651.7097783088684
+                ],
+                [
+                    815.7270240783691,
+                    513.740701675415
+                ],
+                [
+                    1148.9440155029297,
+                    496.0575306415558
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.8160566182116233
+            },
+            "face_quality": {
+                "blur_score": 0.9591649997296459,
+                "brightness": 0.4056105504528206,
+                "occlusion_score": 0.0,
+                "face_size": 128164
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0276_000",
+            "frame_number": 276,
+            "timestamp": 11.5115,
+            "confidence": 0.9020122289657593,
+            "bbox": {
+                "x": 746,
+                "y": 345,
+                "width": 423,
+                "height": 423
+            },
+            "landmarks": [
+                [
+                    817.4785995483398,
+                    462.47300148010254
+                ],
+                [
+                    1067.3112487792969,
+                    446.20639085769653
+                ],
+                [
+                    947.6377487182617,
+                    593.9023590087891
+                ],
+                [
+                    886.0176086425781,
+                    668.4166359901428
+                ],
+                [
+                    1011.0495758056641,
+                    665.1878786087036
+                ],
+                [
+                    758.2278442382812,
+                    497.29037046432495
+                ],
+                [
+                    1127.5428771972656,
+                    477.1976852416992
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -3.72527150799266
+            },
+            "face_quality": {
+                "blur_score": 0.9744176235377123,
+                "brightness": 0.36619233020349073,
+                "occlusion_score": 0.0,
+                "face_size": 178929
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0299_000",
+            "frame_number": 299,
+            "timestamp": 12.470791666666665,
+            "confidence": 0.8658360242843628,
+            "bbox": {
+                "x": 752,
+                "y": 346,
+                "width": 418,
+                "height": 418
+            },
+            "landmarks": [
+                [
+                    815.0909614562988,
+                    442.9035723209381
+                ],
+                [
+                    1060.9440994262695,
+                    430.4842472076416
+                ],
+                [
+                    936.3911819458008,
+                    561.4854598045349
+                ],
+                [
+                    878.5040473937988,
+                    646.0731482505798
+                ],
+                [
+                    1008.5916137695312,
+                    643.237452507019
+                ],
+                [
+                    756.2736511230469,
+                    482.23686933517456
+                ],
+                [
+                    1126.556053161621,
+                    466.79255962371826
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.891850727050841
+            },
+            "face_quality": {
+                "blur_score": 0.9750824559351566,
+                "brightness": 0.37684262597234586,
+                "occlusion_score": 0.0,
+                "face_size": 174724
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0322_000",
+            "frame_number": 322,
+            "timestamp": 13.430083333333332,
+            "confidence": 0.8493947982788086,
+            "bbox": {
+                "x": 760,
+                "y": 346,
+                "width": 413,
+                "height": 413
+            },
+            "landmarks": [
+                [
+                    816.664924621582,
+                    441.39598846435547
+                ],
+                [
+                    1059.2089462280273,
+                    427.10453510284424
+                ],
+                [
+                    938.4912872314453,
+                    557.0447516441345
+                ],
+                [
+                    881.1389350891113,
+                    643.672034740448
+                ],
+                [
+                    1006.4119720458984,
+                    640.6877017021179
+                ],
+                [
+                    758.6985397338867,
+                    482.09309220314026
+                ],
+                [
+                    1126.285743713379,
+                    464.63422894477844
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -3.3721477502128683
+            },
+            "face_quality": {
+                "blur_score": 0.9760487267641653,
+                "brightness": 0.3781441562548605,
+                "occlusion_score": 0.0,
+                "face_size": 170569
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0345_000",
+            "frame_number": 345,
+            "timestamp": 14.389375,
+            "confidence": 0.860629141330719,
+            "bbox": {
+                "x": 744,
+                "y": 331,
+                "width": 412,
+                "height": 412
+            },
+            "landmarks": [
+                [
+                    811.75048828125,
+                    440.83220958709717
+                ],
+                [
+                    1055.9441757202148,
+                    423.96435499191284
+                ],
+                [
+                    931.856803894043,
+                    555.239474773407
+                ],
+                [
+                    876.7062377929688,
+                    639.6335935592651
+                ],
+                [
+                    1004.7596740722656,
+                    636.6111516952515
+                ],
+                [
+                    756.8252563476562,
+                    482.62136936187744
+                ],
+                [
+                    1123.9006805419922,
+                    463.4745490550995
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -3.951470401960697
+            },
+            "face_quality": {
+                "blur_score": 0.9754387868653434,
+                "brightness": 0.3741138443312097,
+                "occlusion_score": 0.0,
+                "face_size": 169744
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0368_000",
+            "frame_number": 368,
+            "timestamp": 15.348666666666666,
+            "confidence": 0.5394251942634583,
+            "bbox": {
+                "x": 411,
+                "y": -57,
+                "width": 928,
+                "height": 928
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 1.0,
+                "brightness": 0.0,
+                "occlusion_score": 1.0,
+                "face_size": 0
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0391_000",
+            "frame_number": 391,
+            "timestamp": 16.307958333333332,
+            "confidence": 0.8917152881622314,
+            "bbox": {
+                "x": 1446,
+                "y": 267,
+                "width": 395,
+                "height": 395
+            },
+            "landmarks": [
+                [
+                    1527.7709197998047,
+                    369.80746507644653
+                ],
+                [
+                    1662.2705841064453,
+                    412.51863956451416
+                ],
+                [
+                    1499.0160369873047,
+                    448.03983092308044
+                ],
+                [
+                    1504.233627319336,
+                    526.3082778453827
+                ],
+                [
+                    1571.7176055908203,
+                    554.2129182815552
+                ],
+                [
+                    1594.7411727905273,
+                    413.22291254997253
+                ],
+                [
+                    1821.5132904052734,
+                    499.64919090270996
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 17.617557640270814
+            },
+            "face_quality": {
+                "blur_score": 0.9872775431780386,
+                "brightness": 0.30784463274173635,
+                "occlusion_score": 0.0,
+                "face_size": 156025
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0414_000",
+            "frame_number": 414,
+            "timestamp": 17.267249999999997,
+            "confidence": 0.9105740785598755,
+            "bbox": {
+                "x": 1439,
+                "y": 269,
+                "width": 388,
+                "height": 388
+            },
+            "landmarks": [
+                [
+                    1492.1269226074219,
+                    383.3228373527527
+                ],
+                [
+                    1634.6214294433594,
+                    405.8932399749756
+                ],
+                [
+                    1475.0396347045898,
+                    465.20296454429626
+                ],
+                [
+                    1500.9022521972656,
+                    534.3455064296722
+                ],
+                [
+                    1563.7914276123047,
+                    553.9258146286011
+                ],
+                [
+                    1581.672706604004,
+                    413.23984265327454
+                ],
+                [
+                    1818.9593124389648,
+                    458.09470295906067
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 9.000584417247717
+            },
+            "face_quality": {
+                "blur_score": 0.9865462663961447,
+                "brightness": 0.3131950479203266,
+                "occlusion_score": 0.0,
+                "face_size": 150544
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0437_000",
+            "frame_number": 437,
+            "timestamp": 18.226541666666666,
+            "confidence": 0.9207593202590942,
+            "bbox": {
+                "x": 584,
+                "y": 332,
+                "width": 407,
+                "height": 407
+            },
+            "landmarks": [
+                [
+                    836.0181427001953,
+                    424.1617548465729
+                ],
+                [
+                    933.5603713989258,
+                    442.7026963233948
+                ],
+                [
+                    1001.217041015625,
+                    548.199770450592
+                ],
+                [
+                    884.8921394348145,
+                    632.188081741333
+                ],
+                [
+                    953.529109954834,
+                    638.5547018051147
+                ],
+                [
+                    642.6057815551758,
+                    471.53202295303345
+                ],
+                [
+                    819.129810333252,
+                    497.1348774433136
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 10.762455975007017
+            },
+            "face_quality": {
+                "blur_score": 0.9727510078658624,
+                "brightness": 0.33025472357745805,
+                "occlusion_score": 0.0,
+                "face_size": 165649
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0483_000",
+            "frame_number": 483,
+            "timestamp": 20.145125,
+            "confidence": 0.8926464319229126,
+            "bbox": {
+                "x": 1004,
+                "y": 306,
+                "width": 483,
+                "height": 483
+            },
+            "landmarks": [
+                [
+                    1096.0645294189453,
+                    405.55251359939575
+                ],
+                [
+                    1383.4327697753906,
+                    414.75157856941223
+                ],
+                [
+                    1217.5946044921875,
+                    560.0673222541809
+                ],
+                [
+                    1177.8541946411133,
+                    652.6595377922058
+                ],
+                [
+                    1310.13427734375,
+                    661.9559669494629
+                ],
+                [
+                    1044.4109344482422,
+                    449.5232105255127
+                ],
+                [
+                    1472.574462890625,
+                    463.5076689720154
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 1.8334930612146052
+            },
+            "face_quality": {
+                "blur_score": 0.9803968374467652,
+                "brightness": 0.3983940310003439,
+                "occlusion_score": 0.0,
+                "face_size": 233289
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0506_000",
+            "frame_number": 506,
+            "timestamp": 21.104416666666665,
+            "confidence": 0.6392313241958618,
+            "bbox": {
+                "x": 423,
+                "y": 384,
+                "width": 267,
+                "height": 267
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9313747251109858,
+                "brightness": 0.3055174752643135,
+                "occlusion_score": 0.0,
+                "face_size": 71289
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0506_001",
+            "frame_number": 506,
+            "timestamp": 21.104416666666665,
+            "confidence": 0.5616612434387207,
+            "bbox": {
+                "x": 1068,
+                "y": 282,
+                "width": 259,
+                "height": 259
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9595705772146036,
+                "brightness": 0.2875664217476618,
+                "occlusion_score": 0.0,
+                "face_size": 67081
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0529_000",
+            "frame_number": 529,
+            "timestamp": 22.06370833333333,
+            "confidence": 0.6072169542312622,
+            "bbox": {
+                "x": 1228,
+                "y": 269,
+                "width": 251,
+                "height": 251
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9660442075822122,
+                "brightness": 0.3121153694728157,
+                "occlusion_score": 0.0,
+                "face_size": 63001
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0529_001",
+            "frame_number": 529,
+            "timestamp": 22.06370833333333,
+            "confidence": 0.5028210878372192,
+            "bbox": {
+                "x": 609,
+                "y": 368,
+                "width": 252,
+                "height": 252
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.949097169452629,
+                "brightness": 0.31844497058082494,
+                "occlusion_score": 0.0,
+                "face_size": 63504
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0552_000",
+            "frame_number": 552,
+            "timestamp": 23.023,
+            "confidence": 0.6180580854415894,
+            "bbox": {
+                "x": 693,
+                "y": 538,
+                "width": 362,
+                "height": 362
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9937813637141998,
+                "brightness": 0.1790160586685149,
+                "occlusion_score": 0.0,
+                "face_size": 131044
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0575_000",
+            "frame_number": 575,
+            "timestamp": 23.982291666666665,
+            "confidence": 0.9136234521865845,
+            "bbox": {
+                "x": 728,
+                "y": 314,
+                "width": 297,
+                "height": 297
+            },
+            "landmarks": [
+                [
+                    800.797290802002,
+                    372.3047196865082
+                ],
+                [
+                    969.7013854980469,
+                    359.51833963394165
+                ],
+                [
+                    871.0487365722656,
+                    412.62974739074707
+                ],
+                [
+                    840.1601600646973,
+                    487.7680242061615
+                ],
+                [
+                    933.0621528625488,
+                    480.68885922431946
+                ],
+                [
+                    766.853141784668,
+                    429.3646717071533
+                ],
+                [
+                    1034.5043563842773,
+                    420.3253483772278
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -4.329148652044777
+            },
+            "face_quality": {
+                "blur_score": 0.9739091476008747,
+                "brightness": 0.38969870799275963,
+                "occlusion_score": 0.0,
+                "face_size": 88209
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0644_000",
+            "frame_number": 644,
+            "timestamp": 26.860166666666665,
+            "confidence": 0.7446169853210449,
+            "bbox": {
+                "x": 786,
+                "y": 428,
+                "width": 220,
+                "height": 220
+            },
+            "landmarks": [
+                [
+                    834.1083526611328,
+                    516.8818151950836
+                ],
+                [
+                    929.2738723754883,
+                    453.66764187812805
+                ],
+                [
+                    912.0785522460938,
+                    501.6669952869415
+                ],
+                [
+                    906.7209434509277,
+                    562.3829483985901
+                ],
+                [
+                    960.7906723022461,
+                    524.8574388027191
+                ],
+                [
+                    797.6747131347656,
+                    582.3015689849854
+                ],
+                [
+                    968.7921524047852,
+                    461.12696170806885
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -33.5942995282162
+            },
+            "face_quality": {
+                "blur_score": 0.973063001545318,
+                "brightness": 0.3279637822070977,
+                "occlusion_score": 0.0,
+                "face_size": 48400
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0667_000",
+            "frame_number": 667,
+            "timestamp": 27.81945833333333,
+            "confidence": 0.7046420574188232,
+            "bbox": {
+                "x": 811,
+                "y": 400,
+                "width": 267,
+                "height": 267
+            },
+            "landmarks": [
+                [
+                    838.2455635070801,
+                    494.0372157096863
+                ],
+                [
+                    942.1827507019043,
+                    421.3473343849182
+                ],
+                [
+                    935.8057022094727,
+                    465.1735460758209
+                ],
+                [
+                    919.0350723266602,
+                    537.6747822761536
+                ],
+                [
+                    1007.2901916503906,
+                    476.83040499687195
+                ],
+                [
+                    840.0394821166992,
+                    574.3744826316833
+                ],
+                [
+                    1007.0848846435547,
+                    438.5368287563324
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -34.96753953384106
+            },
+            "face_quality": {
+                "blur_score": 0.9704428451320379,
+                "brightness": 0.28503707224308455,
+                "occlusion_score": 0.0,
+                "face_size": 71289
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0690_000",
+            "frame_number": 690,
+            "timestamp": 28.77875,
+            "confidence": 0.9044240117073059,
+            "bbox": {
+                "x": 744,
+                "y": 351,
+                "width": 278,
+                "height": 278
+            },
+            "landmarks": [
+                [
+                    825.5975532531738,
+                    489.4390833377838
+                ],
+                [
+                    951.2274169921875,
+                    412.7854657173157
+                ],
+                [
+                    866.8141937255859,
+                    521.9220614433289
+                ],
+                [
+                    844.3905830383301,
+                    570.727686882019
+                ],
+                [
+                    923.5433578491211,
+                    555.6663966178894
+                ],
+                [
+                    807.015495300293,
+                    510.3964591026306
+                ],
+                [
+                    1012.0676422119141,
+                    433.27130913734436
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -31.38963916654798
+            },
+            "face_quality": {
+                "blur_score": 0.9793928344183549,
+                "brightness": 0.32404378655349103,
+                "occlusion_score": 0.0,
+                "face_size": 77284
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0713_000",
+            "frame_number": 713,
+            "timestamp": 29.738041666666664,
+            "confidence": 0.6803278923034668,
+            "bbox": {
+                "x": 1237,
+                "y": 321,
+                "width": 328,
+                "height": 328
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9950398760170269,
+                "brightness": 0.2800275717068505,
+                "occlusion_score": 0.0,
+                "face_size": 107584
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0736_000",
+            "frame_number": 736,
+            "timestamp": 30.697333333333333,
+            "confidence": 0.9152399301528931,
+            "bbox": {
+                "x": 1138,
+                "y": 319,
+                "width": 336,
+                "height": 336
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9757025878495281,
+                "brightness": 0.40915383514516923,
+                "occlusion_score": 0.0,
+                "face_size": 112896
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0805_000",
+            "frame_number": 805,
+            "timestamp": 33.57520833333333,
+            "confidence": 0.5729784369468689,
+            "bbox": {
+                "x": 797,
+                "y": 281,
+                "width": 306,
+                "height": 306
+            },
+            "landmarks": [
+                [
+                    930.3056716918945,
+                    361.8644142150879
+                ],
+                [
+                    1029.6035385131836,
+                    389.6657681465149
+                ],
+                [
+                    994.2466735839844,
+                    460.7632863521576
+                ],
+                [
+                    914.6471786499023,
+                    500.61047315597534
+                ],
+                [
+                    987.8506851196289,
+                    515.9389436244965
+                ],
+                [
+                    852.7171897888184,
+                    343.6424732208252
+                ],
+                [
+                    1046.1174774169922,
+                    397.70206332206726
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 15.641150231012437
+            },
+            "face_quality": {
+                "blur_score": 0.9303834197528227,
+                "brightness": 0.37398197777124437,
+                "occlusion_score": 0.0,
+                "face_size": 93636
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0828_000",
+            "frame_number": 828,
+            "timestamp": 34.534499999999994,
+            "confidence": 0.5750728845596313,
+            "bbox": {
+                "x": 367,
+                "y": 438,
+                "width": 331,
+                "height": 331
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.996334511391306,
+                "brightness": 0.22203610809700244,
+                "occlusion_score": 0.0,
+                "face_size": 109561
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0828_001",
+            "frame_number": 828,
+            "timestamp": 34.534499999999994,
+            "confidence": 0.5216794013977051,
+            "bbox": {
+                "x": 914,
+                "y": 340,
+                "width": 470,
+                "height": 470
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9962977638002156,
+                "brightness": 0.32837158149814927,
+                "occlusion_score": 0.0,
+                "face_size": 220900
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_0874_000",
+            "frame_number": 874,
+            "timestamp": 36.45308333333333,
+            "confidence": 0.9155431985855103,
+            "bbox": {
+                "x": 655,
+                "y": 334,
+                "width": 404,
+                "height": 404
+            },
+            "landmarks": [
+                [
+                    761.0382270812988,
+                    421.5722858905792
+                ],
+                [
+                    1014.3146896362305,
+                    406.6980314254761
+                ],
+                [
+                    944.2424011230469,
+                    526.5666389465332
+                ],
+                [
+                    851.8563079833984,
+                    634.258189201355
+                ],
+                [
+                    975.2498245239258,
+                    628.0443906784058
+                ],
+                [
+                    641.9946670532227,
+                    481.3464617729187
+                ],
+                [
+                    1027.9410552978516,
+                    461.3931441307068
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -3.3609687354215927
+            },
+            "face_quality": {
+                "blur_score": 0.9776557353088376,
+                "brightness": 0.38516694345613944,
+                "occlusion_score": 0.0,
+                "face_size": 163216
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_0897_000",
+            "frame_number": 897,
+            "timestamp": 37.412375,
+            "confidence": 0.9375342130661011,
+            "bbox": {
+                "x": 559,
+                "y": 297,
+                "width": 482,
+                "height": 482
+            },
+            "landmarks": [
+                [
+                    678.1111907958984,
+                    406.6630446910858
+                ],
+                [
+                    975.6037902832031,
+                    378.597149848938
+                ],
+                [
+                    874.5932006835938,
+                    516.4941930770874
+                ],
+                [
+                    786.6049003601074,
+                    647.259349822998
+                ],
+                [
+                    931.9064712524414,
+                    639.2263698577881
+                ],
+                [
+                    571.3359832763672,
+                    483.9566910266876
+                ],
+                [
+                    1016.6056823730469,
+                    440.56239008903503
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -5.389417758744562
+            },
+            "face_quality": {
+                "blur_score": 0.9730998838237231,
+                "brightness": 0.36065374893953034,
+                "occlusion_score": 0.0,
+                "face_size": 232324
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1012_000",
+            "frame_number": 1012,
+            "timestamp": 42.20883333333333,
+            "confidence": 0.9721821546554565,
+            "bbox": {
+                "x": 1119,
+                "y": 358,
+                "width": 289,
+                "height": 289
+            },
+            "landmarks": [
+                [
+                    1134.5222854614258,
+                    491.16466641426086
+                ],
+                [
+                    1281.1089706420898,
+                    418.95034074783325
+                ],
+                [
+                    1218.4078216552734,
+                    551.1619591712952
+                ],
+                [
+                    1226.7560577392578,
+                    605.5382323265076
+                ],
+                [
+                    1298.2882690429688,
+                    573.9822578430176
+                ],
+                [
+                    1138.2143783569336,
+                    520.3550934791565
+                ],
+                [
+                    1378.2511138916016,
+                    401.7382836341858
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -26.226657752230857
+            },
+            "face_quality": {
+                "blur_score": 0.9903126764974912,
+                "brightness": 0.20913265678632895,
+                "occlusion_score": 0.0,
+                "face_size": 83521
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1058_000",
+            "frame_number": 1058,
+            "timestamp": 44.12741666666666,
+            "confidence": 0.8972404599189758,
+            "bbox": {
+                "x": 827,
+                "y": 322,
+                "width": 438,
+                "height": 438
+            },
+            "landmarks": [
+                [
+                    969.8675537109375,
+                    449.60779666900635
+                ],
+                [
+                    1201.0558319091797,
+                    469.8602557182312
+                ],
+                [
+                    1124.4736862182617,
+                    576.3326454162598
+                ],
+                [
+                    1026.3337326049805,
+                    655.0415325164795
+                ],
+                [
+                    1152.0573806762695,
+                    662.6604652404785
+                ],
+                [
+                    869.9769973754883,
+                    477.8445053100586
+                ],
+                [
+                    1219.2132568359375,
+                    499.45465564727783
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 5.0064205782204425
+            },
+            "face_quality": {
+                "blur_score": 0.9928094181423176,
+                "brightness": 0.16243320246720067,
+                "occlusion_score": 0.0,
+                "face_size": 191844
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1081_000",
+            "frame_number": 1081,
+            "timestamp": 45.08670833333333,
+            "confidence": 0.9485077261924744,
+            "bbox": {
+                "x": 849,
+                "y": 339,
+                "width": 398,
+                "height": 398
+            },
+            "landmarks": [
+                [
+                    275.91299057006836,
+                    400.96957325935364
+                ],
+                [
+                    490.7841682434082,
+                    393.23203325271606
+                ],
+                [
+                    393.8276195526123,
+                    463.48249912261963
+                ],
+                [
+                    329.53908920288086,
+                    534.1135704517365
+                ],
+                [
+                    446.93429946899414,
+                    534.1800355911255
+                ],
+                [
+                    188.1733274459839,
+                    445.3458523750305
+                ],
+                [
+                    555.553035736084,
+                    435.41486620903015
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.062337602644561
+            },
+            "face_quality": {
+                "blur_score": 0.9898146424183873,
+                "brightness": 0.27374687507891216,
+                "occlusion_score": 0.0,
+                "face_size": 158404
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1081_001",
+            "frame_number": 1081,
+            "timestamp": 45.08670833333333,
+            "confidence": 0.539665162563324,
+            "bbox": {
+                "x": 207,
+                "y": 238,
+                "width": 404,
+                "height": 404
+            },
+            "landmarks": [
+                [
+                    878.7587356567383,
+                    410.2719247341156
+                ],
+                [
+                    1112.8057479858398,
+                    424.07514095306396
+                ],
+                [
+                    956.5286636352539,
+                    523.7167811393738
+                ],
+                [
+                    921.130485534668,
+                    615.1311635971069
+                ],
+                [
+                    1032.0568084716797,
+                    624.0551948547363
+                ],
+                [
+                    878.3003425598145,
+                    456.4245128631592
+                ],
+                [
+                    1222.7753448486328,
+                    473.3936905860901
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 3.3751809275088767
+            },
+            "face_quality": {
+                "blur_score": 0.9952617516029525,
+                "brightness": 0.573183280762555,
+                "occlusion_score": 0.0,
+                "face_size": 163216
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1150_000",
+            "frame_number": 1150,
+            "timestamp": 47.96458333333333,
+            "confidence": 0.9257150888442993,
+            "bbox": {
+                "x": 623,
+                "y": 269,
+                "width": 595,
+                "height": 595
+            },
+            "landmarks": [
+                [
+                    721.7011070251465,
+                    446.6235601902008
+                ],
+                [
+                    1058.3516693115234,
+                    429.4022011756897
+                ],
+                [
+                    889.0931510925293,
+                    617.7239799499512
+                ],
+                [
+                    813.0289649963379,
+                    715.4115772247314
+                ],
+                [
+                    1000.4493713378906,
+                    710.9222030639648
+                ],
+                [
+                    665.7941436767578,
+                    500.89558124542236
+                ],
+                [
+                    1171.0107421875,
+                    470.306521654129
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.9284129060649433
+            },
+            "face_quality": {
+                "blur_score": 0.9722657277858063,
+                "brightness": 0.3947217862923716,
+                "occlusion_score": 0.0,
+                "face_size": 354025
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1173_000",
+            "frame_number": 1173,
+            "timestamp": 48.923874999999995,
+            "confidence": 0.8011588454246521,
+            "bbox": {
+                "x": 344,
+                "y": 77,
+                "width": 1140,
+                "height": 1140
+            },
+            "landmarks": [
+                [
+                    848.5843849182129,
+                    450.3119087219238
+                ],
+                [
+                    1383.1558227539062,
+                    425.3358221054077
+                ],
+                [
+                    1340.958137512207,
+                    774.7396802902222
+                ],
+                [
+                    1016.601676940918,
+                    955.776686668396
+                ],
+                [
+                    1338.1011199951172,
+                    947.2065782546997
+                ],
+                [
+                    430.2069282531738,
+                    523.8172030448914
+                ],
+                [
+                    1295.0988006591797,
+                    504.65441823005676
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.6750109397511572
+            },
+            "face_quality": {
+                "blur_score": 0.9864463705506362,
+                "brightness": 0.20908389039966443,
+                "occlusion_score": 0.0,
+                "face_size": 1299600
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1219_000",
+            "frame_number": 1219,
+            "timestamp": 50.84245833333333,
+            "confidence": 0.7957850098609924,
+            "bbox": {
+                "x": 687,
+                "y": 253,
+                "width": 262,
+                "height": 262
+            },
+            "landmarks": [
+                [
+                    778.3160591125488,
+                    309.48763132095337
+                ],
+                [
+                    885.0881767272949,
+                    322.2038447856903
+                ],
+                [
+                    840.9583854675293,
+                    387.76467204093933
+                ],
+                [
+                    789.0268707275391,
+                    391.0937225818634
+                ],
+                [
+                    859.9417877197266,
+                    403.86558651924133
+                ],
+                [
+                    729.6175003051758,
+                    315.78871965408325
+                ],
+                [
+                    908.3492088317871,
+                    340.0634300708771
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 6.7917508870417365
+            },
+            "face_quality": {
+                "blur_score": 0.9384617167666829,
+                "brightness": 0.4495858141636702,
+                "occlusion_score": 0.0,
+                "face_size": 68644
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1242_000",
+            "frame_number": 1242,
+            "timestamp": 51.80175,
+            "confidence": 0.6929145455360413,
+            "bbox": {
+                "x": 1008,
+                "y": 321,
+                "width": 273,
+                "height": 273
+            },
+            "landmarks": [
+                [
+                    599.6175384521484,
+                    323.8369882106781
+                ],
+                [
+                    678.9791107177734,
+                    302.67374753952026
+                ],
+                [
+                    678.376293182373,
+                    354.8856711387634
+                ],
+                [
+                    622.5761604309082,
+                    393.4245729446411
+                ],
+                [
+                    673.7161445617676,
+                    383.7419378757477
+                ],
+                [
+                    525.7693862915039,
+                    350.5207300186157
+                ],
+                [
+                    662.094841003418,
+                    324.8271095752716
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -14.931521472882435
+            },
+            "face_quality": {
+                "blur_score": 0.9615662931360041,
+                "brightness": 0.5026782836737588,
+                "occlusion_score": 0.0,
+                "face_size": 74529
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1242_001",
+            "frame_number": 1242,
+            "timestamp": 51.80175,
+            "confidence": 0.5363397598266602,
+            "bbox": {
+                "x": 512,
+                "y": 245,
+                "width": 222,
+                "height": 222
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9731616957905135,
+                "brightness": 0.4329444707028173,
+                "occlusion_score": 0.0,
+                "face_size": 49284
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1288_000",
+            "frame_number": 1288,
+            "timestamp": 53.72033333333333,
+            "confidence": 0.9451003074645996,
+            "bbox": {
+                "x": 854,
+                "y": 362,
+                "width": 341,
+                "height": 341
+            },
+            "landmarks": [
+                [
+                    861.2143707275391,
+                    470.8135235309601
+                ],
+                [
+                    1063.6837005615234,
+                    413.1690001487732
+                ],
+                [
+                    971.4608001708984,
+                    556.3630414009094
+                ],
+                [
+                    968.3390808105469,
+                    614.3850803375244
+                ],
+                [
+                    1085.6328964233398,
+                    572.8073859214783
+                ],
+                [
+                    874.2513656616211,
+                    506.43121004104614
+                ],
+                [
+                    1169.1444396972656,
+                    408.65715980529785
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -15.892047217490505
+            },
+            "face_quality": {
+                "blur_score": 0.9866273485636422,
+                "brightness": 0.4471589528476572,
+                "occlusion_score": 0.0,
+                "face_size": 116281
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1288_001",
+            "frame_number": 1288,
+            "timestamp": 53.72033333333333,
+            "confidence": 0.6080607771873474,
+            "bbox": {
+                "x": 369,
+                "y": 491,
+                "width": 369,
+                "height": 369
+            },
+            "landmarks": [
+                [
+                    437.3774814605713,
+                    617.3998618125916
+                ],
+                [
+                    619.0588760375977,
+                    627.4782299995422
+                ],
+                [
+                    531.8713760375977,
+                    693.6367607116699
+                ],
+                [
+                    459.973840713501,
+                    747.9648184776306
+                ],
+                [
+                    600.9659385681152,
+                    753.3217477798462
+                ],
+                [
+                    360.9455394744873,
+                    672.8405427932739
+                ],
+                [
+                    666.221923828125,
+                    675.9505319595337
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 3.1751007924090047
+            },
+            "face_quality": {
+                "blur_score": 0.9886868647368741,
+                "brightness": 0.35085005337539427,
+                "occlusion_score": 0.0,
+                "face_size": 136161
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1357_000",
+            "frame_number": 1357,
+            "timestamp": 56.59820833333333,
+            "confidence": 0.7672373056411743,
+            "bbox": {
+                "x": 861,
+                "y": 367,
+                "width": 276,
+                "height": 276
+            },
+            "landmarks": [
+                [
+                    911.3840103149414,
+                    443.56059551239014
+                ],
+                [
+                    1027.071533203125,
+                    431.4627170562744
+                ],
+                [
+                    933.0479049682617,
+                    492.5980603694916
+                ],
+                [
+                    936.306037902832,
+                    530.6403565406799
+                ],
+                [
+                    1002.31201171875,
+                    519.5458602905273
+                ],
+                [
+                    919.3589973449707,
+                    463.40718269348145
+                ],
+                [
+                    1102.6764678955078,
+                    455.75387477874756
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -5.969936051214096
+            },
+            "face_quality": {
+                "blur_score": 0.9874233377128112,
+                "brightness": 0.3632833767827652,
+                "occlusion_score": 0.0,
+                "face_size": 76176
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1380_000",
+            "frame_number": 1380,
+            "timestamp": 57.5575,
+            "confidence": 0.7993921637535095,
+            "bbox": {
+                "x": 530,
+                "y": 363,
+                "width": 289,
+                "height": 289
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9852682412172192,
+                "brightness": 0.45207979864638953,
+                "occlusion_score": 0.0,
+                "face_size": 83521
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1472_000",
+            "frame_number": 1472,
+            "timestamp": 61.394666666666666,
+            "confidence": 0.7655393481254578,
+            "bbox": {
+                "x": 886,
+                "y": 412,
+                "width": 358,
+                "height": 358
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9939802687497864,
+                "brightness": 0.2524846841454974,
+                "occlusion_score": 0.0,
+                "face_size": 128164
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1587_000",
+            "frame_number": 1587,
+            "timestamp": 66.191125,
+            "confidence": 0.9406464695930481,
+            "bbox": {
+                "x": 785,
+                "y": 303,
+                "width": 370,
+                "height": 370
+            },
+            "landmarks": [
+                [
+                    854.2039489746094,
+                    409.90355014801025
+                ],
+                [
+                    1061.543197631836,
+                    394.99578952789307
+                ],
+                [
+                    966.7269515991211,
+                    515.7804250717163
+                ],
+                [
+                    917.0951271057129,
+                    573.328742980957
+                ],
+                [
+                    1033.5004806518555,
+                    559.1548991203308
+                ],
+                [
+                    804.8439788818359,
+                    452.2718095779419
+                ],
+                [
+                    1126.8778610229492,
+                    424.14685249328613
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -4.112508504944501
+            },
+            "face_quality": {
+                "blur_score": 0.9822963527584343,
+                "brightness": 0.28654432174622957,
+                "occlusion_score": 0.0,
+                "face_size": 136900
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1633_000",
+            "frame_number": 1633,
+            "timestamp": 68.10970833333333,
+            "confidence": 0.8403719663619995,
+            "bbox": {
+                "x": 719,
+                "y": 316,
+                "width": 323,
+                "height": 323
+            },
+            "landmarks": [
+                [
+                    796.0753440856934,
+                    418.23077917099
+                ],
+                [
+                    900.3508186340332,
+                    403.99636030197144
+                ],
+                [
+                    801.8449401855469,
+                    485.52066564559937
+                ],
+                [
+                    826.4935684204102,
+                    524.0344297885895
+                ],
+                [
+                    882.9657554626465,
+                    519.3318200111389
+                ],
+                [
+                    820.3205108642578,
+                    449.42574977874756
+                ],
+                [
+                    1003.439826965332,
+                    420.1622271537781
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -7.77327678941364
+            },
+            "face_quality": {
+                "blur_score": 0.9913333407949867,
+                "brightness": 0.33190534694261875,
+                "occlusion_score": 0.0,
+                "face_size": 104329
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1633_001",
+            "frame_number": 1633,
+            "timestamp": 68.10970833333333,
+            "confidence": 0.7210201025009155,
+            "bbox": {
+                "x": 1366,
+                "y": 400,
+                "width": 267,
+                "height": 267
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9877652424376178,
+                "brightness": 0.3672485291160889,
+                "occlusion_score": 0.0,
+                "face_size": 71289
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1656_000",
+            "frame_number": 1656,
+            "timestamp": 69.06899999999999,
+            "confidence": 0.9434483647346497,
+            "bbox": {
+                "x": 811,
+                "y": 249,
+                "width": 450,
+                "height": 450
+            },
+            "landmarks": [
+                [
+                    893.569164276123,
+                    357.5743067264557
+                ],
+                [
+                    1160.8102798461914,
+                    355.00550150871277
+                ],
+                [
+                    1032.5128555297852,
+                    494.7342789173126
+                ],
+                [
+                    965.7333755493164,
+                    575.494122505188
+                ],
+                [
+                    1108.524169921875,
+                    570.9262776374817
+                ],
+                [
+                    820.7821655273438,
+                    416.83343410491943
+                ],
+                [
+                    1238.7580490112305,
+                    406.726838350296
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -0.5507279981140918
+            },
+            "face_quality": {
+                "blur_score": 0.9882423617174455,
+                "brightness": 0.3978655628177197,
+                "occlusion_score": 0.0,
+                "face_size": 202500
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1656_001",
+            "frame_number": 1656,
+            "timestamp": 69.06899999999999,
+            "confidence": 0.6868407130241394,
+            "bbox": {
+                "x": 527,
+                "y": 365,
+                "width": 324,
+                "height": 324
+            },
+            "landmarks": [
+                [
+                    552.322883605957,
+                    458.6450922489166
+                ],
+                [
+                    689.8171806335449,
+                    432.75716185569763
+                ],
+                [
+                    632.1846199035645,
+                    530.2944159507751
+                ],
+                [
+                    625.9418678283691,
+                    560.7185196876526
+                ],
+                [
+                    698.7155914306641,
+                    550.3404307365417
+                ],
+                [
+                    550.5656433105469,
+                    492.00103282928467
+                ],
+                [
+                    748.4750175476074,
+                    451.0100018978119
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -10.663024972884616
+            },
+            "face_quality": {
+                "blur_score": 0.9883525530856673,
+                "brightness": 0.4899274456010113,
+                "occlusion_score": 0.0,
+                "face_size": 104976
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1679_000",
+            "frame_number": 1679,
+            "timestamp": 70.02829166666666,
+            "confidence": 0.9565570950508118,
+            "bbox": {
+                "x": 836,
+                "y": 275,
+                "width": 469,
+                "height": 469
+            },
+            "landmarks": [
+                [
+                    921.5320587158203,
+                    381.3298165798187
+                ],
+                [
+                    1187.7075576782227,
+                    383.5356545448303
+                ],
+                [
+                    1056.7335891723633,
+                    510.73219656944275
+                ],
+                [
+                    991.875,
+                    602.8400373458862
+                ],
+                [
+                    1131.5605545043945,
+                    598.8176250457764
+                ],
+                [
+                    848.9782905578613,
+                    446.30507469177246
+                ],
+                [
+                    1268.2257843017578,
+                    435.90033531188965
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.4748082112974601
+            },
+            "face_quality": {
+                "blur_score": 0.984978144020323,
+                "brightness": 0.40412285208135384,
+                "occlusion_score": 0.0,
+                "face_size": 219961
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1679_001",
+            "frame_number": 1679,
+            "timestamp": 70.02829166666666,
+            "confidence": 0.629417359828949,
+            "bbox": {
+                "x": 565,
+                "y": 384,
+                "width": 337,
+                "height": 337
+            },
+            "landmarks": [
+                [
+                    592.0743942260742,
+                    483.24392080307007
+                ],
+                [
+                    735.7226371765137,
+                    464.52341079711914
+                ],
+                [
+                    684.0878105163574,
+                    532.2499394416809
+                ],
+                [
+                    656.5034866333008,
+                    589.0703272819519
+                ],
+                [
+                    716.9398498535156,
+                    577.8971672058105
+                ],
+                [
+                    559.6593475341797,
+                    519.9774813652039
+                ],
+                [
+                    783.0185508728027,
+                    486.38368248939514
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -7.425047614125264
+            },
+            "face_quality": {
+                "blur_score": 0.9874301014517067,
+                "brightness": 0.4774114863918782,
+                "occlusion_score": 0.0,
+                "face_size": 113569
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1702_000",
+            "frame_number": 1702,
+            "timestamp": 70.98758333333333,
+            "confidence": 0.9761625528335571,
+            "bbox": {
+                "x": 982,
+                "y": 317,
+                "width": 363,
+                "height": 363
+            },
+            "landmarks": [
+                [
+                    995.5048370361328,
+                    441.8800735473633
+                ],
+                [
+                    1188.4728240966797,
+                    395.86849451065063
+                ],
+                [
+                    1068.0301666259766,
+                    527.4491608142853
+                ],
+                [
+                    1052.9398727416992,
+                    600.6245756149292
+                ],
+                [
+                    1166.008529663086,
+                    571.5037679672241
+                ],
+                [
+                    1004.231071472168,
+                    487.45118021965027
+                ],
+                [
+                    1306.988296508789,
+                    414.0139925479889
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -13.411272064131115
+            },
+            "face_quality": {
+                "blur_score": 0.9832470675697832,
+                "brightness": 0.4006694127081275,
+                "occlusion_score": 0.0,
+                "face_size": 131769
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1725_000",
+            "frame_number": 1725,
+            "timestamp": 71.94687499999999,
+            "confidence": 0.9251345992088318,
+            "bbox": {
+                "x": 791,
+                "y": 261,
+                "width": 528,
+                "height": 528
+            },
+            "landmarks": [
+                [
+                    990.0764465332031,
+                    406.81586623191833
+                ],
+                [
+                    1249.599609375,
+                    394.38881635665894
+                ],
+                [
+                    1163.5231018066406,
+                    518.5562860965729
+                ],
+                [
+                    1106.9807052612305,
+                    596.8523812294006
+                ],
+                [
+                    1217.658348083496,
+                    579.8752212524414
+                ],
+                [
+                    931.9458389282227,
+                    469.17774081230164
+                ],
+                [
+                    1293.6076354980469,
+                    424.4493091106415
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -2.741466526250905
+            },
+            "face_quality": {
+                "blur_score": 0.9879428913068035,
+                "brightness": 0.207975617358973,
+                "occlusion_score": 0.0,
+                "face_size": 278784
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1748_000",
+            "frame_number": 1748,
+            "timestamp": 72.90616666666666,
+            "confidence": 0.8901066184043884,
+            "bbox": {
+                "x": 816,
+                "y": 274,
+                "width": 520,
+                "height": 520
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9907434861142735,
+                "brightness": 0.19048667188769,
+                "occlusion_score": 0.0,
+                "face_size": 270400
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1794_000",
+            "frame_number": 1794,
+            "timestamp": 74.82475,
+            "confidence": 0.5061417818069458,
+            "bbox": {
+                "x": 348,
+                "y": 392,
+                "width": 373,
+                "height": 373
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9971486649661018,
+                "brightness": 0.16890387662514927,
+                "occlusion_score": 0.0,
+                "face_size": 139129
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1886_000",
+            "frame_number": 1886,
+            "timestamp": 78.66191666666666,
+            "confidence": 0.8211002945899963,
+            "bbox": {
+                "x": 733,
+                "y": 455,
+                "width": 360,
+                "height": 360
+            },
+            "landmarks": [
+                [
+                    915.4142189025879,
+                    520.9528613090515
+                ],
+                [
+                    1032.3462295532227,
+                    530.5890834331512
+                ],
+                [
+                    1067.633285522461,
+                    577.1698808670044
+                ],
+                [
+                    1039.0508651733398,
+                    667.6195693016052
+                ],
+                [
+                    1060.5674743652344,
+                    659.4169664382935
+                ],
+                [
+                    771.676025390625,
+                    612.499852180481
+                ],
+                [
+                    965.6232833862305,
+                    601.1432933807373
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 4.711028928294606
+            },
+            "face_quality": {
+                "blur_score": 0.9932813433385369,
+                "brightness": 0.4604072258533043,
+                "occlusion_score": 0.0,
+                "face_size": 129600
+            },
+            "deepface_ready": {
+                "emotion_analysis": "True",
+                "age_gender_analysis": "True",
+                "race_analysis": "True",
+                "face_recognition": "True"
+            }
+        },
+        {
+            "detection_id": "face_1886_001",
+            "frame_number": 1886,
+            "timestamp": 78.66191666666666,
+            "confidence": 0.5477982759475708,
+            "bbox": {
+                "x": 1074,
+                "y": 268,
+                "width": 394,
+                "height": 394
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9962931601316097,
+                "brightness": 0.25357648998943544,
+                "occlusion_score": 0.0,
+                "face_size": 155236
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_1955_000",
+            "frame_number": 1955,
+            "timestamp": 81.53979166666666,
+            "confidence": 0.6627118587493896,
+            "bbox": {
+                "x": 960,
+                "y": 263,
+                "width": 499,
+                "height": 499
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9957823502787984,
+                "brightness": 0.09111258786188038,
+                "occlusion_score": 0.0,
+                "face_size": 249001
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2070_000",
+            "frame_number": 2070,
+            "timestamp": 86.33624999999999,
+            "confidence": 0.8757066130638123,
+            "bbox": {
+                "x": 789,
+                "y": 342,
+                "width": 428,
+                "height": 428
+            },
+            "landmarks": [
+                [
+                    785.1704406738281,
+                    502.19852328300476
+                ],
+                [
+                    1046.3806915283203,
+                    517.6384556293488
+                ],
+                [
+                    852.7790451049805,
+                    642.1922922134399
+                ],
+                [
+                    839.3345832824707,
+                    703.6575794219971
+                ],
+                [
+                    978.6609649658203,
+                    705.4597663879395
+                ],
+                [
+                    787.2042846679688,
+                    527.1962070465088
+                ],
+                [
+                    1189.9300003051758,
+                    523.013699054718
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 3.3827724087094597
+            },
+            "face_quality": {
+                "blur_score": 0.9960635759250642,
+                "brightness": 0.1590293013003961,
+                "occlusion_score": 0.0,
+                "face_size": 183184
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2093_000",
+            "frame_number": 2093,
+            "timestamp": 87.29554166666667,
+            "confidence": 0.7096776962280273,
+            "bbox": {
+                "x": 1324,
+                "y": 365,
+                "width": 340,
+                "height": 340
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9933654946966182,
+                "brightness": 0.09922990026460411,
+                "occlusion_score": 0.0,
+                "face_size": 115600
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2116_000",
+            "frame_number": 2116,
+            "timestamp": 88.25483333333332,
+            "confidence": 0.9080138802528381,
+            "bbox": {
+                "x": 720,
+                "y": 291,
+                "width": 335,
+                "height": 335
+            },
+            "landmarks": [
+                [
+                    58.60241174697876,
+                    513.2515954971313
+                ],
+                [
+                    252.84178733825684,
+                    492.1971130371094
+                ],
+                [
+                    249.88274574279785,
+                    604.1354155540466
+                ],
+                [
+                    160.37973403930664,
+                    670.9074854850769
+                ],
+                [
+                    249.23017501831055,
+                    658.0610775947571
+                ],
+                [
+                    -50.410001277923584,
+                    574.398365020752
+                ],
+                [
+                    212.44671821594238,
+                    537.2528493404388
+                ]
+            ],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": -6.186394799873571
+            },
+            "face_quality": {
+                "blur_score": 0.9752425441910849,
+                "brightness": 0.2934996658498552,
+                "occlusion_score": 0.0,
+                "face_size": 112225
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2116_001",
+            "frame_number": 2116,
+            "timestamp": 88.25483333333332,
+            "confidence": 0.6278151869773865,
+            "bbox": {
+                "x": -89,
+                "y": 427,
+                "width": 381,
+                "height": 381
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 1.0,
+                "brightness": 0.0,
+                "occlusion_score": 1.0,
+                "face_size": 0
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2139_000",
+            "frame_number": 2139,
+            "timestamp": 89.214125,
+            "confidence": 0.5924901962280273,
+            "bbox": {
+                "x": 869,
+                "y": 319,
+                "width": 318,
+                "height": 318
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.9785631111156141,
+                "brightness": 0.17291715626165818,
+                "occlusion_score": 0.0,
+                "face_size": 101124
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        },
+        {
+            "detection_id": "face_2208_000",
+            "frame_number": 2208,
+            "timestamp": 92.092,
+            "confidence": 0.5060492753982544,
+            "bbox": {
+                "x": 1149,
+                "y": 284,
+                "width": 702,
+                "height": 702
+            },
+            "landmarks": [],
+            "face_orientation": {
+                "pitch": 0.0,
+                "yaw": 0.0,
+                "roll": 0.0
+            },
+            "face_quality": {
+                "blur_score": 0.99239185355731,
+                "brightness": 0.12354861360782818,
+                "occlusion_score": 0.0,
+                "face_size": 492804
+            },
+            "deepface_ready": {
+                "emotion_analysis": "False",
+                "age_gender_analysis": "False",
+                "race_analysis": "False",
+                "face_recognition": "False"
+            }
+        }
+    ],
+    "processed_frames": [
+        {
+            "frame_number": 0,
+            "timestamp": 0.0,
+            "face_count": 0
+        },
+        {
+            "frame_number": 23,
+            "timestamp": 0.9592916666666667,
+            "face_count": 0
+        },
+        {
+            "frame_number": 46,
+            "timestamp": 1.9185833333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 69,
+            "timestamp": 2.877875,
+            "face_count": 0
+        },
+        {
+            "frame_number": 92,
+            "timestamp": 3.8371666666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 115,
+            "timestamp": 4.796458333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 138,
+            "timestamp": 5.75575,
+            "face_count": 0
+        },
+        {
+            "frame_number": 161,
+            "timestamp": 6.715041666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 184,
+            "timestamp": 7.674333333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 207,
+            "timestamp": 8.633624999999999,
+            "face_count": 0
+        },
+        {
+            "frame_number": 230,
+            "timestamp": 9.592916666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 253,
+            "timestamp": 10.552208333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 276,
+            "timestamp": 11.5115,
+            "face_count": 1
+        },
+        {
+            "frame_number": 299,
+            "timestamp": 12.470791666666665,
+            "face_count": 1
+        },
+        {
+            "frame_number": 322,
+            "timestamp": 13.430083333333332,
+            "face_count": 1
+        },
+        {
+            "frame_number": 345,
+            "timestamp": 14.389375,
+            "face_count": 1
+        },
+        {
+            "frame_number": 368,
+            "timestamp": 15.348666666666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 391,
+            "timestamp": 16.307958333333332,
+            "face_count": 1
+        },
+        {
+            "frame_number": 414,
+            "timestamp": 17.267249999999997,
+            "face_count": 1
+        },
+        {
+            "frame_number": 437,
+            "timestamp": 18.226541666666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 460,
+            "timestamp": 19.18583333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 483,
+            "timestamp": 20.145125,
+            "face_count": 1
+        },
+        {
+            "frame_number": 506,
+            "timestamp": 21.104416666666665,
+            "face_count": 2
+        },
+        {
+            "frame_number": 529,
+            "timestamp": 22.06370833333333,
+            "face_count": 2
+        },
+        {
+            "frame_number": 552,
+            "timestamp": 23.023,
+            "face_count": 1
+        },
+        {
+            "frame_number": 575,
+            "timestamp": 23.982291666666665,
+            "face_count": 1
+        },
+        {
+            "frame_number": 598,
+            "timestamp": 24.94158333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 621,
+            "timestamp": 25.900875,
+            "face_count": 0
+        },
+        {
+            "frame_number": 644,
+            "timestamp": 26.860166666666665,
+            "face_count": 1
+        },
+        {
+            "frame_number": 667,
+            "timestamp": 27.81945833333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 690,
+            "timestamp": 28.77875,
+            "face_count": 1
+        },
+        {
+            "frame_number": 713,
+            "timestamp": 29.738041666666664,
+            "face_count": 1
+        },
+        {
+            "frame_number": 736,
+            "timestamp": 30.697333333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 759,
+            "timestamp": 31.656625,
+            "face_count": 0
+        },
+        {
+            "frame_number": 782,
+            "timestamp": 32.615916666666664,
+            "face_count": 0
+        },
+        {
+            "frame_number": 805,
+            "timestamp": 33.57520833333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 828,
+            "timestamp": 34.534499999999994,
+            "face_count": 2
+        },
+        {
+            "frame_number": 851,
+            "timestamp": 35.49379166666667,
+            "face_count": 0
+        },
+        {
+            "frame_number": 874,
+            "timestamp": 36.45308333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 897,
+            "timestamp": 37.412375,
+            "face_count": 1
+        },
+        {
+            "frame_number": 920,
+            "timestamp": 38.37166666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 943,
+            "timestamp": 39.33095833333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 966,
+            "timestamp": 40.29025,
+            "face_count": 0
+        },
+        {
+            "frame_number": 989,
+            "timestamp": 41.249541666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1012,
+            "timestamp": 42.20883333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1035,
+            "timestamp": 43.168124999999996,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1058,
+            "timestamp": 44.12741666666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1081,
+            "timestamp": 45.08670833333333,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1104,
+            "timestamp": 46.046,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1127,
+            "timestamp": 47.005291666666665,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1150,
+            "timestamp": 47.96458333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1173,
+            "timestamp": 48.923874999999995,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1196,
+            "timestamp": 49.88316666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1219,
+            "timestamp": 50.84245833333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1242,
+            "timestamp": 51.80175,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1265,
+            "timestamp": 52.761041666666664,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1288,
+            "timestamp": 53.72033333333333,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1311,
+            "timestamp": 54.679624999999994,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1334,
+            "timestamp": 55.63891666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1357,
+            "timestamp": 56.59820833333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1380,
+            "timestamp": 57.5575,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1403,
+            "timestamp": 58.51679166666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1426,
+            "timestamp": 59.47608333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1449,
+            "timestamp": 60.43537499999999,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1472,
+            "timestamp": 61.394666666666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1495,
+            "timestamp": 62.35395833333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1518,
+            "timestamp": 63.31325,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1541,
+            "timestamp": 64.27254166666667,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1564,
+            "timestamp": 65.23183333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1587,
+            "timestamp": 66.191125,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1610,
+            "timestamp": 67.15041666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1633,
+            "timestamp": 68.10970833333333,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1656,
+            "timestamp": 69.06899999999999,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1679,
+            "timestamp": 70.02829166666666,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1702,
+            "timestamp": 70.98758333333333,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1725,
+            "timestamp": 71.94687499999999,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1748,
+            "timestamp": 72.90616666666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1771,
+            "timestamp": 73.86545833333332,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1794,
+            "timestamp": 74.82475,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1817,
+            "timestamp": 75.78404166666667,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1840,
+            "timestamp": 76.74333333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1863,
+            "timestamp": 77.702625,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1886,
+            "timestamp": 78.66191666666666,
+            "face_count": 2
+        },
+        {
+            "frame_number": 1909,
+            "timestamp": 79.62120833333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1932,
+            "timestamp": 80.5805,
+            "face_count": 0
+        },
+        {
+            "frame_number": 1955,
+            "timestamp": 81.53979166666666,
+            "face_count": 1
+        },
+        {
+            "frame_number": 1978,
+            "timestamp": 82.49908333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2001,
+            "timestamp": 83.45837499999999,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2024,
+            "timestamp": 84.41766666666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2047,
+            "timestamp": 85.37695833333332,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2070,
+            "timestamp": 86.33624999999999,
+            "face_count": 1
+        },
+        {
+            "frame_number": 2093,
+            "timestamp": 87.29554166666667,
+            "face_count": 1
+        },
+        {
+            "frame_number": 2116,
+            "timestamp": 88.25483333333332,
+            "face_count": 2
+        },
+        {
+            "frame_number": 2139,
+            "timestamp": 89.214125,
+            "face_count": 1
+        },
+        {
+            "frame_number": 2162,
+            "timestamp": 90.17341666666665,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2185,
+            "timestamp": 91.13270833333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2208,
+            "timestamp": 92.092,
+            "face_count": 1
+        },
+        {
+            "frame_number": 2231,
+            "timestamp": 93.05129166666666,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2254,
+            "timestamp": 94.01058333333333,
+            "face_count": 0
+        },
+        {
+            "frame_number": 2277,
+            "timestamp": 94.96987499999999,
+            "face_count": 0
+        }
+    ],
+    "face_summary": {
+        "total_faces": 60,
+        "high_quality_faces": 38,
+        "deepface_ready_faces": 21,
+        "confidence_stats": {
+            "min": 0.5028210878372192,
+            "max": 0.9761625528335571,
+            "avg": 0.7691091199715933
+        },
+        "quality_stats": {
+            "avg_blur": 0.9810143981760405,
+            "avg_brightness": 0.31315227573650034
+        }
+    },
+    "metadata": {
+        "created_at": "2025-08-04T16:04:52.888344",
+        "config": {
+            "face_detection_model": "mediapipe_face_detection",
+            "face_detection_confidence": 0.5,
+            "face_detection_model_selection": 0,
+            "object_detection_confidence": 0.5,
+            "object_detection_max_results": 5,
+            "min_face_size": 80,
+            "max_face_size": 500,
+            "min_face_confidence": 0.7,
+            "face_quality_threshold": 0.6,
+            "deepface_ready_confidence": 0.8,
+            "deepface_ready_min_size": 100,
+            "face_alignment_enabled": true,
+            "frame_interval": 1.0,
+            "batch_size": 10,
+            "enable_gpu": false,
+            "save_annotated_video": true,
+            "save_annotated_images": true,
+            "save_face_crops": true,
+            "save_detection_json": true
+        },
+        "version": "1.0.0"
+    }
+}

@@ -1,0 +1,34 @@
+# Face Clustering 전용 의존성
+
+# 기본 의존성 (다른 모듈과의 호환성)
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# YouTube 다운로드
+yt-dlp>=2023.12.30
+
+# NumPy 1.x 고정 (TensorFlow 2.12 호환성)
+numpy>=1.21.0,<2.0.0
+
+# TensorFlow & DeepFace (안정 버전)
+tensorflow==2.12.0
+deepface>=0.0.90
+
+# Machine Learning & Clustering
+scikit-learn>=1.3.0,<1.5.0
+networkx>=3.0,<4.0.0
+
+# Computer Vision
+opencv-python>=4.8.0,<5.0.0
+mediapipe>=0.10.0
+
+# Utilities
+tqdm>=4.65.0
+pillow>=8.0.0
+
+# Data handling
+pandas>=1.5.0
+matplotlib>=3.5.0
+
+# Optional: GPU support (uncomment if needed)
+# tensorflow-gpu==2.12.0

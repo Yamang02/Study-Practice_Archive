@@ -1,0 +1,1453 @@
+{
+  "classification_info": {
+    "model_name": "Facenet512",
+    "distance_metric": "cosine",
+    "similarity_threshold": 0.6,
+    "total_images": 117,
+    "total_clusters": 5,
+    "unclustered_images": 0
+  },
+  "clusters": {
+    "person_0000": {
+      "cluster_id": 0,
+      "image_count": 112,
+      "images": [
+        "0002_deepface_face_0027_000",
+        "0002_deepface_face_0171_000",
+        "0002_deepface_face_0180_000",
+        "0002_deepface_face_0189_000",
+        "0002_deepface_face_0198_000",
+        "0002_deepface_face_0261_000",
+        "0002_deepface_face_0270_000",
+        "0002_deepface_face_0279_000",
+        "0002_deepface_face_0288_000",
+        "0002_deepface_face_0297_000",
+        "0002_deepface_face_0306_000",
+        "0002_deepface_face_0315_000",
+        "0002_deepface_face_0324_000",
+        "0002_deepface_face_0333_000",
+        "0002_deepface_face_0342_000",
+        "0002_deepface_face_0351_000",
+        "0002_deepface_face_0360_000",
+        "0002_deepface_face_0378_000",
+        "0002_deepface_face_0387_000",
+        "0002_deepface_face_0387_001",
+        "0002_deepface_face_0396_000",
+        "0002_deepface_face_0405_000",
+        "0002_deepface_face_0414_000",
+        "0002_deepface_face_0423_000",
+        "0002_deepface_face_0432_000",
+        "0002_deepface_face_0441_000",
+        "0002_deepface_face_0450_000",
+        "0002_deepface_face_0468_000",
+        "0002_deepface_face_0477_000",
+        "0002_deepface_face_0486_000",
+        "0002_deepface_face_0495_000",
+        "0002_deepface_face_0504_000",
+        "0002_deepface_face_0504_001",
+        "0002_deepface_face_0513_000",
+        "0002_deepface_face_0513_001",
+        "0002_deepface_face_0522_000",
+        "0002_deepface_face_0531_000",
+        "0002_deepface_face_0531_001",
+        "0002_deepface_face_0576_000",
+        "0002_deepface_face_0585_000",
+        "0002_deepface_face_0666_000",
+        "0002_deepface_face_0675_000",
+        "0002_deepface_face_0684_000",
+        "0002_deepface_face_0693_000",
+        "0002_deepface_face_0702_000",
+        "0002_deepface_face_0711_000",
+        "0002_deepface_face_0738_000",
+        "0002_deepface_face_0747_000",
+        "0002_deepface_face_0792_000",
+        "0002_deepface_face_0801_000",
+        "0002_deepface_face_0810_000",
+        "0002_deepface_face_0819_000",
+        "0002_deepface_face_0864_000",
+        "0002_deepface_face_0873_000",
+        "0002_deepface_face_0882_000",
+        "0002_deepface_face_0891_000",
+        "0002_deepface_face_0900_000",
+        "0002_deepface_face_0999_000",
+        "0002_deepface_face_1008_000",
+        "0002_deepface_face_1017_000",
+        "0002_deepface_face_1071_000",
+        "0002_deepface_face_1071_001",
+        "0002_deepface_face_1080_000",
+        "0002_deepface_face_1080_001",
+        "0002_deepface_face_1089_000",
+        "0002_deepface_face_1152_000",
+        "0002_deepface_face_1161_000",
+        "0002_deepface_face_1215_000",
+        "0002_deepface_face_1233_000",
+        "0002_deepface_face_1233_001",
+        "0002_deepface_face_1242_000",
+        "0002_deepface_face_1242_001",
+        "0002_deepface_face_1251_000",
+        "0002_deepface_face_1278_000",
+        "0002_deepface_face_1278_001",
+        "0002_deepface_face_1278_002",
+        "0002_deepface_face_1287_000",
+        "0002_deepface_face_1287_001",
+        "0002_deepface_face_1296_000",
+        "0002_deepface_face_1296_001",
+        "0002_deepface_face_1368_000",
+        "0002_deepface_face_1377_000",
+        "0002_deepface_face_1395_000",
+        "0002_deepface_face_1476_000",
+        "0002_deepface_face_1485_000",
+        "0002_deepface_face_1575_000",
+        "0002_deepface_face_1584_000",
+        "0002_deepface_face_1593_000",
+        "0002_deepface_face_1620_000",
+        "0002_deepface_face_1629_001",
+        "0002_deepface_face_1647_000",
+        "0002_deepface_face_1656_000",
+        "0002_deepface_face_1665_000",
+        "0002_deepface_face_1665_001",
+        "0002_deepface_face_1674_000",
+        "0002_deepface_face_1674_001",
+        "0002_deepface_face_1683_000",
+        "0002_deepface_face_1692_000",
+        "0002_deepface_face_1701_000",
+        "0002_deepface_face_1719_000",
+        "0002_deepface_face_1746_000",
+        "0002_deepface_face_1755_000",
+        "0002_deepface_face_1764_000",
+        "0002_deepface_face_1872_000",
+        "0002_deepface_face_1881_000",
+        "0002_deepface_face_1890_000",
+        "0002_deepface_face_2061_000",
+        "0002_deepface_face_2070_000",
+        "0002_deepface_face_2097_000",
+        "0002_deepface_face_2115_000",
+        "0002_deepface_face_2142_000",
+        "0002_deepface_face_2151_000"
+      ],
+      "representative_image": "0002_deepface_face_0027_000"
+    },
+    "person_0001": {
+      "cluster_id": 1,
+      "image_count": 1,
+      "images": [
+        "0002_deepface_face_0027_001"
+      ],
+      "representative_image": "0002_deepface_face_0027_001"
+    },
+    "person_0002": {
+      "cluster_id": 2,
+      "image_count": 1,
+      "images": [
+        "0002_deepface_face_0567_000"
+      ],
+      "representative_image": "0002_deepface_face_0567_000"
+    },
+    "person_0003": {
+      "cluster_id": 3,
+      "image_count": 2,
+      "images": [
+        "0002_deepface_face_0576_002",
+        "0002_deepface_face_0585_001"
+      ],
+      "representative_image": "0002_deepface_face_0576_002"
+    },
+    "person_0004": {
+      "cluster_id": 4,
+      "image_count": 1,
+      "images": [
+        "0002_deepface_face_0819_001"
+      ],
+      "representative_image": "0002_deepface_face_0819_001"
+    }
+  },
+  "image_metadata": {
+    "0002_deepface_face_0027_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_2115_000": 0.6434672040759611,
+        "0002_deepface_face_0441_000": 0.6371458066040837,
+        "0002_deepface_face_0450_000": 0.6051910581050213,
+        "0002_deepface_face_1377_000": 0.5882924465895829,
+        "0002_deepface_face_1296_001": 0.5707356969094908
+      }
+    },
+    "0002_deepface_face_0027_001": {
+      "cluster_id": 1,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1755_000": 0.5021290647716713,
+        "0002_deepface_face_1746_000": 0.44212997693886236,
+        "0002_deepface_face_1764_000": 0.4300470463633019,
+        "0002_deepface_face_0576_000": 0.42044459192960765,
+        "0002_deepface_face_0585_000": 0.41402895821676927
+      }
+    },
+    "0002_deepface_face_0171_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0180_000": 0.9575450597113555,
+        "0002_deepface_face_0189_000": 0.8470635920222898,
+        "0002_deepface_face_0198_000": 0.8393645460580516,
+        "0002_deepface_face_0711_000": 0.8304657158560718,
+        "0002_deepface_face_0702_000": 0.830371778052156
+      }
+    },
+    "0002_deepface_face_0180_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0171_000": 0.9575450597113555,
+        "0002_deepface_face_0189_000": 0.8841784833404613,
+        "0002_deepface_face_0702_000": 0.8789559978435331,
+        "0002_deepface_face_0711_000": 0.8762583089495874,
+        "0002_deepface_face_0198_000": 0.8629254232363773
+      }
+    },
+    "0002_deepface_face_0189_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0198_000": 0.9604023315162706,
+        "0002_deepface_face_0180_000": 0.8841784833404613,
+        "0002_deepface_face_0171_000": 0.8470635920222898,
+        "0002_deepface_face_0297_000": 0.7680558186974957,
+        "0002_deepface_face_1296_000": 0.7582636057755069
+      }
+    },
+    "0002_deepface_face_0198_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0189_000": 0.9604023315162706,
+        "0002_deepface_face_0180_000": 0.8629254232363773,
+        "0002_deepface_face_0171_000": 0.8393645460580516,
+        "0002_deepface_face_0513_001": 0.7697226374214163,
+        "0002_deepface_face_0747_000": 0.7588685470107336
+      }
+    },
+    "0002_deepface_face_0261_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0279_000": 0.9409450368779662,
+        "0002_deepface_face_0270_000": 0.8997165871155932,
+        "0002_deepface_face_0315_000": 0.8930601886552283,
+        "0002_deepface_face_0342_000": 0.8882377697966569,
+        "0002_deepface_face_0306_000": 0.8864251237735999
+      }
+    },
+    "0002_deepface_face_0270_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0261_000": 0.8997165871155932,
+        "0002_deepface_face_0288_000": 0.891611246861284,
+        "0002_deepface_face_0279_000": 0.8893676923373236,
+        "0002_deepface_face_0297_000": 0.8844013171201971,
+        "0002_deepface_face_0342_000": 0.8838027851155104
+      }
+    },
+    "0002_deepface_face_0279_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0261_000": 0.9409450368779662,
+        "0002_deepface_face_0342_000": 0.9116653529680069,
+        "0002_deepface_face_0315_000": 0.9093996578956576,
+        "0002_deepface_face_0333_000": 0.8995803479842376,
+        "0002_deepface_face_0306_000": 0.8953815666243586
+      }
+    },
+    "0002_deepface_face_0288_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0297_000": 0.9513805158307727,
+        "0002_deepface_face_0306_000": 0.9480568891392254,
+        "0002_deepface_face_0324_000": 0.9471259940536567,
+        "0002_deepface_face_0333_000": 0.9337832388898031,
+        "0002_deepface_face_0315_000": 0.931426174786511
+      }
+    },
+    "0002_deepface_face_0297_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0306_000": 0.9835216662775735,
+        "0002_deepface_face_0315_000": 0.982490148332392,
+        "0002_deepface_face_0342_000": 0.9732181065155248,
+        "0002_deepface_face_0333_000": 0.972884262338918,
+        "0002_deepface_face_0324_000": 0.9728226105629398
+      }
+    },
+    "0002_deepface_face_0306_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0315_000": 0.9958310782970896,
+        "0002_deepface_face_0324_000": 0.9932252000504611,
+        "0002_deepface_face_0333_000": 0.9916932732105097,
+        "0002_deepface_face_0342_000": 0.9874618915241695,
+        "0002_deepface_face_0297_000": 0.9835216662775735
+      }
+    },
+    "0002_deepface_face_0315_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0306_000": 0.9958310782970896,
+        "0002_deepface_face_0333_000": 0.9915176920502177,
+        "0002_deepface_face_0342_000": 0.9897969561671678,
+        "0002_deepface_face_0324_000": 0.9892607230916137,
+        "0002_deepface_face_0297_000": 0.982490148332392
+      }
+    },
+    "0002_deepface_face_0324_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0333_000": 0.9937082848086902,
+        "0002_deepface_face_0306_000": 0.9932252000504611,
+        "0002_deepface_face_0315_000": 0.9892607230916137,
+        "0002_deepface_face_0342_000": 0.9841049220372028,
+        "0002_deepface_face_0351_000": 0.9811332830446114
+      }
+    },
+    "0002_deepface_face_0333_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0324_000": 0.9937082848086902,
+        "0002_deepface_face_0342_000": 0.9924716290408205,
+        "0002_deepface_face_0306_000": 0.9916932732105097,
+        "0002_deepface_face_0315_000": 0.9915176920502177,
+        "0002_deepface_face_0360_000": 0.9830575300706021
+      }
+    },
+    "0002_deepface_face_0342_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0333_000": 0.9924716290408205,
+        "0002_deepface_face_0315_000": 0.9897969561671678,
+        "0002_deepface_face_0306_000": 0.9874618915241695,
+        "0002_deepface_face_0324_000": 0.9841049220372028,
+        "0002_deepface_face_0360_000": 0.9769027040333824
+      }
+    },
+    "0002_deepface_face_0351_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0324_000": 0.9811332830446114,
+        "0002_deepface_face_0333_000": 0.9789945437593255,
+        "0002_deepface_face_0306_000": 0.9748825058445718,
+        "0002_deepface_face_0360_000": 0.9745891581302399,
+        "0002_deepface_face_0342_000": 0.972205738952278
+      }
+    },
+    "0002_deepface_face_0360_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0333_000": 0.9830575300706021,
+        "0002_deepface_face_0324_000": 0.9769211101351105,
+        "0002_deepface_face_0342_000": 0.9769027040333824,
+        "0002_deepface_face_0306_000": 0.9751833789043212,
+        "0002_deepface_face_0351_000": 0.9745891581302399
+      }
+    },
+    "0002_deepface_face_0378_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0387_000": 0.9723621470169928,
+        "0002_deepface_face_0405_000": 0.9516491078337062,
+        "0002_deepface_face_0396_000": 0.949796439931679,
+        "0002_deepface_face_0414_000": 0.9319922901444522,
+        "0002_deepface_face_1872_000": 0.67979198491465
+      }
+    },
+    "0002_deepface_face_0387_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0378_000": 0.9723621470169928,
+        "0002_deepface_face_0414_000": 0.9529430195781062,
+        "0002_deepface_face_0396_000": 0.9503961164262351,
+        "0002_deepface_face_0405_000": 0.9458920991708887,
+        "0002_deepface_face_1872_000": 0.6686970114202982
+      }
+    },
+    "0002_deepface_face_0387_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0432_000": 0.7932196303744161,
+        "0002_deepface_face_0423_000": 0.7813833257025768,
+        "0002_deepface_face_0450_000": 0.775449601748812,
+        "0002_deepface_face_0441_000": 0.7438624232283251,
+        "0002_deepface_face_0531_000": 0.7278585366903099
+      }
+    },
+    "0002_deepface_face_0396_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0405_000": 0.9834823176158117,
+        "0002_deepface_face_0414_000": 0.9514066280744092,
+        "0002_deepface_face_0387_000": 0.9503961164262351,
+        "0002_deepface_face_0378_000": 0.949796439931679,
+        "0002_deepface_face_1872_000": 0.6828108003415652
+      }
+    },
+    "0002_deepface_face_0405_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0396_000": 0.9834823176158117,
+        "0002_deepface_face_0378_000": 0.9516491078337062,
+        "0002_deepface_face_0387_000": 0.9458920991708887,
+        "0002_deepface_face_0414_000": 0.9386030084531375,
+        "0002_deepface_face_1872_000": 0.7135307855676996
+      }
+    },
+    "0002_deepface_face_0414_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0387_000": 0.9529430195781062,
+        "0002_deepface_face_0396_000": 0.9514066280744092,
+        "0002_deepface_face_0405_000": 0.9386030084531375,
+        "0002_deepface_face_0378_000": 0.9319922901444522,
+        "0002_deepface_face_1872_000": 0.6870563881918585
+      }
+    },
+    "0002_deepface_face_0423_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0432_000": 0.9868327268154369,
+        "0002_deepface_face_0450_000": 0.9582723439282126,
+        "0002_deepface_face_0441_000": 0.9385197578377799,
+        "0002_deepface_face_0747_000": 0.8357955962890415,
+        "0002_deepface_face_0738_000": 0.8332401393346055
+      }
+    },
+    "0002_deepface_face_0432_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0423_000": 0.9868327268154369,
+        "0002_deepface_face_0450_000": 0.970272865784426,
+        "0002_deepface_face_0441_000": 0.9499427801431654,
+        "0002_deepface_face_0747_000": 0.8186432393227658,
+        "0002_deepface_face_0738_000": 0.8166147961297681
+      }
+    },
+    "0002_deepface_face_0441_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0450_000": 0.9846299038444444,
+        "0002_deepface_face_0432_000": 0.9499427801431654,
+        "0002_deepface_face_0423_000": 0.9385197578377799,
+        "0002_deepface_face_0738_000": 0.8139932565871536,
+        "0002_deepface_face_2115_000": 0.7997100702967204
+      }
+    },
+    "0002_deepface_face_0450_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0441_000": 0.9846299038444444,
+        "0002_deepface_face_0432_000": 0.970272865784426,
+        "0002_deepface_face_0423_000": 0.9582723439282126,
+        "0002_deepface_face_0738_000": 0.8045162934757278,
+        "0002_deepface_face_0747_000": 0.7892216702865802
+      }
+    },
+    "0002_deepface_face_0468_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0486_000": 0.9847009704163715,
+        "0002_deepface_face_1161_000": 0.8559798491479872,
+        "0002_deepface_face_1152_000": 0.8402897387911498,
+        "0002_deepface_face_0477_000": 0.7911333648218755,
+        "0002_deepface_face_0495_000": 0.7752021806888979
+      }
+    },
+    "0002_deepface_face_0477_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0495_000": 0.9793865776268041,
+        "0002_deepface_face_0468_000": 0.7911333648218755,
+        "0002_deepface_face_0810_000": 0.7900940178325162,
+        "0002_deepface_face_0486_000": 0.788043707424354,
+        "0002_deepface_face_0801_000": 0.752611833792307
+      }
+    },
+    "0002_deepface_face_0486_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0468_000": 0.9847009704163715,
+        "0002_deepface_face_1161_000": 0.8725872163480806,
+        "0002_deepface_face_1152_000": 0.8583032720279535,
+        "0002_deepface_face_1665_000": 0.8010914711741474,
+        "0002_deepface_face_1071_001": 0.7884366150698854
+      }
+    },
+    "0002_deepface_face_0495_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0477_000": 0.9793865776268041,
+        "0002_deepface_face_0810_000": 0.8006238112728211,
+        "0002_deepface_face_0468_000": 0.7752021806888979,
+        "0002_deepface_face_0486_000": 0.7669357509375496,
+        "0002_deepface_face_1152_000": 0.740450868467298
+      }
+    },
+    "0002_deepface_face_0504_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1764_000": 0.7813529926771461,
+        "0002_deepface_face_0486_000": 0.7763190844770208,
+        "0002_deepface_face_1665_000": 0.7693993606551428,
+        "0002_deepface_face_1674_001": 0.7583523299497256,
+        "0002_deepface_face_1665_001": 0.7582050725193263
+      }
+    },
+    "0002_deepface_face_0504_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0513_001": 0.8995100962161724,
+        "0002_deepface_face_0522_000": 0.896193968524512,
+        "0002_deepface_face_0747_000": 0.8355771696641698,
+        "0002_deepface_face_0738_000": 0.810694507315419,
+        "0002_deepface_face_0423_000": 0.7921122020833847
+      }
+    },
+    "0002_deepface_face_0513_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0864_000": 0.7399817592579566,
+        "0002_deepface_face_1755_000": 0.6756381962969067,
+        "0002_deepface_face_1377_000": 0.673333189478649,
+        "0002_deepface_face_0738_000": 0.6466319605688392,
+        "0002_deepface_face_0666_000": 0.6451112628405178
+      }
+    },
+    "0002_deepface_face_0513_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0504_001": 0.8995100962161724,
+        "0002_deepface_face_0522_000": 0.8582061066226063,
+        "0002_deepface_face_0747_000": 0.7963056619215045,
+        "0002_deepface_face_0531_000": 0.789450475503082,
+        "0002_deepface_face_0198_000": 0.7697226374214163
+      }
+    },
+    "0002_deepface_face_0522_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0531_000": 0.9000011037499782,
+        "0002_deepface_face_0504_001": 0.896193968524512,
+        "0002_deepface_face_0513_001": 0.8582061066226063,
+        "0002_deepface_face_0747_000": 0.8168295716028457,
+        "0002_deepface_face_0738_000": 0.7986408071632047
+      }
+    },
+    "0002_deepface_face_0531_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0522_000": 0.9000011037499782,
+        "0002_deepface_face_0711_000": 0.7934801470398913,
+        "0002_deepface_face_0747_000": 0.7918802198437664,
+        "0002_deepface_face_0513_001": 0.789450475503082,
+        "0002_deepface_face_0504_001": 0.7887542600365289
+      }
+    },
+    "0002_deepface_face_0531_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1152_000": 0.6405289723587941,
+        "0002_deepface_face_1161_000": 0.6205445549193251,
+        "0002_deepface_face_1719_000": 0.5767187272711323,
+        "0002_deepface_face_1395_000": 0.5748896595012427,
+        "0002_deepface_face_1665_001": 0.5687434997307718
+      }
+    },
+    "0002_deepface_face_0567_000": {
+      "cluster_id": 2,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1008_000": 0.49632978701726904,
+        "0002_deepface_face_2070_000": 0.49154076711076644,
+        "0002_deepface_face_2142_000": 0.44956054853860616,
+        "0002_deepface_face_2151_000": 0.4453785508943473,
+        "0002_deepface_face_0450_000": 0.4410853498187134
+      }
+    },
+    "0002_deepface_face_0576_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0585_000": 0.852900055879564,
+        "0002_deepface_face_1764_000": 0.788604973900493,
+        "0002_deepface_face_1674_001": 0.7668944985430748,
+        "0002_deepface_face_1665_000": 0.7652943099325124,
+        "0002_deepface_face_1071_001": 0.7542222128043354
+      }
+    },
+    "0002_deepface_face_0576_002": {
+      "cluster_id": 3,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0585_001": 0.8792885677193877,
+        "0002_deepface_face_1620_000": 0.5498752004094495,
+        "0002_deepface_face_1278_001": 0.50607941599886,
+        "0002_deepface_face_1377_000": 0.5042461011140645,
+        "0002_deepface_face_1395_000": 0.4973538624478868
+      }
+    },
+    "0002_deepface_face_0585_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0576_000": 0.852900055879564,
+        "0002_deepface_face_0486_000": 0.7554874197550036,
+        "0002_deepface_face_0468_000": 0.7078140867467443,
+        "0002_deepface_face_1665_000": 0.6873854697038827,
+        "0002_deepface_face_1764_000": 0.6698556882521773
+      }
+    },
+    "0002_deepface_face_0585_001": {
+      "cluster_id": 3,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0576_002": 0.8792885677193877,
+        "0002_deepface_face_0792_000": 0.5870948886371902,
+        "0002_deepface_face_1620_000": 0.5585129749221103,
+        "0002_deepface_face_2097_000": 0.5437345065565111,
+        "0002_deepface_face_0387_001": 0.543053617502113
+      }
+    },
+    "0002_deepface_face_0666_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0864_000": 0.7336477783408696,
+        "0002_deepface_face_1476_000": 0.7309563187997382,
+        "0002_deepface_face_1719_000": 0.7173929287337026,
+        "0002_deepface_face_1233_000": 0.6911279014673158,
+        "0002_deepface_face_0738_000": 0.6868015064566927
+      }
+    },
+    "0002_deepface_face_0675_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0684_000": 0.9735415216352099,
+        "0002_deepface_face_0702_000": 0.9188914801404271,
+        "0002_deepface_face_0711_000": 0.8972159847058907,
+        "0002_deepface_face_0180_000": 0.8345907104557737,
+        "0002_deepface_face_0171_000": 0.8141030409385754
+      }
+    },
+    "0002_deepface_face_0684_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0675_000": 0.9735415216352099,
+        "0002_deepface_face_0702_000": 0.9478185729595012,
+        "0002_deepface_face_0711_000": 0.9329558002555746,
+        "0002_deepface_face_0180_000": 0.8622066779049014,
+        "0002_deepface_face_0747_000": 0.8304358341111759
+      }
+    },
+    "0002_deepface_face_0693_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1233_000": 0.7373058340643808,
+        "0002_deepface_face_0819_000": 0.7194140906976123,
+        "0002_deepface_face_1476_000": 0.6926252109841418,
+        "0002_deepface_face_1719_000": 0.6698428523716327,
+        "0002_deepface_face_1665_001": 0.6688851712755222
+      }
+    },
+    "0002_deepface_face_0702_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0711_000": 0.9823633779005663,
+        "0002_deepface_face_0684_000": 0.9478185729595012,
+        "0002_deepface_face_0675_000": 0.9188914801404271,
+        "0002_deepface_face_0180_000": 0.8789559978435331,
+        "0002_deepface_face_0171_000": 0.830371778052156
+      }
+    },
+    "0002_deepface_face_0711_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0702_000": 0.9823633779005663,
+        "0002_deepface_face_0684_000": 0.9329558002555746,
+        "0002_deepface_face_0675_000": 0.8972159847058907,
+        "0002_deepface_face_0180_000": 0.8762583089495874,
+        "0002_deepface_face_0171_000": 0.8304657158560718
+      }
+    },
+    "0002_deepface_face_0738_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0747_000": 0.9666073775766865,
+        "0002_deepface_face_0423_000": 0.8332401393346055,
+        "0002_deepface_face_0684_000": 0.824322067501649,
+        "0002_deepface_face_0432_000": 0.8166147961297681,
+        "0002_deepface_face_0441_000": 0.8139932565871536
+      }
+    },
+    "0002_deepface_face_0747_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0738_000": 0.9666073775766865,
+        "0002_deepface_face_0423_000": 0.8357955962890415,
+        "0002_deepface_face_0504_001": 0.8355771696641698,
+        "0002_deepface_face_0684_000": 0.8304358341111759,
+        "0002_deepface_face_1071_000": 0.8238277311796017
+      }
+    },
+    "0002_deepface_face_0792_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0288_000": 0.7522106500119061,
+        "0002_deepface_face_0270_000": 0.7297817782282329,
+        "0002_deepface_face_0324_000": 0.7104808961321426,
+        "0002_deepface_face_0297_000": 0.6999977870452139,
+        "0002_deepface_face_0306_000": 0.6996750709622145
+      }
+    },
+    "0002_deepface_face_0801_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0810_000": 0.923003763549822,
+        "0002_deepface_face_0486_000": 0.7568430753660307,
+        "0002_deepface_face_0477_000": 0.752611833792307,
+        "0002_deepface_face_0468_000": 0.747587267544941,
+        "0002_deepface_face_1152_000": 0.7446613351892833
+      }
+    },
+    "0002_deepface_face_0810_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0801_000": 0.923003763549822,
+        "0002_deepface_face_0495_000": 0.8006238112728211,
+        "0002_deepface_face_0477_000": 0.7900940178325162,
+        "0002_deepface_face_1152_000": 0.7345948549941168,
+        "0002_deepface_face_1161_000": 0.7318091060780938
+      }
+    },
+    "0002_deepface_face_0819_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0864_000": 0.8602295919724176,
+        "0002_deepface_face_1476_000": 0.8047566612057508,
+        "0002_deepface_face_1395_000": 0.7988826612466052,
+        "0002_deepface_face_1233_000": 0.7825729289519241,
+        "0002_deepface_face_1296_001": 0.7668694438963384
+      }
+    },
+    "0002_deepface_face_0819_001": {
+      "cluster_id": 4,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_000": 0.5493025450769998,
+        "0002_deepface_face_1755_000": 0.5225975466906427,
+        "0002_deepface_face_0027_000": 0.48391453557927533,
+        "0002_deepface_face_0504_000": 0.4692465955044014,
+        "0002_deepface_face_1233_000": 0.46239390406899145
+      }
+    },
+    "0002_deepface_face_0864_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0819_000": 0.8602295919724176,
+        "0002_deepface_face_1233_000": 0.8529206673607745,
+        "0002_deepface_face_1665_001": 0.8174168618433915,
+        "0002_deepface_face_0738_000": 0.8038667391615398,
+        "0002_deepface_face_1764_000": 0.8038337951981844
+      }
+    },
+    "0002_deepface_face_0873_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0882_000": 0.9514820678811893,
+        "0002_deepface_face_0900_000": 0.9158938079330725,
+        "0002_deepface_face_0891_000": 0.9037069368447995,
+        "0002_deepface_face_0279_000": 0.8345399313389719,
+        "0002_deepface_face_0261_000": 0.8190660764978919
+      }
+    },
+    "0002_deepface_face_0882_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0891_000": 0.9717304077243096,
+        "0002_deepface_face_0900_000": 0.9652386545538111,
+        "0002_deepface_face_0873_000": 0.9514820678811893,
+        "0002_deepface_face_0279_000": 0.8239180643419375,
+        "0002_deepface_face_0684_000": 0.8148467404521332
+      }
+    },
+    "0002_deepface_face_0891_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0900_000": 0.9807217029422609,
+        "0002_deepface_face_0882_000": 0.9717304077243096,
+        "0002_deepface_face_0873_000": 0.9037069368447995,
+        "0002_deepface_face_0684_000": 0.7905147407001782,
+        "0002_deepface_face_0279_000": 0.7896467664687095
+      }
+    },
+    "0002_deepface_face_0900_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0891_000": 0.9807217029422609,
+        "0002_deepface_face_0882_000": 0.9652386545538111,
+        "0002_deepface_face_0873_000": 0.9158938079330725,
+        "0002_deepface_face_0279_000": 0.8109138998561055,
+        "0002_deepface_face_0342_000": 0.7965678937231554
+      }
+    },
+    "0002_deepface_face_0999_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1017_000": 0.8041435465030483,
+        "0002_deepface_face_1008_000": 0.7840451051240058,
+        "0002_deepface_face_2070_000": 0.5517718843851106,
+        "0002_deepface_face_1629_001": 0.5080064025556533,
+        "0002_deepface_face_1278_001": 0.507259203953689
+      }
+    },
+    "0002_deepface_face_1008_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1017_000": 0.8697187836012998,
+        "0002_deepface_face_0999_000": 0.7840451051240058,
+        "0002_deepface_face_2070_000": 0.7166352766051719,
+        "0002_deepface_face_1629_001": 0.6735288585069006,
+        "0002_deepface_face_1278_001": 0.6576320193918763
+      }
+    },
+    "0002_deepface_face_1017_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1008_000": 0.8697187836012998,
+        "0002_deepface_face_0999_000": 0.8041435465030483,
+        "0002_deepface_face_1278_001": 0.6158154689683948,
+        "0002_deepface_face_2070_000": 0.5645218865269539,
+        "0002_deepface_face_1629_001": 0.5392619684629343
+      }
+    },
+    "0002_deepface_face_1071_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1089_000": 0.8736192655111235,
+        "0002_deepface_face_1080_000": 0.8624723133250982,
+        "0002_deepface_face_0711_000": 0.8285590774808851,
+        "0002_deepface_face_0747_000": 0.8238277311796017,
+        "0002_deepface_face_0423_000": 0.8221132760295239
+      }
+    },
+    "0002_deepface_face_1071_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1080_001": 0.9171498703218844,
+        "0002_deepface_face_1665_000": 0.870057822231062,
+        "0002_deepface_face_1674_001": 0.8396075400771328,
+        "0002_deepface_face_1665_001": 0.8249340846976341,
+        "0002_deepface_face_1233_000": 0.8181797308418624
+      }
+    },
+    "0002_deepface_face_1080_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1089_000": 0.9839671124638022,
+        "0002_deepface_face_1071_000": 0.8624723133250982,
+        "0002_deepface_face_0423_000": 0.8243265300339019,
+        "0002_deepface_face_0738_000": 0.8043008216243273,
+        "0002_deepface_face_0432_000": 0.7990532143901651
+      }
+    },
+    "0002_deepface_face_1080_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1071_001": 0.9171498703218844,
+        "0002_deepface_face_1476_000": 0.805524414724446,
+        "0002_deepface_face_1665_000": 0.7943535441299859,
+        "0002_deepface_face_1665_001": 0.778702950716186,
+        "0002_deepface_face_1674_001": 0.7786396209278814
+      }
+    },
+    "0002_deepface_face_1089_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1080_000": 0.9839671124638022,
+        "0002_deepface_face_1071_000": 0.8736192655111235,
+        "0002_deepface_face_0423_000": 0.8320889233689115,
+        "0002_deepface_face_0432_000": 0.8049510532578144,
+        "0002_deepface_face_0738_000": 0.7939781362317349
+      }
+    },
+    "0002_deepface_face_1152_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1161_000": 0.9659747325771323,
+        "0002_deepface_face_0486_000": 0.8583032720279535,
+        "0002_deepface_face_1665_000": 0.8462809255677497,
+        "0002_deepface_face_0468_000": 0.8402897387911498,
+        "0002_deepface_face_1719_000": 0.7837786399035447
+      }
+    },
+    "0002_deepface_face_1161_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1152_000": 0.9659747325771323,
+        "0002_deepface_face_0486_000": 0.8725872163480806,
+        "0002_deepface_face_0468_000": 0.8559798491479872,
+        "0002_deepface_face_1665_000": 0.8382240489956501,
+        "0002_deepface_face_1071_001": 0.7547945261463672
+      }
+    },
+    "0002_deepface_face_1215_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1233_001": 0.916691090372771,
+        "0002_deepface_face_0747_000": 0.649785506303659,
+        "0002_deepface_face_1242_001": 0.6463349791011868,
+        "0002_deepface_face_0738_000": 0.6063020027820232,
+        "0002_deepface_face_0792_000": 0.5746280302030644
+      }
+    },
+    "0002_deepface_face_1233_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_000": 0.9085430483926712,
+        "0002_deepface_face_1719_000": 0.8995698831348835,
+        "0002_deepface_face_1674_001": 0.8823491938324327,
+        "0002_deepface_face_1665_001": 0.8811563037912659,
+        "0002_deepface_face_1764_000": 0.8659019161102769
+      }
+    },
+    "0002_deepface_face_1233_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1215_000": 0.916691090372771,
+        "0002_deepface_face_1242_001": 0.6098306462968395,
+        "0002_deepface_face_0747_000": 0.5783347928318472,
+        "0002_deepface_face_1872_000": 0.5572494008932977,
+        "0002_deepface_face_0738_000": 0.5391025285806283
+      }
+    },
+    "0002_deepface_face_1242_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0261_000": 0.757740855542217,
+        "0002_deepface_face_0279_000": 0.7324856315701169,
+        "0002_deepface_face_0738_000": 0.7003926233069413,
+        "0002_deepface_face_0441_000": 0.7001781719904504,
+        "0002_deepface_face_0432_000": 0.7000751629032151
+      }
+    },
+    "0002_deepface_face_1242_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0747_000": 0.6808981160767994,
+        "0002_deepface_face_0738_000": 0.6638359602038828,
+        "0002_deepface_face_1215_000": 0.6463349791011868,
+        "0002_deepface_face_0522_000": 0.6235676509203111,
+        "0002_deepface_face_1233_001": 0.6098306462968395
+      }
+    },
+    "0002_deepface_face_1251_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0405_000": 0.6272661996016888,
+        "0002_deepface_face_0378_000": 0.6092504043868909,
+        "0002_deepface_face_0396_000": 0.6039850342882208,
+        "0002_deepface_face_0414_000": 0.6019727367462983,
+        "0002_deepface_face_0387_000": 0.5794519569775284
+      }
+    },
+    "0002_deepface_face_1278_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1296_000": 0.862027656002061,
+        "0002_deepface_face_0315_000": 0.8469207503889307,
+        "0002_deepface_face_0297_000": 0.843387034277463,
+        "0002_deepface_face_0333_000": 0.8359081268941968,
+        "0002_deepface_face_1287_000": 0.8333322317236516
+      }
+    },
+    "0002_deepface_face_1278_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1008_000": 0.6576320193918763,
+        "0002_deepface_face_1080_000": 0.6429151985866884,
+        "0002_deepface_face_1089_000": 0.6423283065498109,
+        "0002_deepface_face_2142_000": 0.6224156650095829,
+        "0002_deepface_face_1017_000": 0.6158154689683948
+      }
+    },
+    "0002_deepface_face_1278_002": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_001": 0.787701906774891,
+        "0002_deepface_face_1674_001": 0.7827461944930607,
+        "0002_deepface_face_1476_000": 0.7542015732764656,
+        "0002_deepface_face_1764_000": 0.7098993269563073,
+        "0002_deepface_face_0819_000": 0.6931087998367244
+      }
+    },
+    "0002_deepface_face_1287_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1296_000": 0.8648805209048295,
+        "0002_deepface_face_1278_000": 0.8333322317236516,
+        "0002_deepface_face_0180_000": 0.7602374326297112,
+        "0002_deepface_face_0171_000": 0.7577629036493514,
+        "0002_deepface_face_0288_000": 0.7369668110848048
+      }
+    },
+    "0002_deepface_face_1287_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1872_000": 0.73546449145743,
+        "0002_deepface_face_1755_000": 0.7080439686794188,
+        "0002_deepface_face_0864_000": 0.7042852556267375,
+        "0002_deepface_face_0738_000": 0.6813529038116699,
+        "0002_deepface_face_0747_000": 0.6784716962485694
+      }
+    },
+    "0002_deepface_face_1296_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1287_000": 0.8648805209048295,
+        "0002_deepface_face_1278_000": 0.862027656002061,
+        "0002_deepface_face_0180_000": 0.7923890884032835,
+        "0002_deepface_face_0171_000": 0.7831008194334992,
+        "0002_deepface_face_0189_000": 0.7582636057755069
+      }
+    },
+    "0002_deepface_face_1296_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0819_000": 0.7668694438963384,
+        "0002_deepface_face_1665_000": 0.7482042264947146,
+        "0002_deepface_face_1377_000": 0.7315760127883905,
+        "0002_deepface_face_2115_000": 0.7277697017694318,
+        "0002_deepface_face_1674_001": 0.7250279440773981
+      }
+    },
+    "0002_deepface_face_1368_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1071_000": 0.7795260681889271,
+        "0002_deepface_face_1089_000": 0.7699129559808773,
+        "0002_deepface_face_1080_000": 0.7640109064605153,
+        "0002_deepface_face_0711_000": 0.7616175211815889,
+        "0002_deepface_face_0702_000": 0.7312680911760103
+      }
+    },
+    "0002_deepface_face_1377_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1395_000": 0.8835172585836912,
+        "0002_deepface_face_2115_000": 0.8147594753016629,
+        "0002_deepface_face_0738_000": 0.7926519752256678,
+        "0002_deepface_face_0864_000": 0.785808823062837,
+        "0002_deepface_face_0747_000": 0.76724533416213
+      }
+    },
+    "0002_deepface_face_1395_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1377_000": 0.8835172585836912,
+        "0002_deepface_face_0819_000": 0.7988826612466052,
+        "0002_deepface_face_0864_000": 0.7874896735726125,
+        "0002_deepface_face_1476_000": 0.7618873481009323,
+        "0002_deepface_face_1719_000": 0.7463627108665665
+      }
+    },
+    "0002_deepface_face_1476_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_001": 0.8398998134152043,
+        "0002_deepface_face_1764_000": 0.8364943625682817,
+        "0002_deepface_face_1674_001": 0.8316483642892697,
+        "0002_deepface_face_1233_000": 0.8284623208075903,
+        "0002_deepface_face_1080_001": 0.805524414724446
+      }
+    },
+    "0002_deepface_face_1485_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0738_000": 0.6752419043200429,
+        "0002_deepface_face_0819_000": 0.6705533229446223,
+        "0002_deepface_face_1287_001": 0.6506898537452718,
+        "0002_deepface_face_0396_000": 0.642498214252353,
+        "0002_deepface_face_1890_000": 0.635280660680896
+      }
+    },
+    "0002_deepface_face_1575_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1584_000": 0.9801246604848947,
+        "0002_deepface_face_1593_000": 0.9751166596462313,
+        "0002_deepface_face_1674_000": 0.8610157585542293,
+        "0002_deepface_face_1656_000": 0.8513371287290128,
+        "0002_deepface_face_1647_000": 0.7654543569142973
+      }
+    },
+    "0002_deepface_face_1584_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1593_000": 0.9886461806785969,
+        "0002_deepface_face_1575_000": 0.9801246604848947,
+        "0002_deepface_face_1674_000": 0.8707569900128399,
+        "0002_deepface_face_1656_000": 0.8643418727506094,
+        "0002_deepface_face_1620_000": 0.7878473730969725
+      }
+    },
+    "0002_deepface_face_1593_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1584_000": 0.9886461806785969,
+        "0002_deepface_face_1575_000": 0.9751166596462313,
+        "0002_deepface_face_1674_000": 0.8732831122627864,
+        "0002_deepface_face_1656_000": 0.8677107641622057,
+        "0002_deepface_face_1620_000": 0.768932700676321
+      }
+    },
+    "0002_deepface_face_1620_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1584_000": 0.7878473730969725,
+        "0002_deepface_face_1593_000": 0.768932700676321,
+        "0002_deepface_face_1575_000": 0.7420740792964609,
+        "0002_deepface_face_1656_000": 0.7330136666703497,
+        "0002_deepface_face_2097_000": 0.730748554816743
+      }
+    },
+    "0002_deepface_face_1629_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_2070_000": 0.6882041700242254,
+        "0002_deepface_face_1008_000": 0.6735288585069006,
+        "0002_deepface_face_1620_000": 0.6240252772422987,
+        "0002_deepface_face_2142_000": 0.6154510693563336,
+        "0002_deepface_face_1593_000": 0.598692069612971
+      }
+    },
+    "0002_deepface_face_1647_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1656_000": 0.8316756794329108,
+        "0002_deepface_face_1674_000": 0.8095536870906778,
+        "0002_deepface_face_1593_000": 0.7665086424605467,
+        "0002_deepface_face_1575_000": 0.7654543569142973,
+        "0002_deepface_face_1584_000": 0.7551973239631673
+      }
+    },
+    "0002_deepface_face_1656_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1674_000": 0.9602988421608886,
+        "0002_deepface_face_1593_000": 0.8677107641622057,
+        "0002_deepface_face_1584_000": 0.8643418727506094,
+        "0002_deepface_face_1575_000": 0.8513371287290128,
+        "0002_deepface_face_1647_000": 0.8316756794329108
+      }
+    },
+    "0002_deepface_face_1665_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1233_000": 0.9085430483926712,
+        "0002_deepface_face_1674_001": 0.8803331878798335,
+        "0002_deepface_face_1665_001": 0.8755534646699836,
+        "0002_deepface_face_1071_001": 0.870057822231062,
+        "0002_deepface_face_1719_000": 0.8693132621635944
+      }
+    },
+    "0002_deepface_face_1665_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1674_001": 0.9969243582335102,
+        "0002_deepface_face_1764_000": 0.9443962719621651,
+        "0002_deepface_face_1719_000": 0.8934539017371154,
+        "0002_deepface_face_1233_000": 0.8811563037912659,
+        "0002_deepface_face_1665_000": 0.8755534646699836
+      }
+    },
+    "0002_deepface_face_1674_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1656_000": 0.9602988421608886,
+        "0002_deepface_face_1593_000": 0.8732831122627864,
+        "0002_deepface_face_1584_000": 0.8707569900128399,
+        "0002_deepface_face_1575_000": 0.8610157585542293,
+        "0002_deepface_face_1647_000": 0.8095536870906778
+      }
+    },
+    "0002_deepface_face_1674_001": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_001": 0.9969243582335102,
+        "0002_deepface_face_1764_000": 0.9409976314445545,
+        "0002_deepface_face_1233_000": 0.8823491938324327,
+        "0002_deepface_face_1719_000": 0.8817869512652662,
+        "0002_deepface_face_1665_000": 0.8803331878798335
+      }
+    },
+    "0002_deepface_face_1683_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1701_000": 0.9100354812854587,
+        "0002_deepface_face_1692_000": 0.8901984469080314,
+        "0002_deepface_face_1881_000": 0.7954531406610336,
+        "0002_deepface_face_0315_000": 0.7545713373886049,
+        "0002_deepface_face_0351_000": 0.741947714367922
+      }
+    },
+    "0002_deepface_face_1692_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1701_000": 0.9726242661302966,
+        "0002_deepface_face_1683_000": 0.8901984469080314,
+        "0002_deepface_face_0315_000": 0.7282698448859294,
+        "0002_deepface_face_0297_000": 0.7130536730715572,
+        "0002_deepface_face_1278_000": 0.7110897323265624
+      }
+    },
+    "0002_deepface_face_1701_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1692_000": 0.9726242661302966,
+        "0002_deepface_face_1683_000": 0.9100354812854587,
+        "0002_deepface_face_1881_000": 0.7399164524579087,
+        "0002_deepface_face_0315_000": 0.7305968473027524,
+        "0002_deepface_face_0360_000": 0.714457541416469
+      }
+    },
+    "0002_deepface_face_1719_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1233_000": 0.8995698831348835,
+        "0002_deepface_face_1665_001": 0.8934539017371154,
+        "0002_deepface_face_1764_000": 0.8863280439958134,
+        "0002_deepface_face_1674_001": 0.8817869512652662,
+        "0002_deepface_face_1665_000": 0.8693132621635944
+      }
+    },
+    "0002_deepface_face_1746_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1755_000": 0.7880502525193751,
+        "0002_deepface_face_1764_000": 0.6312862528759177,
+        "0002_deepface_face_1719_000": 0.5303395067388386,
+        "0002_deepface_face_1665_001": 0.527702964513824,
+        "0002_deepface_face_0801_000": 0.5227949944394837
+      }
+    },
+    "0002_deepface_face_1755_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1764_000": 0.8767953325552955,
+        "0002_deepface_face_1665_001": 0.8051132939175236,
+        "0002_deepface_face_1674_001": 0.7998650053450734,
+        "0002_deepface_face_1746_000": 0.7880502525193751,
+        "0002_deepface_face_1719_000": 0.7495106087035939
+      }
+    },
+    "0002_deepface_face_1764_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1665_001": 0.9443962719621651,
+        "0002_deepface_face_1674_001": 0.9409976314445545,
+        "0002_deepface_face_1719_000": 0.8863280439958134,
+        "0002_deepface_face_1755_000": 0.8767953325552955,
+        "0002_deepface_face_1233_000": 0.8659019161102769
+      }
+    },
+    "0002_deepface_face_1872_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1287_001": 0.73546449145743,
+        "0002_deepface_face_0405_000": 0.7135307855676996,
+        "0002_deepface_face_0414_000": 0.6870563881918585,
+        "0002_deepface_face_0396_000": 0.6828108003415652,
+        "0002_deepface_face_0378_000": 0.67979198491465
+      }
+    },
+    "0002_deepface_face_1881_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1683_000": 0.7954531406610336,
+        "0002_deepface_face_0315_000": 0.7616438636732848,
+        "0002_deepface_face_0342_000": 0.7595350056194359,
+        "0002_deepface_face_0684_000": 0.7566382106883316,
+        "0002_deepface_face_0333_000": 0.754528848671958
+      }
+    },
+    "0002_deepface_face_1890_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_0684_000": 0.7693300794385656,
+        "0002_deepface_face_0531_000": 0.7340522572230215,
+        "0002_deepface_face_0675_000": 0.7325460260923585,
+        "0002_deepface_face_0270_000": 0.7020639687443861,
+        "0002_deepface_face_0513_001": 0.6996796457769935
+      }
+    },
+    "0002_deepface_face_2061_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_2070_000": 0.6321601873679189,
+        "0002_deepface_face_1008_000": 0.5755344784281523,
+        "0002_deepface_face_1629_001": 0.5456586955611367,
+        "0002_deepface_face_1242_001": 0.5285559677373893,
+        "0002_deepface_face_1278_001": 0.5247731331106278
+      }
+    },
+    "0002_deepface_face_2070_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1008_000": 0.7166352766051719,
+        "0002_deepface_face_1629_001": 0.6882041700242254,
+        "0002_deepface_face_2097_000": 0.6531614179765077,
+        "0002_deepface_face_2061_000": 0.6321601873679189,
+        "0002_deepface_face_1278_001": 0.5985233106338926
+      }
+    },
+    "0002_deepface_face_2097_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1656_000": 0.7993599985814397,
+        "0002_deepface_face_1674_000": 0.7729755818826353,
+        "0002_deepface_face_1620_000": 0.730748554816743,
+        "0002_deepface_face_1647_000": 0.7273618328749152,
+        "0002_deepface_face_1584_000": 0.7186049386820916
+      }
+    },
+    "0002_deepface_face_2115_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_1377_000": 0.8147594753016629,
+        "0002_deepface_face_0441_000": 0.7997100702967204,
+        "0002_deepface_face_0450_000": 0.785057120957741,
+        "0002_deepface_face_1296_001": 0.7277697017694318,
+        "0002_deepface_face_0432_000": 0.7165022797356473
+      }
+    },
+    "0002_deepface_face_2142_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_2151_000": 0.9668124709820123,
+        "0002_deepface_face_1296_000": 0.7134194769933044,
+        "0002_deepface_face_1080_000": 0.6825034145288053,
+        "0002_deepface_face_0180_000": 0.672772042522497,
+        "0002_deepface_face_1089_000": 0.6718277409704945
+      }
+    },
+    "0002_deepface_face_2151_000": {
+      "cluster_id": 0,
+      "embedding_available": true,
+      "similarity_scores": {
+        "0002_deepface_face_2142_000": 0.9668124709820123,
+        "0002_deepface_face_1296_000": 0.7200025318750036,
+        "0002_deepface_face_0180_000": 0.7131859535548957,
+        "0002_deepface_face_1368_000": 0.7007796400884515,
+        "0002_deepface_face_0171_000": 0.6885893924525448
+      }
+    }
+  }
+}

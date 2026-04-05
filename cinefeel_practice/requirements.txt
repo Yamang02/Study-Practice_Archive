@@ -1,0 +1,14 @@
+requests>=2.31.0
+python-dotenv>=1.0.0
+yt-dlp>=2023.12.30
+pytube>=15.0.0
+
+# Object Detection Dependencies
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.22.0,<1.24.0
+tqdm>=4.65.0
+
+# Face Clustering Dependencies
+networkx>=3.0
+scikit-learn>=1.3.0 
